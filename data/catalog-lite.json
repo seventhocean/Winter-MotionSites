@@ -1,0 +1,112 @@
+{
+  "total": 968,
+  "complete": 968,
+  "images": 844,
+  "videos": 124,
+  "concepts": 0,
+  "motionsites": 488,
+  "community": 480,
+  "topCategories": [
+    {
+      "name": "Hero Section",
+      "n": 247
+    },
+    {
+      "name": "Landing Page",
+      "n": 185
+    },
+    {
+      "name": "Components",
+      "n": 116
+    },
+    {
+      "name": "Interactive",
+      "n": 94
+    },
+    {
+      "name": "SaaS",
+      "n": 31
+    },
+    {
+      "name": "Pricing Page",
+      "n": 23
+    },
+    {
+      "name": "Features Section",
+      "n": 14
+    },
+    {
+      "name": "Portfolio",
+      "n": 13
+    },
+    {
+      "name": "Mobile App",
+      "n": 13
+    }
+  ],
+  "categories": {
+    "Landing Page": 185,
+    "Hero Section": 247,
+    "Portfolio": 13,
+    "SaaS": 31,
+    "Agency": 12,
+    "Features Section": 14,
+    "Pricing Page": 23,
+    "Mobile App": 13,
+    "Transportation": 4,
+    "Wellness": 3,
+    "Community": 1,
+    "Sustainability": 1,
+    "Loyalty": 1,
+    "Technology": 2,
+    "Travel": 7,
+    "Healthcare": 4,
+    "Entertainment": 1,
+    "E-commerce": 11,
+    "Fintech": 5,
+    "Education": 2,
+    "Real Estate": 2,
+    "3D Website": 4,
+    "404 Pages": 3,
+    "Services": 2,
+    "Components": 116,
+    "Forms & Contact": 13,
+    "Process & Stats": 2,
+    "Testimonials": 6,
+    "Waitlist & Coming Soon": 13,
+    "About Section": 6,
+    "Categories": 1,
+    "Products": 3,
+    "Blog & Editorial": 4,
+    "Cards": 5,
+    "Dashboards": 12,
+    "CTA Section": 8,
+    "Benefits": 2,
+    "Info": 1,
+    "Why Us": 1,
+    "Use Cases": 1,
+    "Website": 1,
+    "Case Studies": 1,
+    "Projects": 1,
+    "FAQ & Help": 1,
+    "Interactive": 94,
+    "Footer Section": 10,
+    "AI Apps": 6,
+    "HR": 1,
+    "Web3": 2,
+    "Automotive": 1,
+    "Animations & Backgrounds": 12,
+    "Design Systems & Styles": 11,
+    "Calendars": 1,
+    "Email & Newsletter": 5,
+    "Other": 4,
+    "Onboarding": 7,
+    "Auth & Login": 11,
+    "Analytics": 1,
+    "Cybersecurity": 1,
+    "3D": 1,
+    "Footers": 1,
+    "Sections": 10
+  },
+  "version": 2
+}
