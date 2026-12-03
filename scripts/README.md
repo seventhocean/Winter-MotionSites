@@ -32,4 +32,4 @@ node --test scripts/tests/*.test.js
 2. Append a record to `data/ms_prompts_merged.json` and its body to `data/ms_prompts_with_text.json` (same `id`).
 3. Rebuild, audit, commit the data + preview + regenerated `index.html`.
 
-One-off importers from earlier expansions live in `archive/` (git-ignored) and are not part of the build.
+One-off importers from earlier expansions are not part of the build.
