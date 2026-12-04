@@ -775,6 +775,7 @@ async function openItem(id) {
 
   // Open immediately: details and the prompt body load in parallel after the
   // dialog is visible, instead of delaying the first paint of the modal.
+  document.body.classList.add('modal-open');
   try { if (!$('dlg').open) $('dlg').showModal(); } catch (e) { /* not in secure context */ }
   $('preview').innerHTML = mediaOf(current, true);
 
@@ -840,6 +841,7 @@ function metaPanelHTML(x) {
 }
 
 function closeModal() {
+  document.body.classList.remove('modal-open');
   try { $('dlg').close(); } catch (e) {}
   // pause any playing video
   const v = $('preview').querySelector('video');
@@ -893,6 +895,7 @@ $('download').addEventListener('click', () => {
 $('close').addEventListener('click', closeModal);
 $('dlg').addEventListener('click', (e) => { if (e.target === $('dlg')) closeModal(); });
 $('dlg').addEventListener('close', () => {
+  document.body.classList.remove('modal-open');
   const v = $('preview').querySelector('video');
   if (v) try { v.pause(); } catch (e) {}
   resumeProgressiveRender();

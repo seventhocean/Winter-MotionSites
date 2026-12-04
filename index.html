@@ -299,6 +299,12 @@ dialog.modal-dialog{
   box-shadow:var(--shadow);overflow:hidden
 }
 dialog.modal-dialog::backdrop{background:rgba(0,0,0,.72)}
+/* The dialog is top-layer; skip painting the huge grid underneath while open. */
+body.modal-open .grid,
+body.modal-open .section-meta,
+body.modal-open header.hero,
+body.modal-open footer.app-footer,
+body.modal-open .fab{visibility:hidden}
 .modal{display:flex;flex-direction:column;height:100%}
 .modal .head{
   display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:#0d1019
