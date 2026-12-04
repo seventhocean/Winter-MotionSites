@@ -183,20 +183,22 @@ PORT=3100 npm start   # port 3000 is occupied by another local container
 
 The remote endpoint is `https://mcp.wintertool.bond/mcp`. The main site serves the setup
 guide at `/mcp/`. See [`mcp/PRD.md`](mcp/PRD.md) for the product contract and
-[`deploy/README.md`](deploy/README.md) for the VPS/nginx deployment.
+[`deploy/github-pages.md`](deploy/github-pages.md) for the GitHub + Cloudflare cutover.
 
 ## Deploy
 
 ### GitHub Pages
 
-The Pages workflow remains in place while the VPS/nginx deployment is staged. The VPS
-runbook is in [`deploy/README.md`](deploy/README.md); it serves the generated `public/`
-tree and proxies the MCP container on loopback.
+The static catalogue and the MCP tutorial are deployed to GitHub Pages. The workflow builds
+`public/` and uploads only that artifact, so MCP source, tests and deploy files are not
+published.
 
 Pushes to `main` deploy automatically through
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
 
-**https://seventhocean.github.io/Winter-MotionSites/**
+**https://wintertool.bond/**
+
+The VPS only hosts the MCP service; see [`deploy/README.md`](deploy/README.md).
 
 ### Cloudflare Pages (optional)
 
@@ -218,8 +220,8 @@ Because this is a static site, a custom domain only needs DNS and host configura
 - **GitHub Pages** — Settings → Pages → Custom domain, then add the matching `CNAME` record.
 - **Cloudflare Pages** — Custom domains → add the hostname, then add the matching DNS record.
 
-`_headers` already sets long-lived immutable caching for `/assets/*` and revalidation for HTML and
-`/data/*`.
+GitHub Pages manages caching for the Pages deployment. `_headers` only applies to host-based
+deployments (for example the Cloudflare Pages helper or a self-hosted nginx mirror).
 
 ---
 

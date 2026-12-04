@@ -6,8 +6,8 @@
 | 日期 | 2026-12-04 |
 | 服务域名 | `mcp.wintertool.bond` |
 | MCP Endpoint | `https://mcp.wintertool.bond/mcp` |
-| 代码位置 | `mcp/`（规划中，不进入现有静态站构建） |
-| 部署方式 | 4C8G VPS + Docker Compose + 现有 nginx（主站与 MCP 同机） |
+| 代码位置 | `mcp/`（已实现；Pages 产物不包含服务端源码） |
+| 部署方式 | GitHub Pages（静态站）+ 4C8G VPS + Docker Compose + nginx（MCP） |
 | 数据来源 | 本仓库 `data/` 下已提交的目录数据 |
 
 ---
@@ -47,8 +47,9 @@ MotionSites Prompts 目前是一个静态目录，包含 **968 张**动效 UI �
   - 通过 MCP Resource 读取单张卡片。
 - 保持 **只读**，不提供写入、删除、发布、账号或管理能力。
 - 部署可重复、可回滚、可健康检查，单机故障后能自动恢复。
-- 统一品牌域名：主站使用 `https://wintertool.bond`，MCP 使用 `https://mcp.wintertool.bond/mcp`，两者都由同一台 VPS 的现有 nginx 提供服务。
-- 主站提供 MCP 使用教程：`https://wintertool.bond/mcp/`，用户可复制客户端配置直接接入。
+- 统一品牌域名：主站使用 `https://wintertool.bond`（GitHub Pages），MCP 使用 `https://mcp.wintertool.bond/mcp`（VPS）。
+- 主站提供 MCP 使用教程：`https://wintertool.bond/mcp/`，由 Pages workflow 构建到 `public/mcp/`。
+- 静态站与 MCP 分离故障域：静态站走 GitHub CDN，MCP 走 VPS 25 Mbps。
 
 ### 2.2 成功指标
 
@@ -70,7 +71,7 @@ v1 明确不做：
 
 - 不提供写入、审核、收藏、评论、账号体系；
 - 不生成新提示词、不调用图片/视频生成模型；
-- MCP 不托管预览媒体，不通过 MCP 传输图片/视频二进制；媒体由主站 nginx 提供；
+- MCP 不托管预览媒体，不通过 MCP 传输图片/视频二进制；媒体由 GitHub Pages 提供；
 - 不做向量数据库或语义搜索；
 - 不做公开 REST/GraphQL API（未来如需要，可在同一数据层上增加）；
 - 不做多租户、团队空间、计费；
@@ -142,7 +143,7 @@ v1 明确不做：
 要求：
 
 - 使用 **Streamable HTTP**，不从旧的纯 SSE 传输开始；
-- nginx 终止 TLS，HTTP 自动跳转 HTTPS；
+- MCP 子域由 nginx 终止源站 TLS；主站由 GitHub Pages 提供 TLS；
 - 支持 `Mcp-Session-Id`、`MCP-Protocol-Version` 等标准头；
 - 服务端无业务状态；重启后客户端重新初始化即可；
 - `GET /healthz` 返回 200 和 JSON：`status`、`version`、`catalog_version`、`uptime_s`、`cards`。
@@ -395,89 +396,78 @@ v1 明确不做：
 ### 9.1 拓扑
 
 ```text
-Internet
+wintertool.bond / www
    │
    ▼
-Cloudflare（代理 + TLS 终止）
+GitHub Pages（静态站 + /mcp/ 教程）
+   └── 预览 URL → https://wintertool.bond/assets/...
+
+mcp.wintertool.bond
+   │
+   ▼
+Cloudflare（代理）
    │
    ▼
 宿主机 nginx（80/443）
-   ├── wintertool.bond / www
-   │     └── /home/Winter-MotionSites/public
-   │           ├── /                 静态目录
-   │           └── /mcp/             MCP 使用教程
-   │
-   └── mcp.wintertool.bond
-         └── proxy_pass → 127.0.0.1:13000
-                                 │
-                                 ▼
-                          MCP 容器（内部 3000）
-                                 ├── data/（镜像内只读）
-                                 └── 预览 URL → https://wintertool.bond/assets/...
+   └── proxy_pass → 127.0.0.1:13000
+                         │
+                         ▼
+                  MCP 容器（内部 3000）
+                         └── data/（镜像内只读）
 ```
 
 ### 9.2 域名与 TLS
 
 | 域名/路径 | 指向 | 用途 |
 |---|---|---|
-| `wintertool.bond` | 宿主机 nginx → `/home/Winter-MotionSites/public` | 主站目录 |
+| `wintertool.bond` | GitHub Pages | 主站目录 |
 | `www.wintertool.bond` | 301 → apex | 统一入口 |
-| `wintertool.bond/mcp/` | 宿主机 nginx → `/home/Winter-MotionSites/public/mcp/` | MCP 使用教程 |
-| `mcp.wintertool.bond` | 宿主机 nginx → `127.0.0.1:13000` | MCP Endpoint |
+| `wintertool.bond/mcp/` | GitHub Pages → `public/mcp/` | MCP 使用教程 |
+| `mcp.wintertool.bond` | VPS nginx → `127.0.0.1:13000` | MCP Endpoint |
 
-- `wintertool.bond`、`www`、`mcp` 三个域名都解析到 VPS；当前 Cloudflare 已开启代理；
-- Cloudflare 使用 **Full (strict)**，源站安装 Cloudflare Origin Certificate（覆盖 apex 和 `*.wintertool.bond`）；
-- nginx 终止源站 TLS，HTTP 自动跳转 HTTPS；
-- 仅开放 `22`、`80`、`443`；
-- `mcp.wintertool.bond` 反代到 `127.0.0.1:13000`，MCP 容器不直接暴露公网；
-- 如果 Cloudflare 返回 525，说明源站证书或 Full (strict) 配置不完整。
+- `wintertool.bond` 与 `www` 使用 GitHub Pages 的 A/AAAA 或 CNAME 记录；Cloudflare 先用 **DNS only**，避免干扰 Pages 的域名校验与证书；
+- `mcp.wintertool.bond` 指向当前 VPS，Cloudflare 代理保持开启；
+- Cloudflare 使用 **Full (strict)**；VPS 安装覆盖 `mcp.wintertool.bond` 的 Origin Certificate；
+- VPS nginx 只暴露 `mcp` 子域，不再提供主站静态文件；
+- 如果 Cloudflare 返回 525，说明 MCP 源站证书或 Full (strict) 配置不完整。
 
 注意：`wintertool.bond/mcp/` 是给人看的教程页，`mcp.wintertool.bond/mcp` 才是 MCP Endpoint，页面中必须显著区分。
 
 ### 9.3 Docker 镜像
 
 - MCP 镜像包含 Node 运行时、MCP 代码、`data/`；
-- **不包含** `assets/`，预览媒体由 nginx 从 `/home/Winter-MotionSites/public/assets/` 提供；
+- **不包含** `assets/`，预览媒体由 GitHub Pages 提供；
 - `.dockerignore` 排除 `.git`、`assets`、`scripts/tests`、`deploy`、`archive`、`sources`；
 - 数据打进镜像，镜像 tag 使用 git commit SHA，保证代码和数据一起回滚；
 - 生产环境不使用 `latest`；
-- 静态站不打进 MCP 镜像，由宿主机 nginx 直接服务 `public/`。
+- 静态站不打进 MCP 镜像，由 GitHub Pages 从 `public/` 产物提供。
 
 ### 9.4 Compose 服务
 
 - `mcp`：内部 `3000`，映射到宿主机 `127.0.0.1:13000`，`restart: unless-stopped`，healthcheck，日志轮转；
-- nginx 在宿主机上运行，不放进 Compose，避免和现有 80/443 站点冲突；
+- nginx 在宿主机上运行，只负责 `mcp.wintertool.bond` 反向代理，不服务静态站；
 - 可选加固：非 root、只读根文件系统、`tmpfs /tmp`、`cap_drop: ALL`、`no-new-privileges`；
 - 资源限制建议：`mem_limit: 512m`、`cpus: 1.0`；
 - 不挂载 Docker socket。
 
 ### 9.5 部署流程
 
-1. 提交代码/数据到 `main`；
-2. GitHub Actions 构建并推送 MCP 镜像到 GHCR，tag 为 `sha-<full-sha>`；
-3. VPS 执行 `docker compose pull mcp && docker compose up -d mcp`；
+**静态站：GitHub Pages**
+
+1. 合并/推送到 `main`；
+2. `.github/workflows/pages.yml` 执行 `node scripts/build.js` 和 `node scripts/stage-public.js`；
+3. 只上传 `public/`（`index.html`、`ms_script.js`、`data/`、`assets/`、`mcp/` 教程、`CNAME`）到 Pages；
+4. 在 GitHub Pages 设置 `https://wintertool.bond` 并启用 HTTPS。
+
+**MCP：VPS**
+
+1. 构建并推送 MCP 镜像到 GHCR，tag 为 `sha-<full-sha>`；
+2. VPS 执行 `docker compose pull mcp && docker compose up -d mcp`；
+3. `nginx -t && systemctl reload nginx`（仅 `mcp.wintertool.bond`）；
 4. 外部健康检查访问 `/healthz`；
 5. 回滚时把 `MCP_IMAGE` 切回上一个 SHA，再 `up -d`。
 
-本机已有 nginx 占用 80/443，因此 **不要启动 Caddy**；MCP 只绑定 `127.0.0.1:13000`，由 nginx 反代。
-
-静态站也部署在同一台 VPS，但不走 MCP 镜像：
-
-1. `git pull --ff-only`；
-2. `node scripts/build.js`；
-3. 运行静态发布脚本生成 `public/`，只复制 `index.html`、`ms_script.js`、`data/`、`assets/`、MCP 教程页等公开文件；
-4. 安装/更新 `deploy/nginx-wintertool.conf`，执行 `nginx -t && systemctl reload nginx`；
-5. 检查 `https://wintertool.bond/`、`https://wintertool.bond/mcp/` 和 MCP `/healthz`。
-
-**不能直接让 nginx 以仓库根目录为 web root**，否则 `.git`、`mcp/PRD.md`、MCP 源码和部署脚本可能被公开。发布脚本必须生成独立的 `public/`。
-
-`_headers`、`_redirects` 需要转换成 nginx 配置；至少保留：
-
-- `/assets/*`：`Cache-Control: public, max-age=31536000, immutable`
-- `/data/*`、HTML：`no-cache, must-revalidate`
-- `www` → apex 的 301 跳转
-
-GitHub Pages workflow 可以保留作为备用产物，但应改为手动触发，且不再是生产入口。
+完整 Cloudflare/GitHub 操作顺序见 `deploy/github-pages.md`。不要在 VPS 上启动静态站 nginx server block；Pages 是唯一静态入口。
 
 ### 9.6 环境变量
 
@@ -500,26 +490,22 @@ GitHub Pages workflow 可以保留作为备用产物，但应改为手动触发�
 
 ### 9.8 主站托管决策
 
-**已选择：主站与 MCP 都部署在本机 VPS，复用宿主机现有 nginx 提供 `wintertool.bond` 和 `mcp.wintertool.bond`。**
+**已选择：静态站由 GitHub Pages 托管，MCP 留在当前 VPS。**
 
 理由：
 
-- 本机 nginx 已占用 80/443 并托管多个站点，新增站点块比替换成 Caddy 风险更低；
-- 只维护一套部署链路，不再同时管理 GitHub Pages 和 VPS；
-- 域名、TLS、缓存、限流和日志都在 nginx + Cloudflare 一处可见；
-- 4C8G 对 968 张卡片和 124 MB 媒体足够；
-- 主站和 MCP 可以共享同一个 `data/` 版本，发布流程更直接。
+- 静态站和 124 MB 媒体走 GitHub 的 CDN，不消耗 VPS 25 Mbps；
+- 主站与 MCP 分离故障域；
+- 当前 VPS 只承担轻量 MCP API，资源压力更小；
+- Pages workflow 只上传 `public/` 产物，不会暴露 `mcp/` 源码和 PRD。
 
 必须遵守的约束：
 
-- 构建独立的 `public/` 发布目录，**不能直接用 nginx 暴露仓库根目录**，否则会公开 `.git`、`mcp/PRD.md`、MCP 源码和部署脚本；
-- `public/` 至少包含 `index.html`、`ms_script.js`、`data/`、`assets/`、`mcp/` 教程页；
-- `_headers`、`_redirects` 不会自动生效，需要在 nginx 中重写；
-- Cloudflare 已开代理，源站必须安装 Cloudflare Origin Certificate，SSL/TLS 模式用 Full (strict)；否则会出现 525；
-- 主站与 MCP 共享 VPS 单点故障；通过 nginx 日志、外部 uptime 和镜像回滚降低风险；
-- 124 MB 媒体建议在流量增长后接入 Cloudflare 缓存，而不是让所有请求直接压 VPS；
-- 如果主要面向中国大陆访问，需要评估 VPS 线路和备案要求；
-- 实现完成后同步更新 `AGENTS.md`、`README.md` 的部署说明，避免仍把 GitHub Pages 当作主入口。
+- `.github/workflows/pages.yml` 必须构建 `public/`，不能上传仓库根目录；
+- `public/` 包含 `index.html`、`ms_script.js`、`data/`、`assets/`、`mcp/` 教程和 `CNAME`；
+- VPS nginx 在切换后只保留 `mcp.wintertool.bond` 反向代理，不再服务静态站；
+- GitHub Pages 有约 1 GB 站点大小限制和 100 GB/月软带宽限制，当前 134 MB 产物在限制内；
+- 实现完成后同步更新 `AGENTS.md`、`README.md` 的部署说明。
 
 ### 9.9 带宽与媒体策略
 
@@ -529,23 +515,14 @@ GitHub Pages workflow 可以保留作为备用产物，但应改为手动触发�
 - 视频约 **86 MB**，124 个 mp4，平均约 690 KB，最大约 8.7 MB；
 - 超过 1 MB 的文件 25 个，超过 5 MB 的 7 个。
 
-25 Mbps **不限流量**，理论上限约 **3.1 MB/s**，饱和运行约 8 TB/月；没有月流量超额问题。124 MB 是媒体库总量，不是每个访客都会下载的总量，实际压力取决于同时浏览的人数和视频并发。
+静态站迁到 GitHub Pages 后，媒体不再经过 VPS 的 25 Mbps；MCP 只返回 JSON 和绝对 URL，API 流量很小。
 
-- 纯图片浏览：压力很小，25 Mbps 足够；
-- 视频预览：是主要瓶颈。多人同时加载 5–8 MB 的 mp4 会明显变慢；
-- 视频是循环播放，浏览器通常只下载一次，后续循环不再重复占带宽；压力集中在首次加载；
-- 如果 25M 是 25 MB/s（约 200 Mbps），则另当别论，需要先确认单位。
+限制和后续优化：
 
-降低带宽压力的顺序：
-
-1. **Cloudflare 代理 + Cache Rules**：缓存 `/assets/*`，命中缓存的请求不消耗 VPS 出站；但缓存未命中、首次回源和长尾文件仍会走 25 Mbps；
-2. **列表页只加载 poster，视频在 hover/点击/弹窗时再加载**：需要调整 `ms_script.js` 的媒体加载策略；
-3. **媒体放 Cloudflare R2 或 Pages**：不消耗 VPS 出站带宽，R2 不计 egress 费用（按存储/请求计费）；
-4. 压缩视频或降低预览分辨率。
-
-GitHub Pages 也可以承载媒体，但它有约 **100 GB/月软带宽限制** 和 **1 GB 站点大小限制**，且不是为大量视频分发设计的；当前 124 MB 在大小限制内，适合低流量，不适合作为长期视频 CDN。
-
-v1 建议先用 VPS + 25 Mbps 上线，观察 nginx 日志和实际出站；如果视频并发明显，再启用 Cloudflare 缓存或把视频迁到 R2。
+- GitHub Pages 约 **1 GB 站点大小**、**100 GB/月软带宽**；当前产物约 134 MB；
+- 视频是主要流量来源；如果后续视频流量接近限制，可把视频迁到 Cloudflare R2（不计 egress）或使用独立媒体域名；
+- 列表页可继续优化为 poster-first，视频在 hover/点击后加载，减少首次流量；
+- 不需要再为静态站配置 VPS 带宽或 nginx 缓存。
 
 ---
 
@@ -669,7 +646,7 @@ v1 建议先用 VPS + 25 Mbps 上线，观察 nginx 日志和实际出站；如�
 
 以下为 v1 默认方案，需产品确认：
 
-1. **静态站托管**：已决定迁到本机 VPS，复用现有 nginx；不再以 GitHub Pages 为生产入口。
+1. **静态站托管**：已决定使用 GitHub Pages；当前 VPS 只保留 MCP 反向代理。
 2. **访问控制**：v1 公网只读、不鉴权；若担心滥用，后续加 API Key 或 OAuth。
 3. **预览地址**：使用 `https://wintertool.bond`，通过 `PUBLIC_CATALOG_BASE_URL` 配置。
 4. **提示词公开范围**：与静态站一致，完整提示词公开返回。
@@ -739,7 +716,7 @@ v1 建议先用 VPS + 25 Mbps 上线，观察 nginx 日志和实际出站；如�
 - 中英文内容同步，不能只做中文；
 - 教程页是静态页面，路径 `/mcp/`；不能与 `mcp.wintertool.bond/mcp` 混淆；
 - 工具名称、参数和描述应与服务端 schema 保持单一事实来源，避免文档漂移；
-- 教程页源文件与 MCP 服务端代码分开放，构建时输出到 `public/mcp/index.html`，避免被 nginx 当作服务端目录的一部分公开；
+- 教程页源文件与 MCP 服务端代码分开放，构建时输出到 `public/mcp/index.html`，Pages workflow 只上传 `public/`，不会公开服务端源码；
 - 首页导航或首屏增加“接入你的 AI”入口；
 - 加基本 SEO/OG 元数据，便于分享；
 - 不承诺未实现的能力，例如语义搜索、写入、图片生成。

@@ -44,6 +44,10 @@ for (const file of ['index.html', 'ms_script.js']) {
   fs.copyFileSync(path.join(ROOT, file), path.join(PUBLIC, file));
 }
 
+if (fs.existsSync(path.join(ROOT, 'CNAME'))) {
+  fs.copyFileSync(path.join(ROOT, 'CNAME'), path.join(PUBLIC, 'CNAME'));
+}
+
 for (const file of publicData) {
   fs.copyFileSync(path.join(DATA, file), path.join(PUBLIC, 'data', file));
 }
