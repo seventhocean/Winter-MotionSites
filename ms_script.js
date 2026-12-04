@@ -197,7 +197,7 @@ function debounce(fn, ms) {
 async function fetchJSON(url) {
   // BUST-CACHE: append a build stamp so each deploy invalidates browser caches.
   const sep = url.includes('?') ? '&' : '?';
-  const fullUrl = url + sep + 'v=20261204v1';
+  const fullUrl = url + sep + 'v=20261204v2';
   const res = await fetch(fullUrl, { cache: 'no-store' });
   if (!res.ok) throw new Error('fetchJSON ' + url + ' ' + res.status);
   return res.json();
@@ -214,7 +214,8 @@ function loadDetails() {
         return window.__MS_DETAILS_CACHE__;
       })
       .catch(function () {
-        window.__MS_DETAILS_CACHE__ = {};
+        // Do not cache a transient failure; the next card open can retry.
+        __MS_DETAILS_PROMISE = null;
         return {};
       });
   }
@@ -225,7 +226,11 @@ function ensureTextIndex() {
   if (!__MS_TEXT_INDEX_PROMISE) {
     __MS_TEXT_INDEX_PROMISE = fetchJSON('data/catalog-text-index.json')
       .then(function (v) { __MS_TEXT_INDEX = v; return v; })
-      .catch(function (e) { return {}; });
+      .catch(function () {
+        // A failed prefetch must not poison every later card open.
+        __MS_TEXT_INDEX_PROMISE = null;
+        throw new Error('text index unavailable');
+      });
   }
   return __MS_TEXT_INDEX_PROMISE;
 }
@@ -236,18 +241,23 @@ async function loadPromptText(id) {
   if (__MS_TEXT_PROMISES[id]) return __MS_TEXT_PROMISES[id];
   // Dedupe: when N parallel calls fire before the first one resolves,
   // they all share the same in-flight promise instead of N duplicate fetches.
-  const idx = await ensureTextIndex();
+  let idx;
+  try {
+    idx = await ensureTextIndex();
+  } catch (e) {
+    return '';
+  }
   const rel = idx[id];
   if (!rel) { __MS_TEXT_CACHE[id] = ''; return ''; }
   const p = (async function () {
     try {
-      const res = await fetch('data/' + rel + '?v=20261204v1', { cache: 'no-store' });
+      const res = await fetch('data/' + rel + '?v=20261204v2', { cache: 'no-store' });
       if (!res.ok) throw new Error('text ' + id + ' ' + res.status);
       const txt = await res.text();
       __MS_TEXT_CACHE[id] = txt;
       return txt;
     } catch (e) {
-      __MS_TEXT_CACHE[id] = '';
+      // Leave the cache empty so reopening the card can retry.
       return '';
     } finally {
       delete __MS_TEXT_PROMISES[id];
