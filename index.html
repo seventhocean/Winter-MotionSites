@@ -109,6 +109,12 @@ select:focus{border-color:var(--accent)}
   border-radius:11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--text)
 }
 .density button:hover{border-color:var(--accent)}
+.mcp-link{
+  padding:10px 13px;border:1px solid rgba(154,172,255,.35);background:rgba(154,172,255,.08);
+  border-radius:11px;display:inline-flex;align-items:center;gap:6px;color:var(--accent);
+  font:600 12px/1 "Inter",sans-serif;letter-spacing:.03em;white-space:nowrap
+}
+.mcp-link:hover{color:var(--text);border-color:var(--accent);background:rgba(154,172,255,.16)}
 .lang-btn{font:600 12px/1 "Inter",sans-serif;padding:10px 11px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:11px;cursor:pointer;color:var(--text);transition:all .15s;letter-spacing:.05em}
 .lang-btn:hover{border-color:var(--accent);background:rgba(154,172,255,.08)}
 
@@ -418,6 +424,7 @@ footer.app-footer a{color:var(--accent)}
     <select id="source" aria-label="Source"><option value="">All sources</option><option value="motionsites">MotionSites</option><option value="community">Community</option></select>
     <select id="media" aria-label="Media"><option value="">All formats</option><option value="img">Static &amp; motion</option><option value="video">Video</option><option value="art">Concept art</option></select>
     <div class="density">
+      <a class="mcp-link" href="mcp/">MCP · AI</a>
       <button id="toggle-density" data-i18n-title="compactView" data-i18n-aria="compactView">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         <span data-i18n="compact">紧凑</span>

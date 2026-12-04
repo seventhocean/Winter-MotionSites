@@ -65,6 +65,12 @@ scripts/_*.py
 # Local work artifacts (preview rebuild scratch)
 .work/
 
+# Generated static release tree for nginx
+/public/
+
+# Local deployment configuration
+/.env
+
 
 # Credential / secret leak prevention (NEVER commit GitHub tokens)
 *.git-credentials

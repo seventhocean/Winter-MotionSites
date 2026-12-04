@@ -7,7 +7,7 @@
 | 服务域名 | `mcp.wintertool.bond` |
 | MCP Endpoint | `https://mcp.wintertool.bond/mcp` |
 | 代码位置 | `mcp/`（规划中，不进入现有静态站构建） |
-| 部署方式 | 4C8G VPS + Docker Compose + Caddy（主站与 MCP 同机） |
+| 部署方式 | 4C8G VPS + Docker Compose + 现有 nginx（主站与 MCP 同机） |
 | 数据来源 | 本仓库 `data/` 下已提交的目录数据 |
 
 ---
@@ -47,7 +47,7 @@ MotionSites Prompts 目前是一个静态目录，包含 **968 张**动效 UI �
   - 通过 MCP Resource 读取单张卡片。
 - 保持 **只读**，不提供写入、删除、发布、账号或管理能力。
 - 部署可重复、可回滚、可健康检查，单机故障后能自动恢复。
-- 统一品牌域名：主站使用 `https://wintertool.bond`，MCP 使用 `https://mcp.wintertool.bond/mcp`，两者都由同一台 VPS 的 Caddy 提供服务。
+- 统一品牌域名：主站使用 `https://wintertool.bond`，MCP 使用 `https://mcp.wintertool.bond/mcp`，两者都由同一台 VPS 的现有 nginx 提供服务。
 - 主站提供 MCP 使用教程：`https://wintertool.bond/mcp/`，用户可复制客户端配置直接接入。
 
 ### 2.2 成功指标
@@ -70,7 +70,7 @@ v1 明确不做：
 
 - 不提供写入、审核、收藏、评论、账号体系；
 - 不生成新提示词、不调用图片/视频生成模型；
-- MCP 不托管预览媒体，不通过 MCP 传输图片/视频二进制；媒体由主站 Caddy 提供；
+- MCP 不托管预览媒体，不通过 MCP 传输图片/视频二进制；媒体由主站 nginx 提供；
 - 不做向量数据库或语义搜索；
 - 不做公开 REST/GraphQL API（未来如需要，可在同一数据层上增加）；
 - 不做多租户、团队空间、计费；
@@ -142,7 +142,7 @@ v1 明确不做：
 要求：
 
 - 使用 **Streamable HTTP**，不从旧的纯 SSE 传输开始；
-- Caddy 终止 TLS，HTTP 自动跳转 HTTPS；
+- nginx 终止 TLS，HTTP 自动跳转 HTTPS；
 - 支持 `Mcp-Session-Id`、`MCP-Protocol-Version` 等标准头；
 - 服务端无业务状态；重启后客户端重新初始化即可；
 - `GET /healthz` 返回 200 和 JSON：`status`、`version`、`catalog_version`、`uptime_s`、`cards`。
@@ -398,15 +398,20 @@ v1 明确不做：
 Internet
    │
    ▼
-Caddy 容器（80/443）
+Cloudflare（代理 + TLS 终止）
+   │
+   ▼
+宿主机 nginx（80/443）
    ├── wintertool.bond / www
-   │     └── /srv/public
+   │     └── /home/Winter-MotionSites/public
    │           ├── /                 静态目录
    │           └── /mcp/             MCP 使用教程
    │
    └── mcp.wintertool.bond
-         └── reverse_proxy → mcp:3000
+         └── proxy_pass → 127.0.0.1:13000
                                  │
+                                 ▼
+                          MCP 容器（内部 3000）
                                  ├── data/（镜像内只读）
                                  └── 预览 URL → https://wintertool.bond/assets/...
 ```
@@ -415,33 +420,33 @@ Caddy 容器（80/443）
 
 | 域名/路径 | 指向 | 用途 |
 |---|---|---|
-| `wintertool.bond` | VPS Caddy → `/srv/public` | 主站目录 |
+| `wintertool.bond` | 宿主机 nginx → `/home/Winter-MotionSites/public` | 主站目录 |
 | `www.wintertool.bond` | 301 → apex | 统一入口 |
-| `wintertool.bond/mcp/` | VPS Caddy → `/srv/public/mcp/` | MCP 使用教程 |
-| `mcp.wintertool.bond` | VPS Caddy → MCP 容器 | MCP Endpoint |
+| `wintertool.bond/mcp/` | 宿主机 nginx → `/home/Winter-MotionSites/public/mcp/` | MCP 使用教程 |
+| `mcp.wintertool.bond` | 宿主机 nginx → `127.0.0.1:13000` | MCP Endpoint |
 
-- 所有域名配置 A/AAAA 指向 VPS；
-- Caddy 同时为主站和 MCP 子域申请、续期证书；
+- `wintertool.bond`、`www`、`mcp` 三个域名都解析到 VPS；当前 Cloudflare 已开启代理；
+- Cloudflare 使用 **Full (strict)**，源站安装 Cloudflare Origin Certificate（覆盖 apex 和 `*.wintertool.bond`）；
+- nginx 终止源站 TLS，HTTP 自动跳转 HTTPS；
 - 仅开放 `22`、`80`、`443`；
-- `80` 自动重定向到 `443`；
-- 可选启用 HSTS；
-- Cloudflare 初始使用 **DNS only**，避免代理干扰 Caddy 的 HTTP-01 证书申请；证书稳定后再决定是否开代理，开代理必须使用 Full (strict)。
+- `mcp.wintertool.bond` 反代到 `127.0.0.1:13000`，MCP 容器不直接暴露公网；
+- 如果 Cloudflare 返回 525，说明源站证书或 Full (strict) 配置不完整。
 
 注意：`wintertool.bond/mcp/` 是给人看的教程页，`mcp.wintertool.bond/mcp` 才是 MCP Endpoint，页面中必须显著区分。
 
 ### 9.3 Docker 镜像
 
 - MCP 镜像包含 Node 运行时、MCP 代码、`data/`；
-- **不包含** `assets/`，预览媒体由 Caddy 从 `/srv/public/assets/` 提供；
+- **不包含** `assets/`，预览媒体由 nginx 从 `/home/Winter-MotionSites/public/assets/` 提供；
 - `.dockerignore` 排除 `.git`、`assets`、`scripts/tests`、`deploy`、`archive`、`sources`；
 - 数据打进镜像，镜像 tag 使用 git commit SHA，保证代码和数据一起回滚；
 - 生产环境不使用 `latest`；
-- 静态站不打进 MCP 镜像，由 Caddy 挂载 `public/` 目录提供。
+- 静态站不打进 MCP 镜像，由宿主机 nginx 直接服务 `public/`。
 
 ### 9.4 Compose 服务
 
-- `mcp`：内部 `3000`，`restart: unless-stopped`，healthcheck，日志轮转；
-- `caddy`：发布 `80/443`，挂载 `./public:/srv:ro`、`Caddyfile`、证书卷，依赖 `mcp`；
+- `mcp`：内部 `3000`，映射到宿主机 `127.0.0.1:13000`，`restart: unless-stopped`，healthcheck，日志轮转；
+- nginx 在宿主机上运行，不放进 Compose，避免和现有 80/443 站点冲突；
 - 可选加固：非 root、只读根文件系统、`tmpfs /tmp`、`cap_drop: ALL`、`no-new-privileges`；
 - 资源限制建议：`mem_limit: 512m`、`cpus: 1.0`；
 - 不挂载 Docker socket。
@@ -454,17 +459,19 @@ Caddy 容器（80/443）
 4. 外部健康检查访问 `/healthz`；
 5. 回滚时把 `MCP_IMAGE` 切回上一个 SHA，再 `up -d`。
 
+本机已有 nginx 占用 80/443，因此 **不要启动 Caddy**；MCP 只绑定 `127.0.0.1:13000`，由 nginx 反代。
+
 静态站也部署在同一台 VPS，但不走 MCP 镜像：
 
 1. `git pull --ff-only`；
 2. `node scripts/build.js`；
 3. 运行静态发布脚本生成 `public/`，只复制 `index.html`、`ms_script.js`、`data/`、`assets/`、MCP 教程页等公开文件；
-4. `docker compose up -d caddy`（或 reload Caddy）；
+4. 安装/更新 `deploy/nginx-wintertool.conf`，执行 `nginx -t && systemctl reload nginx`；
 5. 检查 `https://wintertool.bond/`、`https://wintertool.bond/mcp/` 和 MCP `/healthz`。
 
-**不能直接让 Caddy 以仓库根目录为 web root**，否则 `.git`、`mcp/PRD.md`、MCP 源码和部署脚本可能被公开。发布脚本必须生成独立的 `public/`。
+**不能直接让 nginx 以仓库根目录为 web root**，否则 `.git`、`mcp/PRD.md`、MCP 源码和部署脚本可能被公开。发布脚本必须生成独立的 `public/`。
 
-`_headers`、`_redirects` 需要转换成 Caddy 配置；至少保留：
+`_headers`、`_redirects` 需要转换成 nginx 配置；至少保留：
 
 - `/assets/*`：`Cache-Control: public, max-age=31536000, immutable`
 - `/data/*`、HTML：`no-cache, must-revalidate`
@@ -481,7 +488,7 @@ GitHub Pages workflow 可以保留作为备用产物，但应改为手动触发�
 | `CATALOG_VERSION` | 是 | `dev` | git SHA 或构建版本 |
 | `RATE_LIMIT_PER_MIN` | 否 | `60` | 每 IP 每分钟请求数 |
 | `LOG_LEVEL` | 否 | `info` | 日志级别 |
-| `TRUST_PROXY` | 否 | `1` | 是否信任 Caddy 转发头 |
+| `TRUST_PROXY` | 否 | `1` | 是否信任 nginx/Cloudflare 转发头 |
 
 ### 9.7 可观测性
 
@@ -493,21 +500,23 @@ GitHub Pages workflow 可以保留作为备用产物，但应改为手动触发�
 
 ### 9.8 主站托管决策
 
-**已选择：主站与 MCP 都部署在本机 VPS，由 Caddy 统一提供 `wintertool.bond` 和 `mcp.wintertool.bond`。**
+**已选择：主站与 MCP 都部署在本机 VPS，复用宿主机现有 nginx 提供 `wintertool.bond` 和 `mcp.wintertool.bond`。**
 
 理由：
 
+- 本机 nginx 已占用 80/443 并托管多个站点，新增站点块比替换成 Caddy 风险更低；
 - 只维护一套部署链路，不再同时管理 GitHub Pages 和 VPS；
-- 域名、TLS、缓存、限流和日志都在 Caddy 一处可见；
+- 域名、TLS、缓存、限流和日志都在 nginx + Cloudflare 一处可见；
 - 4C8G 对 968 张卡片和 124 MB 媒体足够；
 - 主站和 MCP 可以共享同一个 `data/` 版本，发布流程更直接。
 
 必须遵守的约束：
 
-- 构建独立的 `public/` 发布目录，**不能直接用 Caddy 暴露仓库根目录**，否则会公开 `.git`、`mcp/PRD.md`、MCP 源码和部署脚本；
+- 构建独立的 `public/` 发布目录，**不能直接用 nginx 暴露仓库根目录**，否则会公开 `.git`、`mcp/PRD.md`、MCP 源码和部署脚本；
 - `public/` 至少包含 `index.html`、`ms_script.js`、`data/`、`assets/`、`mcp/` 教程页；
-- `_headers`、`_redirects` 不会自动生效，需要在 Caddy 中重写；
-- 主站与 MCP 共享 VPS 单点故障；通过 Caddy 日志、外部 uptime 和镜像回滚降低风险；
+- `_headers`、`_redirects` 不会自动生效，需要在 nginx 中重写；
+- Cloudflare 已开代理，源站必须安装 Cloudflare Origin Certificate，SSL/TLS 模式用 Full (strict)；否则会出现 525；
+- 主站与 MCP 共享 VPS 单点故障；通过 nginx 日志、外部 uptime 和镜像回滚降低风险；
 - 124 MB 媒体建议在流量增长后接入 Cloudflare 缓存，而不是让所有请求直接压 VPS；
 - 如果主要面向中国大陆访问，需要评估 VPS 线路和备案要求；
 - 实现完成后同步更新 `AGENTS.md`、`README.md` 的部署说明，避免仍把 GitHub Pages 当作主入口。
@@ -536,7 +545,7 @@ GitHub Pages workflow 可以保留作为备用产物，但应改为手动触发�
 
 GitHub Pages 也可以承载媒体，但它有约 **100 GB/月软带宽限制** 和 **1 GB 站点大小限制**，且不是为大量视频分发设计的；当前 124 MB 在大小限制内，适合低流量，不适合作为长期视频 CDN。
 
-v1 建议先用 VPS + 25 Mbps 上线，观察 Caddy 日志和实际出站；如果视频并发明显，再启用 Cloudflare 缓存或把视频迁到 R2。
+v1 建议先用 VPS + 25 Mbps 上线，观察 nginx 日志和实际出站；如果视频并发明显，再启用 Cloudflare 缓存或把视频迁到 R2。
 
 ---
 
@@ -648,7 +657,7 @@ v1 建议先用 VPS + 25 Mbps 上线，观察 Caddy 日志和实际出站；如�
 | M0 | PRD 确认 | 本文档定稿 |
 | M1 | 数据层与搜索 | `mcp/src/catalog.js`、单元测试 |
 | M2 | MCP HTTP 服务 | `/mcp`、3 个 Tools、Resources、`/healthz` |
-| M3 | Docker/Caddy 本地联调 | Compose 启动成功，Inspector 通过 |
+| M3 | Docker/nginx 本地联调 | Compose 启动成功，Inspector 通过 |
 | M4 | 主站迁移与教程页 | `public/` 发布、`wintertool.bond`、`/mcp/` 上线 |
 | M5 | MCP VPS 部署 | `mcp.wintertool.bond` 可访问 |
 | M6 | 稳定性补齐 | 限流、日志、健康检查、回滚演练 |
@@ -660,7 +669,7 @@ v1 建议先用 VPS + 25 Mbps 上线，观察 Caddy 日志和实际出站；如�
 
 以下为 v1 默认方案，需产品确认：
 
-1. **静态站托管**：已决定迁到本机 VPS，与 MCP 共用 Caddy；不再以 GitHub Pages 为生产入口。
+1. **静态站托管**：已决定迁到本机 VPS，复用现有 nginx；不再以 GitHub Pages 为生产入口。
 2. **访问控制**：v1 公网只读、不鉴权；若担心滥用，后续加 API Key 或 OAuth。
 3. **预览地址**：使用 `https://wintertool.bond`，通过 `PUBLIC_CATALOG_BASE_URL` 配置。
 4. **提示词公开范围**：与静态站一致，完整提示词公开返回。
@@ -668,7 +677,7 @@ v1 建议先用 VPS + 25 Mbps 上线，观察 Caddy 日志和实际出站；如�
 6. **来源与 license**：有 `source_id` 时返回归属信息，是否需要在每个搜索结果中展示。
 7. **部署环境**：是否需要额外的 `mcp-staging.wintertool.bond` 预发布域名。
 8. **教程页语言**：默认中英双语，是否还需要其他语言。
-9. **Cloudflare 代理**：初始 DNS only；证书稳定后是否开启代理和边缘缓存。
+9. **Cloudflare 代理**：已开启；需配置 Origin Certificate 和 Full (strict)，后续再决定边缘缓存规则。
 
 ---
 
@@ -730,7 +739,7 @@ v1 建议先用 VPS + 25 Mbps 上线，观察 Caddy 日志和实际出站；如�
 - 中英文内容同步，不能只做中文；
 - 教程页是静态页面，路径 `/mcp/`；不能与 `mcp.wintertool.bond/mcp` 混淆；
 - 工具名称、参数和描述应与服务端 schema 保持单一事实来源，避免文档漂移；
-- 教程页源文件与 MCP 服务端代码分开放，构建时输出到 `public/mcp/index.html`，避免被 Caddy 当作服务端目录的一部分公开；
+- 教程页源文件与 MCP 服务端代码分开放，构建时输出到 `public/mcp/index.html`，避免被 nginx 当作服务端目录的一部分公开；
 - 首页导航或首屏增加“接入你的 AI”入口；
 - 加基本 SEO/OG 元数据，便于分享；
 - 不承诺未实现的能力，例如语义搜索、写入、图片生成。

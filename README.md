@@ -169,9 +169,29 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full card schema and quality bar.
 
 ---
 
+## MCP server
+
+`mcp/` contains a read-only MCP server for AI clients. It is a separate Node 20+ package
+with its own `package.json`; the root static build remains dependency-free.
+
+```bash
+cd mcp
+npm ci
+npm test
+PORT=3100 npm start   # port 3000 is occupied by another local container
+```
+
+The remote endpoint is `https://mcp.wintertool.bond/mcp`. The main site serves the setup
+guide at `/mcp/`. See [`mcp/PRD.md`](mcp/PRD.md) for the product contract and
+[`deploy/README.md`](deploy/README.md) for the VPS/nginx deployment.
+
 ## Deploy
 
-### GitHub Pages (primary)
+### GitHub Pages
+
+The Pages workflow remains in place while the VPS/nginx deployment is staged. The VPS
+runbook is in [`deploy/README.md`](deploy/README.md); it serves the generated `public/`
+tree and proxies the MCP container on loopback.
 
 Pushes to `main` deploy automatically through
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml):

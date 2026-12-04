@@ -1,0 +1,337 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(HERE, '..', '..');
+const IMAGE_EXTENSIONS = new Set(['webp', 'png', 'jpg', 'jpeg', 'gif']);
+const VIDEO_EXTENSIONS = new Set(['mp4', 'webm', 'mov', 'm4v', 'hls', 'm3u8']);
+
+function readJson(file) {
+  const text = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
+  return JSON.parse(text);
+}
+
+function normalize(value) {
+  return String(value ?? '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function asArray(value) {
+  return Array.isArray(value) ? value.filter((item) => typeof item === 'string' && item.trim()) : [];
+}
+
+function mediaKind(record) {
+  const declared = String(record.local_kind || '').split('?')[0].toLowerCase();
+  if (declared === 'mp4' || declared === 'webm' || declared === 'hls' || declared === 'mov' || declared === 'm4v') {
+    return 'video';
+  }
+  if (IMAGE_EXTENSIONS.has(declared)) return 'image';
+
+  const rel = String(record.local_rel || record.poster_rel || '').split('?')[0];
+  const ext = path.extname(rel).slice(1).toLowerCase();
+  if (VIDEO_EXTENSIONS.has(ext)) return 'video';
+  if (IMAGE_EXTENSIONS.has(ext)) return 'image';
+  return 'other';
+}
+
+function joinUrl(baseUrl, rel) {
+  if (!rel) return null;
+  const base = String(baseUrl || '').replace(/\/+$/, '');
+  return base + '/' + String(rel).replace(/^\/+/, '');
+}
+
+function sourceAttribution(sourceId, sources) {
+  if (!sourceId) return null;
+  const source = sources.get(sourceId);
+  if (!source) return null;
+  return {
+    source_id: sourceId,
+    license: source.license || null,
+    usage: source.usage || null,
+  };
+}
+
+function scoreRecord(entry, normalizedQuery, tokens) {
+  if (!normalizedQuery) return 0;
+
+  const title = entry.search.title;
+  const tags = entry.search.tags;
+  const type = entry.search.type;
+  const category = entry.search.category;
+  const description = entry.search.description;
+  const prompt = entry.search.prompt;
+
+  let score = 0;
+  if (title === normalizedQuery) score += 200;
+  else if (title.startsWith(normalizedQuery)) score += 120;
+  else if (title.includes(normalizedQuery)) score += 80;
+
+  for (const token of tokens) {
+    if (title.includes(token)) score += 30;
+    if (tags.includes(token)) score += 20;
+    if (type.includes(token) || category.includes(token)) score += 15;
+    if (description.includes(token)) score += 10;
+    if (prompt.includes(token)) score += 5;
+  }
+
+  if (tokens.every((token) => entry.allText.includes(token))) score += 20;
+  return score;
+}
+
+function snippetFor(entry, tokens) {
+  const prompt = entry.prompt || '';
+  if (!prompt || !tokens.length) return null;
+
+  // Use the original prompt for offsets so the snippet is not shifted by
+  // NFKC/whitespace normalisation performed for matching.
+  const haystack = prompt.toLowerCase();
+  let index = -1;
+  for (const token of tokens) {
+    const found = haystack.indexOf(token);
+    if (found !== -1 && (index === -1 || found < index)) index = found;
+  }
+  if (index === -1) return null;
+
+  const start = Math.max(0, index - 60);
+  const end = Math.min(prompt.length, index + 100);
+  let snippet = prompt.slice(start, end).replace(/\s+/g, ' ').trim();
+  if (start > 0) snippet = '…' + snippet;
+  if (end < prompt.length) snippet += '…';
+  return snippet;
+}
+
+function publicRecord(entry, { baseUrl, includePrompt = false } = {}) {
+  const record = entry.record;
+  const card = {
+    id: record.id,
+    title: record.title || record.id,
+    description: record.description || '',
+    category: record.category || '',
+    type: record.type || '',
+    source_kind: record.source_kind || 'motionsites',
+    source_id: record.source_id || null,
+    is_free: record.is_free === true,
+    media_kind: entry.mediaKind,
+    preview_url: joinUrl(baseUrl, record.local_rel),
+    poster_url: joinUrl(baseUrl, record.poster_rel),
+    has_text: entry.prompt.trim().length > 0,
+    tags: asArray(record.tags),
+    author: record.author || null,
+    industry: record.industry || null,
+    tech_stack: asArray(record.tech_stack).length ? asArray(record.tech_stack) : null,
+    recommended_ai: asArray(record.recommended_ai).length ? asArray(record.recommended_ai) : null,
+  };
+
+  if (includePrompt) {
+    card.prompt_text = entry.prompt;
+    card.prompt_chars = entry.prompt.length;
+    card.attribution = sourceAttribution(record.source_id, entry.sources);
+  }
+
+  return card;
+}
+
+export function createCatalog(options = {}) {
+  const root = path.resolve(options.root || process.env.CATALOG_ROOT || REPO_ROOT);
+  const dataDir = path.join(root, 'data');
+  const baseUrl = options.baseUrl || process.env.PUBLIC_CATALOG_BASE_URL || 'https://wintertool.bond';
+
+  const metaRaw = readJson(path.join(dataDir, 'catalog-meta.json'));
+  const meta = Array.isArray(metaRaw) ? metaRaw : metaRaw.cards;
+  if (!Array.isArray(meta) || meta.length === 0) {
+    throw new Error('catalog-meta.json must contain a non-empty card array');
+  }
+
+  const lite = readJson(path.join(dataDir, 'catalog-lite.json'));
+  const textIndex = readJson(path.join(dataDir, 'catalog-text-index.json'));
+  const sourcesRaw = readJson(path.join(dataDir, 'catalog_sources.json'));
+  const sources = new Map(
+    (Array.isArray(sourcesRaw) ? sourcesRaw : [])
+      .filter((source) => source && source.id)
+      .map((source) => [source.id, source]),
+  );
+
+  if (Number(lite.total) !== meta.length) {
+    throw new Error(`catalog count mismatch: lite=${lite.total} meta=${meta.length}`);
+  }
+
+  const hash = crypto.createHash('sha256');
+  hash.update(JSON.stringify(meta));
+  hash.update(JSON.stringify(textIndex));
+
+  const entries = [];
+  const byId = new Map();
+  for (let order = 0; order < meta.length; order += 1) {
+    const record = meta[order];
+    if (!record || !record.id) throw new Error(`invalid card record at index ${order}`);
+    if (byId.has(record.id)) throw new Error(`duplicate card id: ${record.id}`);
+
+    const rel = textIndex[record.id];
+    if (!rel) throw new Error(`missing text index entry for ${record.id}`);
+    const textPath = path.join(dataDir, rel);
+    if (!fs.existsSync(textPath)) throw new Error(`missing prompt text for ${record.id}: ${rel}`);
+    const prompt = fs.readFileSync(textPath, 'utf8');
+    if (!prompt.trim()) throw new Error(`empty prompt text for ${record.id}`);
+
+    hash.update(prompt);
+
+    const tags = asArray(record.tags);
+    const search = {
+      title: normalize(record.title),
+      description: normalize(record.description),
+      tags: normalize(tags.join(' ')),
+      category: normalize(record.category),
+      type: normalize(record.type),
+      author: normalize(record.author),
+      industry: normalize(record.industry),
+      tech: normalize(asArray(record.tech_stack).join(' ')),
+      prompt: normalize(prompt),
+    };
+
+    const entry = {
+      record,
+      prompt,
+      order,
+      mediaKind: mediaKind(record),
+      sources,
+      search,
+      allText: [
+        search.title,
+        search.description,
+        search.tags,
+        search.category,
+        search.type,
+        search.author,
+        search.industry,
+        search.tech,
+        search.prompt,
+      ].join(' '),
+    };
+
+    entries.push(entry);
+    byId.set(record.id, entry);
+  }
+
+  const computedVersion = 'dev-' + hash.digest('hex').slice(0, 12);
+  const catalogVersion = options.version || process.env.CATALOG_VERSION || computedVersion;
+
+  function searchCards(input = {}) {
+    const query = String(input.query ?? '').trim();
+    if (query.length > 200) throw new Error('query must be 200 characters or fewer');
+
+    const normalizedQuery = normalize(query);
+    const tokens = normalizedQuery.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const limit = Math.min(Math.max(Number(input.limit) || 10, 1), 50);
+    const offset = Math.max(Number(input.offset) || 0, 0);
+    const category = normalize(input.category);
+    const type = normalize(input.type);
+    const sourceKind = normalize(input.source_kind);
+    const requestedMedia = normalize(input.media_kind);
+    const sort = input.sort === 'curated' ? 'curated' : 'relevance';
+
+    const filtered = entries.filter((entry) => {
+      if (category && entry.search.category !== category) return false;
+      if (type && entry.search.type !== type) return false;
+      if (sourceKind && normalize(entry.record.source_kind || 'motionsites') !== sourceKind) return false;
+      if (requestedMedia && entry.mediaKind !== requestedMedia) return false;
+      if (input.is_free === true && entry.record.is_free !== true) return false;
+      if (input.is_free === false && entry.record.is_free === true) return false;
+      if (!normalizedQuery) return true;
+      return tokens.every((token) => entry.allText.includes(token));
+    });
+
+    const scored = filtered.map((entry) => ({
+      entry,
+      score: normalizedQuery ? scoreRecord(entry, normalizedQuery, tokens) : 0,
+    }));
+
+    scored.sort((a, b) => {
+      if (normalizedQuery && sort === 'relevance' && a.score !== b.score) return b.score - a.score;
+      const ao = typeof a.entry.record.sort_order === 'number' ? a.entry.record.sort_order : Number.POSITIVE_INFINITY;
+      const bo = typeof b.entry.record.sort_order === 'number' ? b.entry.record.sort_order : Number.POSITIVE_INFINITY;
+      if (ao !== bo) return ao - bo;
+      return a.entry.order - b.entry.order;
+    });
+
+    const items = scored.slice(offset, offset + limit).map(({ entry }) => {
+      const card = publicRecord(entry, { baseUrl });
+      if (normalizedQuery) {
+        const snippet = snippetFor(entry, tokens);
+        if (snippet) card.match_snippet = snippet;
+      }
+      return card;
+    });
+
+    const total = scored.length;
+    return {
+      catalog_version: catalogVersion,
+      total,
+      limit,
+      offset,
+      next_offset: offset + items.length < total ? offset + items.length : null,
+      items,
+    };
+  }
+
+  function getCard(id) {
+    const entry = byId.get(String(id || ''));
+    if (!entry) return null;
+    return {
+      catalog_version: catalogVersion,
+      card: publicRecord(entry, { baseUrl, includePrompt: true }),
+    };
+  }
+
+  function getStats() {
+    const categories = {};
+    const types = {};
+    let complete = 0;
+    let images = 0;
+    let videos = 0;
+    let concepts = 0;
+    let motionsites = 0;
+    let community = 0;
+
+    for (const entry of entries) {
+      const record = entry.record;
+      categories[record.category] = (categories[record.category] || 0) + 1;
+      types[record.type] = (types[record.type] || 0) + 1;
+      if (entry.prompt.trim()) complete += 1;
+      if (entry.mediaKind === 'image') images += 1;
+      else if (entry.mediaKind === 'video') videos += 1;
+      else concepts += 1;
+      if ((record.source_kind || 'motionsites') === 'community') community += 1;
+      else motionsites += 1;
+    }
+
+    return {
+      catalog_version: catalogVersion,
+      total: entries.length,
+      complete,
+      images,
+      videos,
+      concepts,
+      motionsites,
+      community,
+      categories,
+      types,
+    };
+  }
+
+  return {
+    root,
+    baseUrl,
+    catalogVersion,
+    size: entries.length,
+    searchCards,
+    getCard,
+    getStats,
+  };
+}
+
+export { mediaKind, normalize };

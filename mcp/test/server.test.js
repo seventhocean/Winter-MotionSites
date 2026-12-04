@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { createMcpHandler } from '@modelcontextprotocol/server';
+
+import { createCatalog } from '../src/catalog.js';
+import { buildMcpServer } from '../src/server-factory.js';
+
+const catalog = createCatalog();
+
+async function withClient(run) {
+  const handler = createMcpHandler(() => buildMcpServer(catalog));
+  const transport = new StreamableHTTPClientTransport(new URL('http://test.local/mcp'), {
+    fetch: (url, init) => handler.fetch(new Request(url, init)),
+  });
+  const client = new Client({ name: 'motionsites-test', version: '0.1.0' }, {
+    versionNegotiation: { mode: 'auto' },
+  });
+  await client.connect(transport);
+  try {
+    await run(client);
+  } finally {
+    await client.close();
+    await handler.close();
+  }
+}
+
+test('tools/list exposes the three read-only tools', async () => {
+  await withClient(async (client) => {
+    const { tools } = await client.listTools();
+    assert.deepEqual(tools.map((tool) => tool.name).sort(), [
+      'get_card',
+      'get_catalog_stats',
+      'search_cards',
+    ]);
+    assert.ok(tools.every((tool) => tool.annotations?.readOnlyHint === true));
+  });
+});
+
+test('search_cards and get_card are callable over MCP', async () => {
+  await withClient(async (client) => {
+    const search = await client.callTool({
+      name: 'search_cards',
+      arguments: { query: '3D', limit: 1 },
+    });
+    assert.notEqual(search.isError, true);
+    const payload = JSON.parse(search.content[0].text);
+    assert.equal(payload.items.length, 1);
+
+    const card = await client.callTool({
+      name: 'get_card',
+      arguments: { id: payload.items[0].id },
+    });
+    assert.notEqual(card.isError, true);
+    const cardPayload = JSON.parse(card.content[0].text);
+    assert.equal(cardPayload.card.id, payload.items[0].id);
+    assert.ok(cardPayload.card.prompt_text.length > 0);
+  });
+});
+
+test('unknown card IDs return an MCP tool error', async () => {
+  await withClient(async (client) => {
+    const result = await client.callTool({
+      name: 'get_card',
+      arguments: { id: 'no-such-card' },
+    });
+    assert.equal(result.isError, true);
+    assert.match(result.content[0].text, /CARD_NOT_FOUND/);
+  });
+});
+
+test('resources expose the summary and card template', async () => {
+  await withClient(async (client) => {
+    const summary = await client.readResource({ uri: 'motionsites://catalog/summary' });
+    const stats = JSON.parse(summary.contents[0].text);
+    assert.equal(stats.total, 968);
+
+    const templates = await client.listResourceTemplates();
+    assert.ok(templates.resourceTemplates.some((item) => item.uriTemplate === 'motionsites://cards/{id}'));
+
+    const card = await client.readResource({ uri: 'motionsites://cards/dreamcore-landing' });
+    const payload = JSON.parse(card.contents[0].text);
+    assert.equal(payload.card.id, 'dreamcore-landing');
+  });
+});
