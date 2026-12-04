@@ -167,7 +167,9 @@ select:focus{border-color:var(--accent)}
   opacity:0;transform:translateY(8px);
   animation:cardIn .42s ease forwards;
   transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
-  box-shadow:var(--shadow-sm)
+  box-shadow:var(--shadow-sm);
+  content-visibility:auto;
+  contain-intrinsic-size:auto 320px
 }
 .card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:var(--shadow)}
 @keyframes cardIn{to{opacity:1;transform:translateY(0)}}
@@ -296,7 +298,7 @@ dialog.modal-dialog{
   border:1px solid var(--line);border-radius:18px;background:#0a0c12;color:var(--text);padding:0;margin:auto;
   box-shadow:var(--shadow);overflow:hidden
 }
-dialog.modal-dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+dialog.modal-dialog::backdrop{background:rgba(0,0,0,.72)}
 .modal{display:flex;flex-direction:column;height:100%}
 .modal .head{
   display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:#0d1019
@@ -475,6 +477,6 @@ footer.app-footer a{color:var(--accent)}
 </div>
 
 <script>(function(){var g=document.getElementById("grid");if(!g)return;window.__MS_CLEAR_SKELETONS=function(){var s=g.querySelectorAll(".card.skeleton");for(var i=0;i<s.length;i++)s[i].remove();g.dataset.state=g.children.length?"ready":"empty"};})();</script>
-<script src="ms_script.js?v=20261122v14" defer></script>
+<script src="ms_script.js?v=20261204v1" defer></script>
 </body>
 </html>

@@ -197,10 +197,37 @@ function debounce(fn, ms) {
 async function fetchJSON(url) {
   // BUST-CACHE: append a build stamp so each deploy invalidates browser caches.
   const sep = url.includes('?') ? '&' : '?';
-  const fullUrl = url + sep + 'v=20261122v14';
+  const fullUrl = url + sep + 'v=20261204v1';
   const res = await fetch(fullUrl, { cache: 'no-store' });
   if (!res.ok) throw new Error('fetchJSON ' + url + ' ' + res.status);
   return res.json();
+}
+
+let __MS_DETAILS_PROMISE = null;
+
+function loadDetails() {
+  if (window.__MS_DETAILS_CACHE__) return Promise.resolve(window.__MS_DETAILS_CACHE__);
+  if (!__MS_DETAILS_PROMISE) {
+    __MS_DETAILS_PROMISE = fetchJSON('data/catalog-details.json')
+      .then(function (value) {
+        window.__MS_DETAILS_CACHE__ = value || {};
+        return window.__MS_DETAILS_CACHE__;
+      })
+      .catch(function () {
+        window.__MS_DETAILS_CACHE__ = {};
+        return {};
+      });
+  }
+  return __MS_DETAILS_PROMISE;
+}
+
+function ensureTextIndex() {
+  if (!__MS_TEXT_INDEX_PROMISE) {
+    __MS_TEXT_INDEX_PROMISE = fetchJSON('data/catalog-text-index.json')
+      .then(function (v) { __MS_TEXT_INDEX = v; return v; })
+      .catch(function (e) { return {}; });
+  }
+  return __MS_TEXT_INDEX_PROMISE;
 }
 
 async function loadPromptText(id) {
@@ -209,17 +236,12 @@ async function loadPromptText(id) {
   if (__MS_TEXT_PROMISES[id]) return __MS_TEXT_PROMISES[id];
   // Dedupe: when N parallel calls fire before the first one resolves,
   // they all share the same in-flight promise instead of N duplicate fetches.
-  if (!__MS_TEXT_INDEX_PROMISE) {
-    __MS_TEXT_INDEX_PROMISE = fetchJSON('data/catalog-text-index.json')
-      .then(function (v) { __MS_TEXT_INDEX = v; return v; })
-      .catch(function (e) { return {}; });
-  }
-  const idx = await __MS_TEXT_INDEX_PROMISE;
+  const idx = await ensureTextIndex();
   const rel = idx[id];
   if (!rel) { __MS_TEXT_CACHE[id] = ''; return ''; }
   const p = (async function () {
     try {
-      const res = await fetch('data/' + rel + '?v=20261122v14', { cache: 'no-store' });
+      const res = await fetch('data/' + rel + '?v=20261204v1', { cache: 'no-store' });
       if (!res.ok) throw new Error('text ' + id + ' ' + res.status);
       const txt = await res.text();
       __MS_TEXT_CACHE[id] = txt;
@@ -366,7 +388,7 @@ function mediaOf(x, forPreview) {
   if (x.local_kind === 'mp4') return '<video src="' + esc(x.local_rel) + '" ' + (forPreview ? 'controls ' : '') + 'autoplay loop muted playsinline preload="metadata"></video>';
   if (x.local_kind === 'hls') return placeholderHTML(x, { big: forPreview });
   if (x.local_kind === 'webp' || x.local_kind === 'gif' || x.local_kind === 'png' || x.local_kind === 'jpeg') {
-    return '<img src="' + esc(x.local_rel) + '" alt="' + esc(x.title) + '" loading="lazy" decoding="async">';
+    return '<img src="' + esc(x.local_rel) + '" alt="' + esc(x.title) + '" decoding="async">';
   }
   return placeholderHTML(x, { big: forPreview });
 }
@@ -623,6 +645,15 @@ function renderBatch(list, start, end) {
 // in-flight batch loop, otherwise batches from the previous list keep appending and
 // the grid shows a mix of two result sets.
 let __MS_RENDER_GEN = 0;
+let __MS_RENDER_PAUSED = false;
+let __MS_RENDER_RESUME = null;
+
+function resumeProgressiveRender() {
+  __MS_RENDER_PAUSED = false;
+  const resume = __MS_RENDER_RESUME;
+  __MS_RENDER_RESUME = null;
+  if (resume && typeof requestAnimationFrame !== 'undefined') requestAnimationFrame(resume);
+}
 
 function renderProgressive(list) {
   const gen = ++__MS_RENDER_GEN;
@@ -634,6 +665,7 @@ function renderProgressive(list) {
   let i = 0;
   function step() {
     if (gen !== __MS_RENDER_GEN) return; // superseded by a newer render
+    if (__MS_RENDER_PAUSED) { __MS_RENDER_RESUME = step; return; }
     const n = renderBatch(list, i, i + BATCH);
     i += n;
     if (i < list.length) requestAnimationFrame(step);
@@ -709,12 +741,24 @@ async function copyText(text) {
   }
 }
 
+function mergeDetails(card, details) {
+  if (!card || !details) return;
+  for (const key in details) {
+    if (details[key] !== undefined && card[key] === undefined) card[key] = details[key];
+  }
+}
+
 async function openItem(id) {
   current = DATA.find((x) => x.id === id);
   if (!current) return;
-  // Lazy-load modal-only fields (image/video URLs, source links, tags) from a separate file
-  if(!window.__MS_DETAILS_CACHE__){try{window.__MS_DETAILS_CACHE__=await fetchJSON("data/catalog-details.json");}catch(e){window.__MS_DETAILS_CACHE__={};}}
-  const _d=window.__MS_DETAILS_CACHE__[current.id];if(_d){for(const _k in _d){if(current[_k]===undefined)current[_k]=_d[_k];}}
+
+  const openId = current.id;
+  // Stop adding cards while the modal is open; a long progressive render can
+  // otherwise compete with the dialog's first paint and click handling.
+  __MS_RENDER_PAUSED = true;
+  const cachedDetails = window.__MS_DETAILS_CACHE__;
+  if (cachedDetails) mergeDetails(current, cachedDetails[openId]);
+
   const isVideo = current.local_kind === 'mp4' || current.local_kind === 'hls';
   $('title').innerHTML = esc(current.title) + ' <small>' + esc(current.id) + '</small>';
   $('description').textContent = current.description || '—';
@@ -724,26 +768,39 @@ async function openItem(id) {
     '<span class="tag" id="prompt-state-tag" style="color:var(--orange);border-color:rgba(255,186,114,.45)">' + t('modalLoading') + '</span>',
     current.local_rel ? '<span class="tag">' + (isVideo ? t('video') : t('visual')) + '</span>' : '<span class="tag">' + t('conceptBadge') + '</span>'
   ].join('');
-  $('preview').innerHTML = mediaOf(current, true);
   $('prompt').textContent = t('modalLoading');
   $('prompt').dataset.mode = 'loading';
   $('copy').disabled = true;
   $('download').disabled = true;
-  try { $('dlg').showModal(); } catch (e) { /* not in secure context */ }
 
-  // Lazy-load the prompt body only when the modal opens
-  let body = current.prompt_text;
-  if (!body || !body.trim()) {
-    body = await loadPromptText(current.id);
-    current.prompt_text = body;
+  // Open immediately: details and the prompt body load in parallel after the
+  // dialog is visible, instead of delaying the first paint of the modal.
+  try { if (!$('dlg').open) $('dlg').showModal(); } catch (e) { /* not in secure context */ }
+  $('preview').innerHTML = mediaOf(current, true);
+
+  if (!cachedDetails) {
+    loadDetails().then(function (details) {
+      if (!current || current.id !== openId || !$('dlg').open) return;
+      mergeDetails(current, details[openId]);
+      $('description').textContent = current.description || '—';
+    });
   }
-  // If the user already closed the modal, stop here
-  if (!$('dlg').open) return;
+
+  // Start the prompt request before awaiting anything else so it overlaps with
+  // the details request and the modal's first paint.
+  let body = current.prompt_text;
+  if (!body || !body.trim()) body = await loadPromptText(current.id);
+  if (!current || current.id !== openId || !$('dlg').open) return;
+  current.prompt_text = body;
+
   const full = !!(body && body.trim());
   if (full) {
     $('prompt').textContent = body;
     $('prompt').dataset.mode = 'prompt';
   } else {
+    const details = await loadDetails();
+    if (!current || current.id !== openId || !$('dlg').open) return;
+    mergeDetails(current, details[openId]);
     $('prompt').innerHTML = metaPanelHTML(current);
     $('prompt').dataset.mode = 'meta';
   }
@@ -787,6 +844,7 @@ function closeModal() {
   // pause any playing video
   const v = $('preview').querySelector('video');
   if (v) try { v.pause(); } catch (e) {}
+  resumeProgressiveRender();
 }
 
 $('copy').addEventListener('click', async () => {
@@ -837,6 +895,7 @@ $('dlg').addEventListener('click', (e) => { if (e.target === $('dlg')) closeModa
 $('dlg').addEventListener('close', () => {
   const v = $('preview').querySelector('video');
   if (v) try { v.pause(); } catch (e) {}
+  resumeProgressiveRender();
 });
 $('toggle-density').addEventListener('click', () => {
   compact = !compact;
@@ -1032,6 +1091,15 @@ async function bootstrap() {
   // Smaller batch keeps the initial cold-cache FCP low; the rest is fetched lazily.
   const warm = DATA.slice(0, 4);
   warm.forEach(function (x) { loadPromptText(x.id); });
+
+  // 6) Prefetch modal-only data after the first paint. This removes the
+  // first-click wait without delaying the catalog's initial render.
+  const warmModalData = function () { loadDetails(); ensureTextIndex(); };
+  // Start early enough to cover the first click; both calls are idempotent.
+  setTimeout(warmModalData, 500);
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(warmModalData, { timeout: 2500 });
+  }
 }
 
 bootstrap();
