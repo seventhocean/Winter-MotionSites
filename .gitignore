@@ -72,7 +72,7 @@ scripts/_*.py
 /.env
 
 
-# Credential / secret leak prevention (NEVER commit GitHub tokens)
+# Credential / secret leak prevention (NEVER commit GitHub tokens or private keys)
 *.git-credentials
 .git-credentials
 UsersAdministrator*
@@ -80,6 +80,10 @@ UsersAdministrator*
 github-token*
 gh-token*
 git-credentials*
+*.key
+*.pem
+*.crt
+*.cer
 
 # Agent research scratch
 /_research/

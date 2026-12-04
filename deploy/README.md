@@ -52,7 +52,9 @@ Cloudflare returns **525**.
 
 ```bash
 sudo mkdir -p /etc/nginx/ssl
-# save the Origin Certificate and private key at the two paths above
+# Save the Origin Certificate and private key at the two paths above.
+# Never paste a private key into chat, a commit, or a ticket.
+sudo chmod 600 /etc/nginx/ssl/wintertool.bond.key
 sudo cp deploy/nginx-wintertool.conf /etc/nginx/sites-available/wintertool.conf
 sudo ln -sfn /etc/nginx/sites-available/wintertool.conf /etc/nginx/sites-enabled/wintertool.conf
 sudo nginx -t
