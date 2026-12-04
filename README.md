@@ -2,7 +2,7 @@
 
 **968 motion-driven UI prompt cards — each with a local preview and the complete prompt.**
 
-[Live catalogue](https://seventhocean.github.io/Winter-MotionSites/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Live catalogue](https://wintertool.bond/) · [MCP setup](https://wintertool.bond/mcp/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 MotionSites Prompts is a curated, self-contained catalogue of landing pages, hero sections,
 dashboards, pricing pages, portfolios and 3D showcases. Browse the visual reference, open a card,
@@ -123,8 +123,8 @@ Edit the source records, `ms_template.html` or `ms_script.js`, then rebuild.
 │   ├── community/             Community preview media
 │   └── fonts/                 Self-hosted woff2 subsets
 ├── scripts/                   Build, audit, verification and tests
-├── deploy/                    GitHub Pages / Cloudflare Pages helpers
-├── _headers                   Cache and security headers
+├── deploy/                    GitHub Pages + MCP/VPS deployment docs
+├── _headers                   Cache and security headers (host deployments)
 ├── _redirects                 Host-level redirects
 └── wrangler.toml              Cloudflare Pages configuration
 ```
@@ -187,41 +187,32 @@ guide at `/mcp/`. See [`mcp/PRD.md`](mcp/PRD.md) for the product contract and
 
 ## Deploy
 
+Current production:
+
+| Component | URL | Host |
+|---|---|---|
+| Catalogue | `https://wintertool.bond/` | GitHub Pages |
+| MCP tutorial | `https://wintertool.bond/mcp/` | GitHub Pages |
+| MCP API | `https://mcp.wintertool.bond/mcp` | Current VPS |
+
 ### GitHub Pages
 
-The static catalogue and the MCP tutorial are deployed to GitHub Pages. The workflow builds
-`public/` and uploads only that artifact, so MCP source, tests and deploy files are not
-published.
+The workflow builds `public/` and uploads only that artifact, so MCP source, tests and deploy
+files are not published. Pushes to `main` deploy automatically through
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
-Pushes to `main` deploy automatically through
-[`.github/workflows/pages.yml`](.github/workflows/pages.yml):
+The custom domain is `wintertool.bond`; `CNAME` is committed and `Enforce HTTPS` is enabled.
+The legacy `seventhocean.github.io/Winter-MotionSites/` URL redirects to the custom domain.
 
-**https://wintertool.bond/**
+### MCP VPS
 
-The VPS only hosts the MCP service; see [`deploy/README.md`](deploy/README.md).
-
-### Cloudflare Pages (optional)
-
-The repository also ships a Wrangler-based deployment helper. It builds a clean upload tree, skips
-`.git`, local scratch folders and files over 25 MiB, then runs `wrangler pages deploy`.
-
-```powershell
-$env:CLOUDFLARE_API_TOKEN = "<token with Pages:Edit>"
-.\deploy\deploy-wrangler.ps1 -CommitHash <sha> -CommitMessage "release" -Branch master
-```
-
-`-Branch master` is the production branch for the existing `motionsites-prompts` project. Any other
-branch name produces only a preview URL.
-
-### Custom domain
-
-Because this is a static site, a custom domain only needs DNS and host configuration:
-
-- **GitHub Pages** — Settings → Pages → Custom domain, then add the matching `CNAME` record.
-- **Cloudflare Pages** — Custom domains → add the hostname, then add the matching DNS record.
+Only the MCP container runs on the VPS. It binds to `127.0.0.1:13000`; the host nginx exposes
+`mcp.wintertool.bond`. See [`deploy/README.md`](deploy/README.md) for the runbook and
+[`deploy/github-pages.md`](deploy/github-pages.md) for the DNS/cutover steps.
 
 GitHub Pages manages caching for the Pages deployment. `_headers` only applies to host-based
-deployments (for example the Cloudflare Pages helper or a self-hosted nginx mirror).
+deployments (for example a self-hosted nginx mirror). The Wrangler/Cloudflare Pages helpers under
+`deploy/` are legacy and are not used in production.
 
 ---
 
@@ -232,7 +223,7 @@ Optional smoke test against a deployed site (requires Playwright):
 ```bash
 python3 -m pip install playwright
 python3 -m playwright install chromium
-python3 scripts/verify_live_sample.py --base https://seventhocean.github.io/Winter-MotionSites/ --n 40
+python3 scripts/verify_live_sample.py --base https://wintertool.bond/ --n 40
 ```
 
 It samples previews across the catalogue, decodes each one in a fresh browser context and reports
