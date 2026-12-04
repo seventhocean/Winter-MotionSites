@@ -21,6 +21,48 @@ function normalize(value) {
     .trim();
 }
 
+const CJK_CHAR = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/;
+const CJK_STOP_RE = /[的了和与及或在是有个款种带让把从到对也就都很超又而并等为以于之被将着过吗呢吧啊]/;
+
+// Chinese has no spaces, so treating a whole phrase as one token only matches
+// cards that contain that exact phrase. Segment CJK runs into overlapping
+// character bigrams instead: "深色背景的落地页" also finds cards that contain
+// 深色 and 落地页. A card must cover at least half of the bigrams to be
+// considered relevant; short queries still behave like exact terms.
+function analyzeQuery(normalizedQuery) {
+  const ascii = [];
+  const terms = [];
+  for (const part of normalizedQuery.split(/[^\p{L}\p{N}]+/u).filter(Boolean)) {
+    const runs = part.match(/[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]+|[^\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]+/g) || [part];
+    for (const run of runs) {
+      if (!CJK_CHAR.test(run)) {
+        ascii.push(run);
+        continue;
+      }
+      for (const segment of run.split(CJK_STOP_RE)) {
+        if (!segment) continue;
+        if (segment.length === 1) {
+          terms.push(segment);
+          continue;
+        }
+        for (let i = 0; i < segment.length - 1; i += 1) terms.push(segment.slice(i, i + 2));
+      }
+    }
+  }
+  // A query made only of function words would otherwise match everything.
+  if (!terms.length && !ascii.length && CJK_CHAR.test(normalizedQuery)) terms.push(normalizedQuery);
+  const need = terms.length <= 2 ? terms.length : Math.max(2, Math.ceil(terms.length * 0.5));
+  return { ascii, terms, need };
+}
+
+function cjkCoverage(entry, terms) {
+  let matched = 0;
+  for (const term of terms) {
+    if (entry.allText.includes(term)) matched += 1;
+  }
+  return matched;
+}
+
 function asArray(value) {
   return Array.isArray(value) ? value.filter((item) => typeof item === 'string' && item.trim()) : [];
 }
@@ -225,7 +267,8 @@ export function createCatalog(options = {}) {
     if (query.length > 200) throw new Error('query must be 200 characters or fewer');
 
     const normalizedQuery = normalize(query);
-    const tokens = normalizedQuery.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const { ascii: asciiTokens, terms: cjkTerms, need: cjkNeed } = analyzeQuery(normalizedQuery);
+    const matchTokens = asciiTokens.concat(cjkTerms);
     const limit = Math.min(Math.max(Number(input.limit) || 10, 1), 50);
     const offset = Math.max(Number(input.offset) || 0, 0);
     const category = normalize(input.category);
@@ -242,13 +285,20 @@ export function createCatalog(options = {}) {
       if (input.is_free === true && entry.record.is_free !== true) return false;
       if (input.is_free === false && entry.record.is_free === true) return false;
       if (!normalizedQuery) return true;
-      return tokens.every((token) => entry.allText.includes(token));
+      if (!asciiTokens.every((token) => entry.allText.includes(token))) return false;
+      if (!cjkTerms.length) return true;
+      return cjkCoverage(entry, cjkTerms) >= cjkNeed;
     });
 
-    const scored = filtered.map((entry) => ({
-      entry,
-      score: normalizedQuery ? scoreRecord(entry, normalizedQuery, tokens) : 0,
-    }));
+    const scored = filtered.map((entry) => {
+      if (!normalizedQuery) return { entry, score: 0 };
+      let score = scoreRecord(entry, normalizedQuery, matchTokens);
+      if (cjkTerms.length) {
+        const matched = cjkCoverage(entry, cjkTerms);
+        score += Math.round(60 * (matched / cjkTerms.length)) + matched * 4;
+      }
+      return { entry, score };
+    });
 
     scored.sort((a, b) => {
       if (normalizedQuery && sort === 'relevance' && a.score !== b.score) return b.score - a.score;
@@ -261,7 +311,7 @@ export function createCatalog(options = {}) {
     const items = scored.slice(offset, offset + limit).map(({ entry }) => {
       const card = publicRecord(entry, { baseUrl });
       if (normalizedQuery) {
-        const snippet = snippetFor(entry, tokens);
+        const snippet = snippetFor(entry, matchTokens);
         if (snippet) card.match_snippet = snippet;
       }
       return card;

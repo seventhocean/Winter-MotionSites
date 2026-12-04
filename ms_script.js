@@ -197,7 +197,7 @@ function debounce(fn, ms) {
 async function fetchJSON(url) {
   // BUST-CACHE: append a build stamp so each deploy invalidates browser caches.
   const sep = url.includes('?') ? '&' : '?';
-  const fullUrl = url + sep + 'v=20261204v2';
+  const fullUrl = url + sep + 'v=20261204v3';
   const res = await fetch(fullUrl, { cache: 'no-store' });
   if (!res.ok) throw new Error('fetchJSON ' + url + ' ' + res.status);
   return res.json();
@@ -251,7 +251,7 @@ async function loadPromptText(id) {
   if (!rel) { __MS_TEXT_CACHE[id] = ''; return ''; }
   const p = (async function () {
     try {
-      const res = await fetch('data/' + rel + '?v=20261204v2', { cache: 'no-store' });
+      const res = await fetch('data/' + rel + '?v=20261204v3', { cache: 'no-store' });
       if (!res.ok) throw new Error('text ' + id + ' ' + res.status);
       const txt = await res.text();
       __MS_TEXT_CACHE[id] = txt;
@@ -602,6 +602,38 @@ function cardHTML(x) {
     + '</div></div></article>';
 }
 
+// Chinese has no spaces, so a whole phrase would only match cards containing
+// that exact phrase. Match overlapping CJK bigrams instead; a card has to cover
+// at least half of them. Mirrors analyzeQuery() in mcp/src/catalog.js.
+const CJK_CHAR = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/;
+const CJK_STOP_RE = /[的了和与及或在是有个款种带让把从到对也就都很超又而并等为以于之被将着过吗呢吧啊]/;
+
+function analyzeQuery(query) {
+  const ascii = [];
+  const terms = [];
+  query.split(/[^\p{L}\p{N}]+/u).filter(Boolean).forEach(function (part) {
+    const runs = part.match(/[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]+|[^\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]+/g) || [part];
+    runs.forEach(function (run) {
+      if (!CJK_CHAR.test(run)) {
+        ascii.push(run);
+        return;
+      }
+      run.split(CJK_STOP_RE).forEach(function (segment) {
+        if (!segment) return;
+        if (segment.length === 1) {
+          terms.push(segment);
+          return;
+        }
+        for (let i = 0; i < segment.length - 1; i += 1) terms.push(segment.slice(i, i + 2));
+      });
+    });
+  });
+  // A query made only of function words would otherwise match everything.
+  if (!terms.length && !ascii.length && CJK_CHAR.test(query)) terms.push(query);
+  const need = terms.length <= 2 ? terms.length : Math.max(2, Math.ceil(terms.length * 0.5));
+  return { ascii: ascii, terms: terms, need: need };
+}
+
 function render() {
   const q = $('q').value.trim().toLowerCase();
   const cat = $('cat').value, type = $('type').value, media = $('media').value;
@@ -616,10 +648,16 @@ function render() {
   if (sourceKind) list = list.filter((x) => (x.source_kind || 'motionsites') === sourceKind);
   if (sourceTrack) list = list.filter((x) => x.source_id === sourceTrack);
   if (q) {
-    const tokens = q.split(/\s+/).filter(Boolean);
+    const parsed = analyzeQuery(q);
     list = list.filter((x) => {
       const hay = (x.title + ' ' + (x.description || '') + ' ' + x.id + ' ' + (x.category || '') + ' ' + (x.type || '') + ' ' + x.prompt_text + ' ' + (x.source_repo || '') + ' ' + (x.source_path || '') + ' ' + (Array.isArray(x.tags) ? x.tags.join(' ') : '')).toLowerCase();
-      return tokens.every((tk) => hay.includes(tk));
+      if (!parsed.ascii.every((tk) => hay.includes(tk))) return false;
+      if (!parsed.terms.length) return true;
+      let matched = 0;
+      for (const tk of parsed.terms) {
+        if (hay.includes(tk)) matched += 1;
+      }
+      return matched >= parsed.need;
     });
   }
   $('count').innerHTML = '<b style="color:var(--text)">' + list.length.toLocaleString() + '</b> ' + t('resultsSuffix') + ' · ' + t('totalSuffix') + ' ' + DATA.length.toLocaleString() + ' ' + t('prompts');

@@ -70,3 +70,35 @@ test('unknown cards return null', () => {
 test('query length is bounded', () => {
   assert.throws(() => catalog.searchCards({ query: 'x'.repeat(201) }), /200/);
 });
+
+test('Chinese natural-language queries match beyond the exact phrase', () => {
+  const broad = catalog.searchCards({ query: '深色', limit: 5 });
+  const natural = catalog.searchCards({ query: '深色背景的落地页', limit: 5 });
+  assert.ok(natural.total > 0);
+  assert.ok(natural.items.length > 0);
+  assert.ok(natural.total < broad.total);
+});
+
+test('stopword-only Chinese queries do not match the whole catalog', () => {
+  const result = catalog.searchCards({ query: '的', limit: 5 });
+  assert.ok(result.total > 0);
+  assert.ok(result.total < 968);
+});
+
+test('CJK bigrams keep words that contain function characters', () => {
+  const result = catalog.searchCards({ query: '中文', limit: 5 });
+  assert.ok(result.total > 0);
+  assert.ok(result.items.length > 0);
+});
+
+test('Chinese exact terms keep their precision', () => {
+  const result = catalog.searchCards({ query: '玻璃拟态', limit: 10 });
+  assert.ok(result.total >= 1);
+  assert.ok(result.total <= 5);
+});
+
+test('ASCII-only queries keep token AND semantics', () => {
+  assert.equal(catalog.searchCards({ query: '3D' }).total, 325);
+  assert.equal(catalog.searchCards({ query: 'dark hero' }).total, 552);
+});
+
