@@ -427,9 +427,10 @@ Cloudflare（代理）
 
 - `wintertool.bond` 与 `www` 使用 GitHub Pages 的 A/AAAA 或 CNAME 记录；Cloudflare 先用 **DNS only**，避免干扰 Pages 的域名校验与证书；
 - `mcp.wintertool.bond` 指向当前 VPS，Cloudflare 代理保持开启；
-- Cloudflare 使用 **Full (strict)**；VPS 安装覆盖 `mcp.wintertool.bond` 的 Origin Certificate；
+- 当前 VPS 使用 `mcp.wintertool.bond` 的自签证书，Cloudflare SSL/TLS 模式为 **Full**（证书有效期至 2029-03-08）；
+- 如果改用 Cloudflare Origin Certificate，可将模式提升为 **Full (strict)**；
 - VPS nginx 只暴露 `mcp` 子域，不再提供主站静态文件；
-- 如果 Cloudflare 返回 525，说明 MCP 源站证书或 Full (strict) 配置不完整。
+- 如果 Cloudflare 返回 525/526，检查源站证书和 SSL/TLS 模式是否匹配。
 
 注意：`wintertool.bond/mcp/` 是给人看的教程页，`mcp.wintertool.bond/mcp` 才是 MCP Endpoint，页面中必须显著区分。
 
@@ -654,7 +655,7 @@ Cloudflare（代理）
 6. **来源与 license**：有 `source_id` 时返回归属信息，是否需要在每个搜索结果中展示。
 7. **部署环境**：是否需要额外的 `mcp-staging.wintertool.bond` 预发布域名。
 8. **教程页语言**：默认中英双语，是否还需要其他语言。
-9. **Cloudflare 代理**：已开启；需配置 Origin Certificate 和 Full (strict)，后续再决定边缘缓存规则。
+9. **Cloudflare 代理**：已开启；MCP 源站当前使用自签证书 + Full，证书 2029-03-08 到期；后续可换 Origin Certificate 并升级 Full (strict)。
 
 ---
 

@@ -98,9 +98,10 @@ cd mcp && PORT=3100 npm start                # host port 3000 is already taken b
   `deploy/nginx-mcp.conf` reverse-proxies `mcp.wintertool.bond`. The old full static nginx block
   must be disabled after the Pages DNS cutover.
 - The host already runs nginx on 80/443 for multiple sites. Do not start Caddy or bind those ports
-  from Compose. Cloudflare proxies `mcp.wintertool.bond`; use an Origin Certificate and
-  SSL/TLS **Full (strict)**, otherwise Cloudflare returns 525. For `wintertool.bond`/`www`,
-  use **DNS only** while GitHub Pages validates the custom domain.
+  from Compose. Cloudflare proxies `mcp.wintertool.bond`; the current origin uses a self-signed
+  certificate with SSL/TLS **Full** (expires 2029-03-08). A Cloudflare Origin Certificate would
+  allow **Full (strict)** instead. For `wintertool.bond`/`www`, use **DNS only**; GitHub Pages
+  manages their HTTPS certificate.
 - Full GitHub + Cloudflare cutover steps are in `deploy/github-pages.md`.
 - Cloudflare Pages (`wrangler.toml`, `deploy/*.ps1`) is legacy/optional. Production uses
   `-Branch master`; the helpers are Windows-oriented, so don't expect them to run on Linux.

@@ -64,7 +64,7 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-The config expects the Cloudflare Origin Certificate at:
+The config expects a certificate at:
 
 ```text
 /etc/nginx/ssl/wintertool.bond.pem
@@ -73,7 +73,11 @@ The config expects the Cloudflare Origin Certificate at:
 
 Keep the private key at mode `600`; never commit it or paste it into chat.
 
-Cloudflare SSL/TLS must be **Full (strict)**. If it is not, Cloudflare returns 525.
+The current deployment uses a **self-signed certificate for `mcp.wintertool.bond`**
+with Cloudflare SSL/TLS mode **Full**. The certificate expires **2029-03-08**;
+renew it before then. If you switch to a Cloudflare Origin Certificate, use
+**Full (strict)** instead. With Full (not strict), Cloudflare accepts the
+self-signed origin cert but does not verify the origin identity.
 
 ## Verify
 
