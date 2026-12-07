@@ -2,6 +2,28 @@
 
 All notable changes to this project.
 
+## [2.0.0] — 2026-12-07
+
+Frontend rebuilt as a gallery instead of a filter panel:
+
+- **Hero reel** — a live preview behind an editorial headline, with a numbered table of contents
+  (`01 Hero Section … 08 Portfolio`, plus the remaining 54 categories).
+- **Three views** — *Reel* (one scene at a time), *Sheet* (contact sheet, no card chrome) and
+  *Index* (sortable table, no imagery).
+- **Command palette** — `/` or `⌘K` holds search and every filter; 62 categories and 33 types
+  collapse to their head with an expander.
+- **Screening room** — the modal is gone. A scene is a full-screen view with a blurred backdrop, a
+  prompt sheet with line numbers, section anchors and a character/token count, keyboard flipping
+  (`←` `→`), and its own URL (`#p/<id>`); `#c/<category>` filters by category.
+- **Two themes** — dark "darkroom" default and light "paper" mode (`T`), persisted in `localStorage`.
+- **Type and identity** — every card carries a stable `001`–`968` number; raw `type` slugs are
+  normalised and labelled (`Mobile`/`mobile`, `component`/`components` now group together).
+- **Fixed** — the media filter relied on `local_kind`, which is missing on 54 records (50 of them
+  videos), so "video" under-counted by 50. Kind is now derived from the preview extension.
+- **Fonts** — added a 159-glyph Noto Serif SC subset (400/600, ~30 KB each) so Chinese display
+  headlines are serif on Windows and Linux too; `fonts.css` is now `?v=3`.
+- `site/mcp/index.html` was re-skinned to the same tokens and follows `ms.theme`.
+
 ## [1.8.0] — 2026-11-25
 
 - Catalogue at **968 resources**, every card with a preview and a complete prompt.

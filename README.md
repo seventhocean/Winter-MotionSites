@@ -12,7 +12,8 @@ copy the prompt, or export it as Markdown. No account, no tracking, and no exter
 
 MotionSites Prompts 是一个离线优先的动效 UI 提示词资料库，收录 **968** 个落地页、Hero、仪表盘、
 定价页、作品集与 3D 展示案例。每张卡片都包含**本地预览**和**完整提示词**，支持按分类、类型、来源
-和媒体格式筛选，支持全文搜索、复制提示词、导出 Markdown、中英双语界面和键盘操作。
+和媒体格式筛选（`⌘K` 命令面板），提供放映 / 印相 / 索引三种视图、复制提示词、导出 Markdown、
+明暗两套主题、中英双语界面和全键盘操作。
 
 整个站点是纯静态页面：无后端、无登录、无第三方追踪，运行时不依赖外部 CDN。
 
@@ -40,11 +41,16 @@ MotionSites Prompts 是一个离线优先的动效 UI 提示词资料库，收�
   on an external image host, font CDN or API at runtime.
 - **Fast browsing** — metadata loads once; prompt bodies are lazy-loaded per card; preview media is
   loaded only when needed.
-- **Search and filters** — search titles, descriptions, prompts and tags; filter by category, type,
-  source (MotionSites / Community) and media format (static & motion / video / concept art).
-- **Prompt workflow** — open a card to read the complete prompt, copy it to the clipboard, or export
-  it as a Markdown file.
-- **Keyboard friendly** — `/` focuses search, `Esc` closes the modal, `G` toggles compact density.
+- **Search and filters** — press `/` or `⌘K` for the command palette: search titles, descriptions,
+  prompts and tags, and filter by category, type, source (MotionSites / Community) and media format.
+- **Three views** — *Reel* (one scene at a time), *Sheet* (contact sheet of every preview) and
+  *Index* (a sortable table with no imagery, for finding a specific card among 968).
+- **Prompt workflow** — open a scene to read the complete prompt with line numbers and section
+  anchors, copy it to the clipboard, or export it as a Markdown file. Every scene has its own
+  shareable URL (`#p/<id>`).
+- **Keyboard friendly** — `/` or `⌘K` search, `1` `2` `3` switch views, `←` `→` flip through scenes,
+  `C` copies the prompt, `P` toggles the prompt sheet, `T` switches theme, `Esc` closes.
+- **Two themes** — a dark "darkroom" default and a light "paper" mode, remembered per browser.
 - **Bilingual UI** — 中文 / English, switchable at runtime.
 - **Static by design** — plain HTML, CSS and JavaScript. No framework, no bundler, no database.
 
@@ -79,8 +85,8 @@ index.html
     └── assets/previews/<id>.*          local preview, loaded lazily
 ```
 
-There is no backend. The page fetches static JSON, renders the grid, and requests a single prompt
-body when the modal opens.
+There is no backend. The page fetches static JSON, renders the catalogue, and requests a single prompt
+body when a scene is opened.
 
 ### Data model
 
@@ -112,7 +118,7 @@ Edit the source records, `ms_template.html` or `ms_script.js`, then rebuild.
 .
 ├── index.html                 Generated page — do not edit
 ├── ms_template.html           HTML shell and CSS
-├── ms_script.js               Client-side catalogue, filters and modal
+├── ms_script.js               Client-side catalogue, views, routing and command palette
 ├── data/
 │   ├── ms_prompts_merged.json    Source metadata
 │   ├── ms_prompts_with_text.json Source prompt bodies

@@ -75,3 +75,25 @@
   font-display: swap;
   src: url('jetbrains-mono-500-n.woff2') format('woff2');
 }
+/* Noto Serif SC, subset to the CJK glyphs the Chinese UI actually renders (159
+   characters, ~30 KB per weight). Fraunces has no CJK coverage, so without this
+   the Chinese display headlines fall back to a system sans on Windows and Linux.
+   To regenerate after changing the zh-CN strings in ms_script.js:
+     1. collect the unique CJK characters from the zh-CN dictionary
+     2. curl -A "<modern UA>" \
+        "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&text=<urlencoded chars>"
+     3. download the woff2 URL it returns over these two file names */
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('noto-serif-sc-400-subset.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('noto-serif-sc-600-subset.woff2') format('woff2');
+}
