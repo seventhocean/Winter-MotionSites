@@ -26,7 +26,7 @@ const { normalizeCategory, normalizeType } = require('./lib/category-utils');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA = path.join(ROOT, 'data');
-const BUILD_STAMP = '20261208v2';
+const BUILD_STAMP = '20261208v3';
 const MAX_PREVIEW_BYTES = 24 * 1024 * 1024;
 const IMAGE_KINDS = new Set(['webp', 'gif', 'png', 'jpeg']);
 const VIDEO_KINDS = new Set(['mp4', 'webm', 'hls']);

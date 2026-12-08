@@ -55,7 +55,8 @@
     "source_kind": "motionsites",
     "local_rel": "assets/previews/3d-jack-portfolio-hero.mp4",
     "sort_order": 30,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/previews/3d-jack-portfolio-hero.webp"
   },
   {
     "id": "art-landing",
@@ -67,7 +68,8 @@
     "local_rel": "assets/previews/art-landing.mp4",
     "sort_order": 35,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/art-landing.webp"
   },
   {
     "id": "aetheris-voyage-hero",
@@ -102,7 +104,8 @@
     "local_rel": "assets/previews/urban-jungle-hero.mp4",
     "sort_order": 90,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/urban-jungle-hero.webp"
   },
   {
     "id": "reveal-hero",
@@ -137,7 +140,8 @@
     "source_kind": "motionsites",
     "local_rel": "assets/previews/liquid-glass-agency.mp4",
     "sort_order": 100,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/previews/liquid-glass-agency.webp"
   },
   {
     "id": "luxury-editorial-ecommerce-design",
@@ -161,7 +165,8 @@
     "local_rel": "assets/previews/asme-hero.mp4",
     "sort_order": 140,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/asme-hero.webp"
   },
   {
     "id": "max-reed-portfolio",
@@ -184,7 +189,8 @@
     "source_kind": "motionsites",
     "local_rel": "assets/previews/mindloop-landing.mp4",
     "sort_order": 280,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/previews/mindloop-landing.webp"
   },
   {
     "id": "ember-dsgn-hero",
@@ -231,7 +237,8 @@
     "source_kind": "motionsites",
     "local_rel": "assets/previews/ai-designer-agency.mp4",
     "sort_order": 590,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/previews/ai-designer-agency.webp"
   },
   {
     "id": "convix-software-hero",
@@ -266,7 +273,8 @@
     "source_kind": "motionsites",
     "local_rel": "assets/previews/orbit-engineers.mp4",
     "sort_order": 810,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/previews/orbit-engineers.webp"
   },
   {
     "id": "3d-studio-pricing",
@@ -277,7 +285,8 @@
     "source_kind": "motionsites",
     "local_rel": "assets/previews/3d-studio-pricing.mp4",
     "sort_order": 999,
-    "is_free": false
+    "is_free": false,
+    "poster_rel": "assets/previews/3d-studio-pricing.webp"
   },
   {
     "id": "adhd-planner",
@@ -289,7 +298,8 @@
     "local_rel": "assets/previews/adhd-planner.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/adhd-planner.webp"
   },
   {
     "id": "ai-driving-assistant",
@@ -301,7 +311,8 @@
     "local_rel": "assets/previews/ai-driving-assistant.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/ai-driving-assistant.webp"
   },
   {
     "id": "ai-interface",
@@ -313,7 +324,8 @@
     "local_rel": "assets/previews/ai-interface.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/ai-interface.webp"
   },
   {
     "id": "ai-meeting-notes",
@@ -325,7 +337,8 @@
     "local_rel": "assets/previews/ai-meeting-notes.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/ai-meeting-notes.webp"
   },
   {
     "id": "ai-workflow-agents",
@@ -337,7 +350,8 @@
     "local_rel": "assets/previews/ai-workflow-agents.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/ai-workflow-agents.webp"
   },
   {
     "id": "cargo-group",
@@ -349,7 +363,8 @@
     "local_rel": "assets/previews/cargo-group.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/cargo-group.webp"
   },
   {
     "id": "cargox-mobile",
@@ -361,7 +376,8 @@
     "local_rel": "assets/previews/cargox-mobile.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/cargox-mobile.webp"
   },
   {
     "id": "celestial-renewal",
@@ -373,7 +389,8 @@
     "local_rel": "assets/previews/celestial-renewal.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/celestial-renewal.webp"
   },
   {
     "id": "church-community",
@@ -385,7 +402,8 @@
     "local_rel": "assets/previews/church-community.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/church-community.webp"
   },
   {
     "id": "cleantech",
@@ -397,7 +415,8 @@
     "local_rel": "assets/previews/cleantech.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/cleantech.webp"
   },
   {
     "id": "coffee-rewards",
@@ -409,7 +428,8 @@
     "local_rel": "assets/previews/coffee-rewards.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/coffee-rewards.webp"
   },
   {
     "id": "cosmos-interface",
@@ -421,7 +441,8 @@
     "local_rel": "assets/previews/cosmos-interface.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/cosmos-interface.webp"
   },
   {
     "id": "cozypaws",
@@ -433,7 +454,8 @@
     "local_rel": "assets/previews/cozypaws.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/cozypaws.webp"
   },
   {
     "id": "cross-border",
@@ -445,7 +467,8 @@
     "local_rel": "assets/previews/cross-border.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/cross-border.webp"
   },
   {
     "id": "f1-racing-hub",
@@ -457,7 +480,8 @@
     "local_rel": "assets/previews/f1-racing-hub.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/f1-racing-hub.webp"
   },
   {
     "id": "financial-suite",
@@ -469,7 +493,8 @@
     "local_rel": "assets/previews/financial-suite.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/financial-suite.webp"
   },
   {
     "id": "innovation-lab",
@@ -481,7 +506,8 @@
     "local_rel": "assets/previews/innovation-lab.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/innovation-lab.webp"
   },
   {
     "id": "innovation-studio",
@@ -493,7 +519,8 @@
     "local_rel": "assets/previews/innovation-studio.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/innovation-studio.webp"
   },
   {
     "id": "innovation-summit",
@@ -505,7 +532,8 @@
     "local_rel": "assets/previews/innovation-summit.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/innovation-summit.webp"
   },
   {
     "id": "integration-saas",
@@ -517,7 +545,8 @@
     "local_rel": "assets/previews/integration-saas.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/integration-saas.webp"
   },
   {
     "id": "lead-funnel",
@@ -529,7 +558,8 @@
     "local_rel": "assets/previews/lead-funnel.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/lead-funnel.webp"
   },
   {
     "id": "luxury-escapes",
@@ -541,7 +571,8 @@
     "local_rel": "assets/previews/luxury-escapes.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/luxury-escapes.webp"
   },
   {
     "id": "mind-body-healing",
@@ -553,7 +584,8 @@
     "local_rel": "assets/previews/mind-body-healing.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/mind-body-healing.webp"
   },
   {
     "id": "mood-tracker",
@@ -565,7 +597,8 @@
     "local_rel": "assets/previews/mood-tracker.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/mood-tracker.webp"
   },
   {
     "id": "movie-premiere",
@@ -577,7 +610,8 @@
     "local_rel": "assets/previews/movie-premiere.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/movie-premiere.webp"
   },
   {
     "id": "outdoor-apparel",
@@ -589,7 +623,8 @@
     "local_rel": "assets/previews/outdoor-apparel.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/outdoor-apparel.webp"
   },
   {
     "id": "oyla",
@@ -601,7 +636,8 @@
     "local_rel": "assets/previews/oyla.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/oyla.webp"
   },
   {
     "id": "pet-products",
@@ -613,7 +649,8 @@
     "local_rel": "assets/previews/pet-products.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/pet-products.webp"
   },
   {
     "id": "place-saver",
@@ -625,7 +662,8 @@
     "local_rel": "assets/previews/place-saver.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/place-saver.webp"
   },
   {
     "id": "product-studio",
@@ -637,7 +675,8 @@
     "local_rel": "assets/previews/product-studio.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/product-studio.webp"
   },
   {
     "id": "prompt-hero",
@@ -649,7 +688,8 @@
     "local_rel": "assets/previews/prompt-hero.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/prompt-hero.webp"
   },
   {
     "id": "remit-race",
@@ -661,7 +701,8 @@
     "local_rel": "assets/previews/remit-race.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/remit-race.webp"
   },
   {
     "id": "skills-lea",
@@ -673,7 +714,8 @@
     "local_rel": "assets/previews/skills-lea.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/skills-lea.webp"
   },
   {
     "id": "sky-estate",
@@ -685,7 +727,8 @@
     "local_rel": "assets/previews/sky-estate.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/sky-estate.webp"
   },
   {
     "id": "stillmind",
@@ -697,7 +740,8 @@
     "local_rel": "assets/previews/stillmind.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/stillmind.webp"
   },
   {
     "id": "subscription-agency",
@@ -709,7 +753,8 @@
     "local_rel": "assets/previews/subscription-agency.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/subscription-agency.webp"
   },
   {
     "id": "supplement-shop",
@@ -721,7 +766,8 @@
     "local_rel": "assets/previews/supplement-shop.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/supplement-shop.webp"
   },
   {
     "id": "tech-forward",
@@ -733,7 +779,8 @@
     "local_rel": "assets/previews/tech-forward.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/tech-forward.webp"
   },
   {
     "id": "travel-explorer",
@@ -745,7 +792,8 @@
     "local_rel": "assets/previews/travel-explorer.mp4",
     "sort_order": 999,
     "is_free": false,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/travel-explorer.webp"
   },
   {
     "id": "travel-journal",
@@ -757,7 +805,8 @@
     "local_rel": "assets/previews/travel-journal.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/travel-journal.webp"
   },
   {
     "id": "vision-reveal",
@@ -769,7 +818,8 @@
     "local_rel": "assets/previews/vision-reveal.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/vision-reveal.webp"
   },
   {
     "id": "wellbeing-os",
@@ -781,7 +831,8 @@
     "local_rel": "assets/previews/wellbeing-os.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/wellbeing-os.webp"
   },
   {
     "id": "wellness-companion",
@@ -793,7 +844,8 @@
     "local_rel": "assets/previews/wellness-companion.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/wellness-companion.webp"
   },
   {
     "id": "wellness-device",
@@ -805,7 +857,8 @@
     "local_rel": "assets/previews/wellness-device.mp4",
     "sort_order": 999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/wellness-device.webp"
   },
   {
     "id": "3d-collectible-hero",
@@ -2747,7 +2800,8 @@
     "source_kind": "motionsites",
     "local_rel": "assets/previews/acreage-farming-hero.mp4",
     "sort_order": 9999,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/previews/acreage-farming-hero.webp"
   },
   {
     "id": "akor-security",
@@ -2759,7 +2813,8 @@
     "local_rel": "assets/previews/akor-security.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/akor-security.webp"
   },
   {
     "id": "apex-saa-s",
@@ -2771,7 +2826,8 @@
     "local_rel": "assets/previews/apex-saa-s.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/apex-saa-s.webp"
   },
   {
     "id": "bloom-ai",
@@ -2783,7 +2839,8 @@
     "local_rel": "assets/previews/bloom-ai.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/bloom-ai.webp"
   },
   {
     "id": "club-x-investors",
@@ -2795,7 +2852,8 @@
     "local_rel": "assets/previews/club-x-investors.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/club-x-investors.webp"
   },
   {
     "id": "design-pro-academy",
@@ -2807,7 +2865,8 @@
     "local_rel": "assets/previews/design-pro-academy.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/design-pro-academy.webp"
   },
   {
     "id": "evr-ventures",
@@ -2819,7 +2878,8 @@
     "local_rel": "assets/previews/evr-ventures.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/evr-ventures.webp"
   },
   {
     "id": "finlytic-ai-agent",
@@ -2831,7 +2891,8 @@
     "local_rel": "assets/previews/finlytic-ai-agent.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/finlytic-ai-agent.webp"
   },
   {
     "id": "grow-ai-talent-platform",
@@ -2843,7 +2904,8 @@
     "local_rel": "assets/previews/grow-ai-talent-platform.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/grow-ai-talent-platform.webp"
   },
   {
     "id": "hr-saa-s-hero",
@@ -2855,7 +2917,8 @@
     "local_rel": "assets/previews/hr-saa-s-hero.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/hr-saa-s-hero.webp"
   },
   {
     "id": "mindloop",
@@ -2867,7 +2930,8 @@
     "local_rel": "assets/previews/mindloop.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/mindloop.webp"
   },
   {
     "id": "neo-vision",
@@ -2879,7 +2943,8 @@
     "local_rel": "assets/previews/neo-vision.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/neo-vision.webp"
   },
   {
     "id": "neuralyn",
@@ -2891,7 +2956,8 @@
     "local_rel": "assets/previews/neuralyn.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/neuralyn.webp"
   },
   {
     "id": "nexora-automation",
@@ -2903,7 +2969,8 @@
     "local_rel": "assets/previews/nexora-automation.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/nexora-automation.webp"
   },
   {
     "id": "nexus-it-solutions",
@@ -2915,7 +2982,8 @@
     "local_rel": "assets/previews/nexus-it-solutions.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/nexus-it-solutions.webp"
   },
   {
     "id": "nickel-payments",
@@ -2927,7 +2995,8 @@
     "local_rel": "assets/previews/nickel-payments.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/nickel-payments.webp"
   },
   {
     "id": "orbis-nft",
@@ -2939,7 +3008,8 @@
     "local_rel": "assets/previews/orbis-nft.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/orbis-nft.webp"
   },
   {
     "id": "orbit-web3",
@@ -2951,7 +3021,8 @@
     "local_rel": "assets/previews/orbit-web3.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/orbit-web3.webp"
   },
   {
     "id": "planet-orbit",
@@ -2963,7 +3034,8 @@
     "local_rel": "assets/previews/planet-orbit.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/planet-orbit.webp"
   },
   {
     "id": "power-ai",
@@ -2975,7 +3047,8 @@
     "local_rel": "assets/previews/power-ai.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/power-ai.webp"
   },
   {
     "id": "railroad.ai",
@@ -2987,7 +3060,8 @@
     "local_rel": "assets/previews/railroad.ai.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/railroad.ai.webp"
   },
   {
     "id": "sky-elite-private-jets",
@@ -2999,7 +3073,8 @@
     "local_rel": "assets/previews/sky-elite-private-jets.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/sky-elite-private-jets.webp"
   },
   {
     "id": "stellar-ai",
@@ -3011,7 +3086,8 @@
     "local_rel": "assets/previews/stellar-ai.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/stellar-ai.webp"
   },
   {
     "id": "taskly",
@@ -3035,7 +3111,8 @@
     "local_rel": "assets/previews/taskora-saa-s-hero.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/taskora-saa-s-hero.webp"
   },
   {
     "id": "terra-geo-map",
@@ -3047,7 +3124,8 @@
     "local_rel": "assets/previews/terra-geo-map.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/terra-geo-map.webp"
   },
   {
     "id": "transform-data",
@@ -3059,7 +3137,8 @@
     "local_rel": "assets/previews/transform-data.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/transform-data.webp"
   },
   {
     "id": "velorah",
@@ -3071,7 +3150,8 @@
     "local_rel": "assets/previews/velorah.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/velorah.webp"
   },
   {
     "id": "x-portfolio-hero",
@@ -3083,7 +3163,8 @@
     "local_rel": "assets/previews/x-portfolio-hero.mp4",
     "sort_order": 9999,
     "is_free": true,
-    "local_kind": "mp4"
+    "local_kind": "mp4",
+    "poster_rel": "assets/previews/x-portfolio-hero.webp"
   },
   {
     "id": "aethera-studio",
@@ -3262,7 +3343,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/synapse/preview.mp4",
     "sort_order": 10018,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/synapse/preview.webp"
   },
   {
     "id": "community-superdesign-card-swap",
@@ -3273,7 +3355,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/card-swap/preview.mp4",
     "sort_order": 10028,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/card-swap/preview.webp"
   },
   {
     "id": "community-superdesign-hover-reveal-effect",
@@ -3284,7 +3367,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/hover-reveal-effect/preview.mp4",
     "sort_order": 10031,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/hover-reveal-effect/preview.webp"
   },
   {
     "id": "community-superdesign-scroll-journey-line",
@@ -3295,7 +3379,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/scroll-journey-line/preview.mp4",
     "sort_order": 10033,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/scroll-journey-line/preview.webp"
   },
   {
     "id": "community-superdesign-gooey-gradient-background",
@@ -3306,7 +3391,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/gooey-gradient-background/preview.mp4",
     "sort_order": 10035,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/gooey-gradient-background/preview.webp"
   },
   {
     "id": "community-superdesign-horizontal-gallery",
@@ -3317,7 +3403,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/horizontal-gallery/preview.mp4",
     "sort_order": 10036,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/horizontal-gallery/preview.webp"
   },
   {
     "id": "community-superdesign-disruptor-beta-launch",
@@ -3339,7 +3426,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/ghost-cursor/preview.mp4",
     "sort_order": 10040,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/ghost-cursor/preview.webp"
   },
   {
     "id": "community-superdesign-interactive-folder",
@@ -3350,7 +3438,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/interactive-folder/preview.mp4",
     "sort_order": 10042,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/interactive-folder/preview.webp"
   },
   {
     "id": "community-superdesign-parallax-stars-background",
@@ -3361,7 +3450,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/parallax-stars-background/preview.mp4",
     "sort_order": 10044,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/parallax-stars-background/preview.webp"
   },
   {
     "id": "community-superdesign-typing-animation",
@@ -3372,7 +3462,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/typing-animation/preview.mp4",
     "sort_order": 10045,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/typing-animation/preview.webp"
   },
   {
     "id": "community-superdesign-pill-nav",
@@ -3383,7 +3474,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/pill-nav/preview.mp4",
     "sort_order": 10047,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/pill-nav/preview.webp"
   },
   {
     "id": "community-superdesign-exploded-view-assembly",
@@ -3394,7 +3486,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/exploded-view-assembly/preview.mp4",
     "sort_order": 10048,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/exploded-view-assembly/preview.webp"
   },
   {
     "id": "community-superdesign-rolodex-text",
@@ -3405,7 +3498,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/rolodex-text/preview.mp4",
     "sort_order": 10049,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/rolodex-text/preview.webp"
   },
   {
     "id": "community-superdesign-lightning-background",
@@ -3416,7 +3510,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/lightning-background/preview.mp4",
     "sort_order": 10050,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/lightning-background/preview.webp"
   },
   {
     "id": "community-superdesign-hyperspeed-background",
@@ -3427,7 +3522,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/hyperspeed-background/preview.mp4",
     "sort_order": 10051,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/hyperspeed-background/preview.webp"
   },
   {
     "id": "community-superdesign-light-rays-background",
@@ -3438,7 +3534,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/light-rays-background/preview.mp4",
     "sort_order": 10052,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/light-rays-background/preview.webp"
   },
   {
     "id": "community-superdesign-glow-cursor-button",
@@ -3449,7 +3546,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/glow-cursor-button/preview.mp4",
     "sort_order": 10053,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/glow-cursor-button/preview.webp"
   },
   {
     "id": "community-superdesign-interactive-card-stack",
@@ -3460,7 +3558,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/interactive-card-stack/preview.mp4",
     "sort_order": 10054,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/interactive-card-stack/preview.webp"
   },
   {
     "id": "community-superdesign-counter",
@@ -3471,7 +3570,8 @@
     "source_kind": "community",
     "local_rel": "assets/community/superdesign/counter/preview.mp4",
     "sort_order": 10055,
-    "is_free": true
+    "is_free": true,
+    "poster_rel": "assets/community/superdesign/counter/preview.webp"
   },
   {
     "id": "community-superdesign-modal-design-success-celebration-pastel-legibility-fixed-9fbd65",
