@@ -16,6 +16,9 @@ const I18N = {
     heroTitle: '{n} 个动效场景，<br><em>逐一编号</em>。',
     heroLede: 'MotionSites 目录里的每一条提示词，都带本地预览和完整正文。无需登录，无第三方追踪。',
     heroNow: '正在放映',
+    mcpTitle: '把这 968 条接入你的 AI',
+    mcpSub: '让 Claude、Cursor、opencode、VS Code 或 ChatGPT 直接搜索目录、读取完整提示词、拿到预览地址。免费、只读、无需账号。',
+    mcpCta: '查看接入方式',
     browse: '浏览目录',
     openScene: '打开这一条',
     prev: '上一条',
@@ -105,6 +108,9 @@ const I18N = {
     heroTitle: '{n} scenes of <em>motion</em>,<br>indexed.',
     heroLede: 'Every prompt in the MotionSites catalogue, with a local preview and its full body. No login, no third-party tracking.',
     heroNow: 'Now showing',
+    mcpTitle: 'Give your AI the whole catalogue',
+    mcpSub: 'Let Claude, Cursor, opencode, VS Code or ChatGPT search the catalogue, read the complete prompt and get preview URLs. Free, read-only, no account.',
+    mcpCta: 'See how to connect',
     browse: 'Browse the catalogue',
     openScene: 'Open this scene',
     prev: 'Previous',
@@ -831,18 +837,22 @@ function clearFilters() {
 }
 
 // -------- 7. hero reel --------
+// Hand-picked scenes: dark, high-contrast stills at 1280px or wider. The previews are the only
+// imagery the catalogue has (videos are ~480p), so the full-bleed layer is a blurred extension of
+// the same frame and the sharp preview sits in a frame that is never upscaled.
+const HERO_PICKS = ['cosmic', 'guardnet-landing', 'automation-machines-hero', 'framelix-3d-studios', 'lifeline-sun-hero', 'ashley'];
 const HERO = { items: [], i: 0, slot: 0, timer: null, visible: true, ready: false };
 
 function heroInit() {
-  const vids = DATA.filter((x) => x._kind === 'video');
-  const imgs = DATA.filter((x) => x._kind === 'image');
-  const picks = [];
-  const want = 6;
-  const vStep = Math.max(1, Math.floor(vids.length / want));
-  for (let i = 0; i < vids.length && picks.length < want; i += vStep) picks.push(vids[i]);
-  const iStep = Math.max(1, Math.floor(imgs.length / 4));
-  for (let i = 0; i < imgs.length && picks.length < want; i += iStep) picks.push(imgs[i]);
-  HERO.items = picks.slice(0, want);
+  const picks = HERO_PICKS.map(function (id) { return DATA.find(function (x) { return x.id === id; }); }).filter(Boolean);
+  // Top up from stills if a pick ever disappears from the catalogue.
+  if (picks.length < 6) {
+    for (let i = 0; i < DATA.length && picks.length < 6; i++) {
+      const x = DATA[i];
+      if (x._kind === 'image' && picks.indexOf(x) < 0) picks.push(x);
+    }
+  }
+  HERO.items = picks.slice(0, 6);
   if (!HERO.items.length) return;
   HERO.ready = true;
   $('hero-total').textContent = String(DATA.length);
@@ -855,7 +865,7 @@ function heroInit() {
   if (typeof IntersectionObserver !== 'undefined') {
     new IntersectionObserver(function (entries) {
       HERO.visible = entries[0].isIntersecting;
-      const v = $('hero-stage').querySelector('video');
+      const v = $('hero-frame-media').querySelector('video');
       if (!v) return;
       if (HERO.visible) { const p = v.play(); if (p && p.catch) p.catch(function () {}); }
       else { try { v.pause(); } catch (e) {} }
@@ -863,7 +873,13 @@ function heroInit() {
   }
 }
 
-function heroMediaHTML(x) {
+function heroBackdropHTML(x) {
+  const src = x._kind === 'image' ? x.local_rel : (x.poster_rel || '');
+  if (!src) return '';
+  return '<img src="' + esc(src) + '" alt="" decoding="async">';
+}
+
+function heroFrameHTML(x) {
   if (x._kind === 'video') {
     return '<video src="' + esc(x.local_rel) + '" autoplay loop muted playsinline preload="auto"></video>';
   }
@@ -880,20 +896,23 @@ function heroShow(i) {
   const next = layers[HERO.slot ^ 1];
   const cur = layers[HERO.slot];
   HERO.slot ^= 1;
-  next.innerHTML = heroMediaHTML(item);
+  next.innerHTML = heroBackdropHTML(item);
   next.classList.add('on');
   cur.classList.remove('on');
-  const v = next.querySelector('video');
-  if (v) { const p = v.play(); if (p && p.catch) p.catch(function () {}); }
   setTimeout(function () {
-    if (cur.classList.contains('on')) return;
-    const cv = cur.querySelector('video');
-    if (cv) { try { cv.pause(); } catch (e) {} }
-    cur.innerHTML = '';
+    if (!cur.classList.contains('on')) cur.innerHTML = '';
   }, 1300);
+
+  const frame = $('hero-frame-media');
+  const prev = frame.querySelector('video');
+  if (prev) { try { prev.pause(); } catch (e) {} }
+  frame.innerHTML = heroFrameHTML(item);
+  const v = frame.querySelector('video');
+  if (v) { const p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  $('hero-frame-cap').textContent = item.title;
+
   $('hero-idx').textContent = pad3(item._n);
   $('hero-cat').textContent = item.category || '';
-  $('hero-meta').innerHTML = esc(t('heroNow')) + '<b>' + esc(item.title) + '</b>';
   const dots = $('hero-dots').querySelectorAll('button');
   for (let d = 0; d < dots.length; d++) dots[d].setAttribute('aria-current', String(d === HERO.i));
 }
@@ -913,7 +932,7 @@ function heroStop() {
 }
 
 document.addEventListener('visibilitychange', function () {
-  const v = $('hero-stage').querySelector('video');
+  const v = $('hero-frame-media').querySelector('video');
   if (!v) return;
   if (document.hidden) { try { v.pause(); } catch (e) {} }
   else if (HERO.visible && !ROOM.open) { const p = v.play(); if (p && p.catch) p.catch(function () {}); }
