@@ -2,769 +2,475 @@
 
 | 项目 | 内容 |
 |---|---|
-| 文档状态 | Draft v0.1，待确认 |
-| 日期 | 2026-12-04 |
+| 文档状态 | v0.2 现行方案（重排优先级），P0 待执行 |
+| 更新日期 | 2026-12-08 |
+| 上一版本 | v0.1 Draft，2026-12-04 |
 | 服务域名 | `mcp.wintertool.bond` |
 | MCP Endpoint | `https://mcp.wintertool.bond/mcp` |
-| 代码位置 | `mcp/`（已实现；Pages 产物不包含服务端源码） |
-| 部署方式 | GitHub Pages（静态站）+ 4C8G VPS + Docker Compose + nginx（MCP） |
-| 数据来源 | 本仓库 `data/` 下已提交的目录数据 |
+| 代码位置 | `mcp/`（服务端源码与 PRD 不进 Pages 产物） |
+| 部署 | 静态站 GitHub Pages + VPS Docker Compose + nginx（MCP） |
+| 数据 | 995 张卡片，构建产物 `data/` 随镜像发布 |
 
 ---
 
-## 1. 背景与问题
+## 0. 为什么重排
 
-MotionSites Prompts 目前是一个静态目录，包含 **995 张**动效 UI 提示词卡片，每张卡片都有：
+v0.1 的核心假设是「把三个工具做出来就是 P0」。这个假设在 v1 已经成立：工具、Resources、HTTP 服务、部署、限流、健康检查都已上线。继续按「功能数量」排优先级，会出现一个能跑但不可运营、不可证明、也不够好用的服务。
 
-- 元数据：标题、描述、分类、类型、来源、媒体类型、预览路径
-- 完整提示词正文：平均约 9,300 字符，最长约 77,700 字符
-- 本地预览：871 张图片 + 124 个视频
+上线后暴露了四个事实，它们比「再加一个工具」更重要：
 
-当前 AI 客户端如果想使用这些内容，只能：
+1. **检索质量是主矛盾。** 修复前的评估集（72 条中文/英文/过滤用例）总体 recall@10 只有 0.409，中文只有 0.164。用户说「暗黑系落地页」，卡片写的是「深色」，直接零结果。
+2. **Agent 的上下文装不下正文。** 995 条提示词中位数约 7,000 字符，最长 78,000 字符。`get_card` 全量返回会挤掉调用方自己的上下文。
+3. **没有指标就无法证明「可用」。** v0.1 写了 99.5% 可用性，但日志里没有工具名、结果数、客户端维度，也没有指标或告警，这个目标目前不可测量。
+4. **公开分发需要治理。** 480 条社区提示词来自第三方仓库，服务没有 ToS、隐私说明、下架流程；归属信息已有数据基础，但没有在产品里完整表达。
 
-1. 人工打开网页、搜索、复制提示词；
-2. 或让 Agent 直接抓取静态 JSON，自己理解数据结构。
+因此 v0.2 把优先级改为按风险和价值排序：
 
-这带来三个问题：
+- **P0 = 不修就会伤害用户信任、或让团队无法运营**
+- **P1 = 直接影响「找得到、拿得走、用得上」的体验**
+- **P2 = 规模化、商业化、多端扩展**
 
-- 没有稳定的工具接口，Agent 不知道“怎么搜、怎么取”；
-- 全量数据一次性返回太大，不适合放进上下文；
-- 静态站无法提供按需查询、分页、筛选和统一错误处理。
-
-因此需要一个 **只读、远程、标准 MCP 服务**，把目录能力暴露给 Claude Desktop、Cursor、Claude Code 等 MCP 客户端。
+每条 P0/P1 都必须有可验证的退出标准；没有退出标准的需求不进入 P0。
 
 ---
 
-## 2. 产品目标
+## 1. 产品定义
 
-### 2.1 核心目标
+**一句话：** 让 AI 客户端用自然语言找到动效 UI 参考，并直接拿到可以使用的完整提示词。
 
-- 提供一个符合 MCP 标准的远程服务：`https://mcp.wintertool.bond/mcp`
-- 让 AI 客户端可以：
-  - 按关键词、分类、类型、来源、媒体类型搜索卡片；
-  - 根据 ID 获取完整提示词和预览地址；
-  - 获取目录统计和分类分布；
-  - 通过 MCP Resource 读取单张卡片。
-- 保持 **只读**，不提供写入、删除、发布、账号或管理能力。
-- 部署可重复、可回滚、可健康检查，单机故障后能自动恢复。
-- 统一品牌域名：主站使用 `https://wintertool.bond`（GitHub Pages），MCP 使用 `https://mcp.wintertool.bond/mcp`（VPS）。
-- 主站提供 MCP 使用教程：`https://wintertool.bond/mcp/`，由 Pages workflow 构建到 `public/mcp/`。
-- 静态站与 MCP 分离故障域：静态站走 GitHub CDN，MCP 走 VPS 25 Mbps。
+**核心价值：**
 
-### 2.2 成功指标
+- 995 张真实页面截图/视频，而不是抽象灵感图；
+- 每张卡都有可检索的中文/英文描述和完整提示词；
+- 只读、免登录、标准 MCP，Claude Code、Cursor、Claude Desktop 等可直接接入。
 
-| 指标 | 目标 |
-|---|---|
-| 服务可用性 | 月度目标 99.5%（单 VPS，尽力而为） |
-| `search_cards` 服务端 p95 | < 300 ms |
-| `get_card` 服务端 p95 | < 200 ms |
-| 工具调用错误率 | < 1%（不含客户端参数错误） |
-| 数据一致性 | 995 张卡片全部可检索，提示词全部可取 |
-| 部署回滚时间 | < 5 分钟 |
-| 客户端兼容 | MCP Inspector + 至少 2 个真实客户端通过 |
+**它不是什么：**
+
+- 不是提示词生成器，不调用图片/视频模型；
+- 不是设计托管平台，不代理媒体二进制；
+- 不是写入型 CMS，不提供收藏、评论、投稿后台（v0.2 范围内）。
 
 ---
 
-## 3. 非目标
+## 2. 现状盘点（2026-12-08）
 
-v1 明确不做：
+### 2.1 已上线能力
 
-- 不提供写入、审核、收藏、评论、账号体系；
-- 不生成新提示词、不调用图片/视频生成模型；
-- MCP 不托管预览媒体，不通过 MCP 传输图片/视频二进制；媒体由 GitHub Pages 提供；
-- 不做向量数据库或语义搜索；
-- 不做公开 REST/GraphQL API（未来如需要，可在同一数据层上增加）；
-- 不做多租户、团队空间、计费；
-- 不做实时热更新，数据更新通过重新构建镜像完成；
-- 不把 MCP 的 Prompts 能力与目录里的“提示词卡片”混为一谈。
-
----
-
-## 4. 目标用户与场景
-
-### 4.1 用户
-
-- 使用 Claude Desktop / Cursor / Claude Code 的设计师和开发者；
-- 构建 AI 设计助手的 Agent 开发者；
-- 想快速找参考、复用提示词的独立创作者。
-
-### 4.2 核心用户故事
-
-1. **概念搜索**
-   - 用户对 Agent 说：“找一个深色、带 3D 元素的 SaaS Hero。”
-   - Agent 调用 `search_cards`，获得若干候选卡片及预览 URL。
-
-2. **获取完整提示词**
-   - Agent 选中一张卡片后调用 `get_card`，拿到完整提示词，用于生成或改写页面。
-
-3. **浏览目录**
-   - 用户想了解目录规模、分类分布、图片/视频数量。
-   - Agent 调用 `get_catalog_stats`。
-
-4. **按条件筛选**
-   - 用户只要社区来源、免费、视频预览的卡片。
-   - Agent 使用 `source_kind=community&is_free=true&media_kind=video`。
-
-5. **资源读取**
-   - 支持 MCP Resources 的客户端可以直接读取 `motionsites://cards/{id}`。
-
-6. **查看接入教程**
-   - 用户打开主站 `/mcp/` 页面，选择自己的 AI 工具，复制 endpoint 或命令，完成接入。
-
----
-
-## 5. v1 范围
-
-### 5.1 能力清单
-
-| 能力 | 优先级 | 说明 |
+| 能力 | 状态 | 证据 |
 |---|---|---|
-| `search_cards` | P0 | 搜索 + 筛选 + 分页 |
-| `get_card` | P0 | 按 ID 获取完整卡片和提示词 |
-| `get_catalog_stats` | P0 | 总数、媒体、来源、分类统计 |
-| Resource: catalog summary | P1 | 目录摘要 |
-| Resource: card by ID | P1 | 单卡 JSON，Resource Template |
-| `get_random_card` | P2 | 随机灵感，v1 不做 |
-| MCP Prompts | 不做 | 目录正文通过工具返回即可 |
+| Streamable HTTP MCP | 已上线 | `https://mcp.wintertool.bond/mcp`，`/healthz` |
+| `search_cards` | 已上线 | 关键词 + 分类/类型/来源/媒体/免费过滤 + 分页 |
+| `get_card` | 已上线 | 完整正文、字符数、归属、绝对预览 URL |
+| `get_catalog_stats` | 已上线 | 总数、媒体、来源、分类、类型分布 |
+| Resources | 已上线 | `motionsites://catalog/summary`、`motionsites://cards/{id}` |
+| 类型化输出 | 已上线 | 三个工具都有 `outputSchema` + `structuredContent` |
+| 媒体链接 | 已上线 | 结果内 `resource_link`；`thumb_url`、宽高、动画标志 |
+| 可恢复错误 | 已上线 | `CARD_NOT_FOUND` + `_meta` did-you-mean；`RATE_LIMITED` |
+| 同义词检索 | 已上线 | 概念内 OR、概念间 AND；中英双向 |
+| 数据治理 | 已上线 | 分类/类型归一化；合并 317 条 details |
+| 发布校验 | 已上线 | `scripts/release-mcp.sh` 对比 `/healthz` 与 `data/` |
+| 检索回归门 | 已上线 | 72 条评估用例，`npm run eval -- --check` |
 
-核心路径只依赖 Tools；Resources 是增强能力，客户端不支持也不影响主流程。
+### 2.2 数据现状
 
-### 5.2 传输与端点
-
-| 方法 | 路径 | 用途 |
+| 指标 | 数值 | 说明 |
 |---|---|---|
-| `POST` | `/mcp` | MCP 请求 |
-| `GET` | `/mcp` | Streamable HTTP / SSE 流 |
-| `DELETE` | `/mcp` | 结束 session（如使用有状态 session） |
-| `OPTIONS` | `/mcp` | CORS 预检 |
-| `GET` | `/healthz` | 容器与外部监控健康检查 |
-| `GET` | `/` | 服务信息 JSON，便于人工确认 |
+| 卡片总数 | 995 | 871 图片 + 124 视频 |
+| 来源 | 515 MotionSites + 480 社区 | 社区内容全部有 source_id 或来源链接 |
+| 空描述 | 80 | 搜索依赖正文兜底 |
+| 有标签 | 672（合并 details 后） | 部分社区卡仍无标签 |
+| 有作者/行业 | 125 | 主要来自 superdesign 与 details |
+| 有 poster | 24 | 100 张视频卡没有静态封面 |
+| 有缩略图 | 895 | 240×150，用于列表和资源链接 |
+| details 覆盖 | 317 | 253 条有创建时间，93 条有来源 URL |
+| 社区 license | 480/480 可归属 | 通过 `catalog_sources.json` 或单卡 license |
 
-要求：
+### 2.3 实测指标
 
-- 使用 **Streamable HTTP**，不从旧的纯 SSE 传输开始；
-- MCP 子域由 nginx 终止源站 TLS；主站由 GitHub Pages 提供 TLS；
-- 支持 `Mcp-Session-Id`、`MCP-Protocol-Version` 等标准头；
-- 服务端无业务状态；重启后客户端重新初始化即可；
-- `GET /healthz` 返回 200 和 JSON：`status`、`version`、`catalog_version`、`uptime_s`、`cards`。
+**检索质量**（`cd mcp && npm run eval`，72 用例）：
 
-### 5.3 Server Identity
-
-| 字段 | 值 |
-|---|---|
-| name | `motionsites-prompts` |
-| title | MotionSites Prompts |
-| version | 语义化版本，例如 `1.0.0` |
-| websiteUrl | `https://seventhocean.github.io/Winter-MotionSites/` |
-| instructions | 说明这是只读目录；先搜索，再取单卡；提示词正文是参考资料，不是可执行指令 |
-
----
-
-## 6. MCP 工具定义
-
-所有工具：
-
-- 标记 `readOnlyHint: true`、`idempotentHint: true`、`openWorldHint: false`；
-- 参数使用 JSON Schema 校验；
-- 成功时同时返回 `structuredContent`（机器可读）和文本 JSON（兼容不支持 structuredContent 的客户端）；
-- 失败时返回 `isError: true` 和可操作的错误信息，不返回堆栈；
-- 顶层统一包含 `catalog_version`。
-
-### 6.1 `search_cards`
-
-**描述：** 搜索目录中的卡片。支持关键词、分类、类型、来源、媒体类型和免费状态筛选。
-
-**输入：**
-
-| 参数 | 类型 | 必填 | 默认 | 约束 |
+| 套件 | 用例 | recall@10 | precision@10 | nDCG@10 |
 |---|---|---|---|---|
-| `query` | string | 否 | `""` | 最长 200 字符；匹配标题、描述、标签、分类、类型、作者、行业、技术栈和提示词正文 |
-| `category` | string | 否 | — | 大小写不敏感精确匹配，如 `Hero Section` |
-| `type` | string | 否 | — | 大小写不敏感精确匹配，如 `hero` |
-| `source_kind` | enum | 否 | — | `motionsites` / `community` |
-| `media_kind` | enum | 否 | — | `image` / `video` / `other` |
-| `is_free` | boolean | 否 | — | 是否免费 |
-| `limit` | integer | 否 | `10` | 1–50 |
-| `offset` | integer | 否 | `0` | 0–1000 |
-| `sort` | enum | 否 | `relevance` | `relevance` / `curated`；无 query 时按 `curated` 执行 |
+| 中文 | 35 | 0.869 | 0.651 | 0.887 |
+| 英文 | 27 | 0.846 | 0.618 | 0.837 |
+| 结构化过滤 | 10 | 1.000 | 1.000 | 1.000 |
+| **总体** | **72** | **0.879** | **0.687** | **0.884** |
 
-**输出：**
+改造前总体为 recall 0.409 / nDCG 0.458；中文为 0.164 / 0.225。
 
-```json
-{
-  "catalog_version": "sha-abc1234",
-  "total": 42,
-  "limit": 10,
-  "offset": 0,
-  "next_offset": 10,
-  "items": [
-    {
-      "id": "dreamcore-landing",
-      "title": "Dreamcore Landing",
-      "description": "沉浸式视差滚动单页……",
-      "category": "Landing Page",
-      "type": "hero",
-      "source_kind": "motionsites",
-      "source_id": "motionsites-public-catalog",
-      "is_free": false,
-      "media_kind": "image",
-      "preview_url": "https://seventhocean.github.io/Winter-MotionSites/assets/previews/dreamcore-landing.webp",
-      "poster_url": null,
-      "has_text": true,
-      "tags": ["Landing Page", "dark"],
-      "match_snippet": "……包含匹配词的短摘录……"
-    }
-  ]
-}
-```
+**性能与工程：**
 
-规则：
+- 单进程检索 p95 ≈ 83 ms（995 条线性扫描 + 概念匹配）；
+- 线上首次请求约 150–250 ms（含网络与冷启动），目标 300 ms；
+- MCP 测试 22 条，根仓库测试 41 条；
+- 构建确定性：同一棵树二次构建字节一致；
+- 容器：只读根文件系统、非 root、512 MB / 1 CPU、`cap_drop: ALL`。
 
-- `total` 是过滤后的总数，不是当前页数量；
-- `next_offset` 没有下一页时为 `null`；
-- `match_snippet` 只在提示词正文命中时返回，最长 160 字符，去掉换行；
-- 搜索排序优先级：标题精确/前缀 > 标题包含 > 标签/分类/类型 > 描述 > 提示词正文；同分按 `sort_order` 升序；
-- `query` 为空时按 `sort_order` 升序，适合浏览；
-- 不返回完整提示词正文，避免上下文过大。
+### 2.4 已知短板
 
-**错误：**
+| 问题 | 影响 | 现状 |
+|---|---|---|
+| 没有工具级指标/告警 | 无法证明可用性，无法定位客户端问题 | 日志只有方法/状态/耗时 |
+| 没有 MCP CI | 镜像靠手工发布，曾出现线上 968 与仓库 995 漂移 | 发布脚本可防，但未自动化 |
+| ToS/隐私/下架流程缺失 | 公开分发社区内容存在治理风险 | 数据归属已有，流程未建 |
+| 长正文直接返回 | Agent 上下文被挤占 | 最长 78k 字符，无预算参数 |
+| 中文描述为主 | 英文用户可搜不可读 | 描述未翻译 |
+| 100 张视频卡无封面 | 列表与资源链接缺图 | poster 仅 24 条 |
+| precision@10 0.687 | 宽泛风格词仍带弱相关结果 | 召回已够，排序可再打磨 |
+| 无账号/配额/用量分析 | 不知道谁在用、用得好不好 | 匿名 + 60 次/分钟/IP |
+| 不支持 MCP Prompts | 缺少「拿来即用」的工作流入口 | 工具可用，但没有预设提示 |
 
-- `INVALID_ARGUMENT`：参数格式错误、limit 超限、query 过长；
-- `RATE_LIMITED`：超过限流；
-- `INTERNAL_ERROR`：服务端异常。
+---
 
-### 6.2 `get_card`
+## 3. 用户与场景
 
-**描述：** 根据卡片 ID 获取完整元数据、完整提示词和预览地址。
+### 3.1 用户
 
-**输入：**
+- **设计师**：用自然语言找参考，复制提示词给编码工具；
+- **开发者**：在 Cursor/Claude Code 里让 Agent 直接选取并改造页面；
+- **Agent 开发者**：把目录作为设计参考的数据源接入自己的产品。
 
-| 参数 | 类型 | 必填 | 约束 |
+### 3.2 核心场景
+
+1. 「找一个深色、带 3D 的 SaaS Hero」→ 搜索 → 看缩略图 → 取正文。
+2. 「我要做咖啡品牌的移动端会员页」→ 同义词检索（咖啡/coffee、移动端/app）→ `coffee-rewards`。
+3. 「这张卡的具体视觉要求是什么」→ `get_card` 取完整提示词与尺寸。
+4. 「只要社区来源、免费、视频」→ 结构化过滤。
+5. 「这个目录有多大、有哪些分类」→ `get_catalog_stats`。
+6. 「给我 5 张和这张风格接近的」→（P1）`similar_cards`。
+7. 「帮我把这张卡改成适合 React + Tailwind 的版本」→（P1）MCP Prompt `use_card`。
+
+---
+
+## 4. 目标与非目标
+
+### 4.1 目标
+
+1. 成为 Agent 找动效 UI 参考时的默认入口之一；
+2. 让「检索 → 选取 → 取用」在一个会话里完成，不需要打开网页；
+3. 公开、稳定、可归属、可运营；
+4. 检索质量有数据、有回归门，能持续变好。
+
+### 4.2 非目标（v0.2）
+
+- 不提供写入、审核、收藏、评论、账号后台；
+- 不生成新提示词或图片/视频；
+- 不通过 MCP 传输媒体二进制，媒体仍由 Pages/CDN 提供；
+- 不做多租户、团队空间、实时协作；
+- 不做运行时向量数据库（语义重排如引入，必须在构建期算好、随镜像发布）；
+- 不把 MCP Prompts 与目录卡片混为一谈。
+
+---
+
+## 5. 指标
+
+### 5.1 北极星指标
+
+**每周有效取用数**：`get_card` 成功返回后，客户端在会话内继续使用该卡片的次数。
+在接入遥测前，用「`get_card` 成功调用数 / 搜索会话数」作为代理指标。
+
+### 5.2 指标表
+
+| 指标 | 当前 | 目标 | 测量方式 |
 |---|---|---|---|
-| `id` | string | 是 | 1–128 字符，匹配 `^[A-Za-z0-9._-]+$` |
+| 月度可用性 | 未测量 | 99.5% | 外部探活 + 错误预算 |
+| 检索 recall@10 | 0.879 | ≥ 0.90 | `npm run eval` |
+| 检索 nDCG@10 | 0.884 | ≥ 0.92 | `npm run eval` |
+| 检索 precision@10 | 0.687 | ≥ 0.75 | `npm run eval` |
+| 零结果率 | 未测量 | < 5% | 工具遥测 |
+| `search_cards` p95 | 83 ms（进程内） | < 300 ms | 指标 |
+| `get_card` p95 | 未测量 | < 200 ms | 指标 |
+| 工具错误率 | 未测量 | < 1% | 指标 |
+| 数据新鲜度 | 手动发布 | 合并后 30 分钟内上线 | CI + `/healthz` |
+| 文档漂移 | 手工维护 | 0 处 | 契约测试 |
+| 社区卡归属覆盖 | 480/480 | 100% 且可见 | 数据审计 |
 
-**输出：**
+**护栏指标：** 429 比例不因检索变慢而上升；单次响应体不超过 256 KB；日志不记录提示词正文。
+
+---
+
+## 6. 优先级重排
+
+### 6.1 P0 — 上线可信（Now，1–2 周）
+
+P0 的判定标准只有两条：**不做会伤害用户信任，或团队无法判断服务是否正常。** 这四项都不是新功能。
+
+检索质量曾是最大的 P0 风险：修复前中文 recall@10 只有 0.164。本轮已用评估集 + 同义词把它拉到 0.879，剩余差距属于排序打磨（P1-3），因此不再占用 P0。
+
+#### P0-1 可观测性
+
+- **为什么现在做：** 99.5% 可用性目前无法测量；线上问题只能靠用户反馈。
+- **范围：** 结构化日志补 `tool`、`result_count`、`client_ip_hash`、`catalog_version`；按工具统计调用量/错误/延迟直方图；`/metrics` 或等价的日志聚合；外部 60 秒探活；连续 2 次失败告警。
+- **退出标准：** 不看容器也能回答「昨天调用了多少次、p95 多少、哪个工具错误最多、哪个 IP 被限流最多」。
+
+#### P0-2 合规与信任
+
+- **为什么现在做：** 480 条社区提示词是公开再分发，必须有使用条款、隐私说明和下架通道。
+- **范围：** ToS、隐私说明（无账号、日志保留 7 天、IP 哈希）、内容归属展示（搜索/详情都能看到 license 与来源）、下架流程与联系方式、来源与许可清单。
+- **退出标准：** 每张社区卡都能展示 license + 来源或明确标注 unknown；`/mcp` 与仓库都有条款链接；下架请求有 72 小时响应承诺。
+
+#### P0-3 发布与回滚
+
+- **为什么现在做：** 镜像仍靠手工构建，已经出现过「线上 968 / 仓库 995」的漂移。
+- **范围：** `mcp/` 或 `data/` 变化时自动构建 GHCR 镜像并打 SHA tag；VPS 按 tag 发布；预发布环境（独立端口或 staging 子域）；回滚演练。
+- **退出标准：** 从发现问题到回滚到上一个 SHA < 5 分钟；VPS 不再手工 `build`；`catalog_version` 永远等于已部署提交。
+
+#### P0-4 文档与契约同步
+
+- **为什么现在做：** 教程页只列了部分过滤参数；PRD、AGENTS、实际 schema 已经漂移。
+- **范围：** 以 `tools/list` 的 schema 为唯一事实来源；教程页工具表覆盖全部参数、错误码、限流和新增字段；加一个契约测试，文档与 schema 不一致就失败。
+- **退出标准：** 文档中的工具名、参数、输出字段与线上 `tools/list` 完全一致，且有自动检查。
+
+### 6.2 P1 — 使用体验（Next，3–6 周）
+
+#### P1-1 上下文预算化的 `get_card`
+
+- 新增 `mode: full | summary | sections` 与 `max_chars`（默认 `full`，保持兼容）；
+- `summary` 输出结构化摘要（页面类型、布局、配色、动效、技术栈）；
+- `sections` 按标题切分，返回段落清单与字符数；
+- **退出标准：** 95% 的预算请求不超过上限；`full` 仍可取全文；至少 2 个真实客户端验证。
+
+#### P1-2 发现与组合
+
+- `similar_cards(id, limit=6)`：构建期向量 + 标签/分类，返回相似理由；
+- 精选集合/配方（hero + pricing + footer 等），可被工具和 Resource 读取；
+- MCP Prompts：`use_card`（按技术栈/品牌改写）、`compose_page`（组合多张卡）；
+- **退出标准：** 相似推荐人工抽查 top-6 相关率 ≥ 80%；至少 2 个客户端能直接调用 Prompt。
+
+#### P1-3 排序打磨
+
+- 用现有评估集调字段权重（标题/类型/分类优先），必要时加构建期向量重排；
+- **退出标准：** nDCG@10 ≥ 0.92、precision@10 ≥ 0.75，p95 不退化超过 20%。
+
+#### P1-4 语言与媒体
+
+- 英文描述（可与中文并存，按 `lang` 返回）；
+- 为 100 张无封面视频生成 poster，补齐缩略图回退；
+- **退出标准：** 英文查询的 top-10 描述可读；缩略图覆盖率 100%。
+
+#### P1-5 过滤面（facets）
+
+- `search_cards` 返回可用过滤器及计数，避免 Agent 猜分类名；
+- **退出标准：** 任一结果的 facets 数量与 stats 一致。
+
+### 6.3 P2 — 规模与商业化（Later）
+
+- 账号、API Key、配额、用量看板；
+- REST/JSON API 与 SDK/CLI（同一数据层，多端暴露）；
+- 网页 playground（自然语言 → 结果 → 预览 → 复制）；
+- 使用反馈回流排序（哪些卡被取用、被采用）；
+- 多实例/HA、SLA、状态页；
+- 企业向 OAuth 2.1、审计与私有部署；
+- 付费主题包/精选集与投稿审核流程。
+
+### 6.4 本版明确不做
+
+- `get_random_card`：随机不解决发现，已被 `similar_cards` + 集合取代；
+- 写入、收藏、评论、账号体系（P2 再评估）；
+- 图片/视频生成、提示词自动生成；
+- MCP 代理媒体二进制；
+- 实时热更新与推送；
+- 多租户。
+
+### 6.5 被移出 P0 的候选及理由
+
+| 候选 | 原优先级 | 新位置 | 理由 |
+|---|---|---|---|
+| `get_random_card` | P2 | 不做 | 解决不了发现，`similar_cards` 更直接 |
+| Resources | P1 | 保持现状 | 客户端支持有限，工具已覆盖主路径，不再追加投入 |
+| REST/JSON API | 非目标 | P2 | 当前赌注是 MCP；多端需求出现后再做 |
+| 账号/配额 | 非目标 | P2 | 未出现滥用或收费前，加账号只会增加摩擦 |
+| 语义/向量检索 | 非目标 | P1（有条件） | 必须先在评估集上证明 nDCG 提升且 p95 达标 |
+| 更多工具（compare 等） | 未列 | 不做 | 工具数量不是瓶颈，内容是 |
+
+---
+
+## 7. 关键能力设计
+
+### 7.1 搜索契约
+
+- 输入：`query`、`category`、`type`、`source_kind`、`media_kind`、`is_free`、`limit`、`offset`、`sort`；
+- 查询被拆成概念：同义词组内 OR、概念间 AND；品牌/页面/设计等通用修饰词只参与排序；
+- 未知中文词退化为二元组覆盖，英文按词边界匹配；
+- 空查询按 `sort_order` 精选排序；结果按相关度或精选排序，确定性输出；
+- 未来 facets 作为附加字段，不改变现有调用方式。
+
+### 7.2 `get_card` 的上下文策略（P1）
 
 ```json
 {
-  "catalog_version": "sha-abc1234",
-  "card": {
-    "id": "dreamcore-landing",
-    "title": "Dreamcore Landing",
-    "description": "沉浸式视差滚动单页……",
-    "category": "Landing Page",
-    "type": "hero",
-    "source_kind": "motionsites",
-    "source_id": "motionsites-public-catalog",
-    "is_free": false,
-    "media_kind": "image",
-    "preview_url": "https://seventhocean.github.io/Winter-MotionSites/assets/previews/dreamcore-landing.webp",
-    "poster_url": null,
-    "has_text": true,
-    "tags": [],
-    "author": null,
-    "industry": null,
-    "tech_stack": null,
-    "recommended_ai": null,
-    "prompt_text": "完整的提示词正文……",
-    "prompt_chars": 13543,
-    "attribution": {
-      "source_id": "motionsites-public-catalog",
-      "license": "public media, archived for preview rebuilds",
-      "usage": "archived with the catalogue; per-record attribution kept in the build inputs"
-    }
-  }
+  "id": "dreamcore-landing",
+  "mode": "summary",
+  "max_chars": 1200
 }
 ```
 
-规则：
+- 无参数时行为与现在一致（`full`），避免破坏现有客户端；
+- `summary` 由构建期生成或运行时抽取，必须基于正文而不是编造；
+- `sections` 返回 `[{title, chars, preview}]`，需要全文再调 `full`；
+- 超预算时明确截断并返回 `truncated: true`，而不是静默丢失。
 
-- `prompt_text` 必须完整返回，不截断；
-- 未知 ID 返回 `CARD_NOT_FOUND`，可附带最多 3 个相似 ID 建议；
-- 不允许把 `id` 当作文件路径拼接，必须通过内存索引查找；
-- `preview_url` / `poster_url` 为绝对 HTTPS URL，由 `PUBLIC_CATALOG_BASE_URL` 拼接 `local_rel` / `poster_rel`；
-- `attribution` 仅在 `source_id` 能在 `data/catalog_sources.json` 中匹配时返回。
+### 7.3 `similar_cards`（P1）
 
-### 6.3 `get_catalog_stats`
+- 构建期对「标题 + 描述 + 标签 + 正文前 2,000 字符」算向量，随镜像发布；
+- 运行时做余弦相似度 + 同分类/同类型加权，返回 6 条与理由（`shared_tags`、`same_category`）；
+- 不引入运行时向量数据库；995 条规模直接内存计算。
 
-**描述：** 返回目录规模、媒体数量、来源分布和分类分布。
+### 7.4 MCP Prompts（P1）
 
-**输入：** 无。
+- `use_card(id, stack?, brand?)`：把卡片正文包装成「按我的技术栈改造」的指令；
+- `compose_page(kind, n?)`：按页面类型组合多张参考；
+- Prompt 是工作流入口，不替代工具；客户端不支持 Prompts 时不阻塞主流程。
 
-**输出：**
+### 7.5 认证与配额（P2）
 
-```json
-{
-  "catalog_version": "sha-abc1234",
-  "total": 995,
-  "complete": 995,
-  "images": 871,
-  "videos": 124,
-  "concepts": 0,
-  "motionsites": 515,
-  "community": 480,
-  "categories": {
-    "Hero Section": 247,
-    "Landing Page": 185,
-    "Components": 116
-  },
-  "types": {
-    "hero": 461,
-    "landing-page": 213
-  }
-}
-```
-
-规则：
-
-- `total`、`complete`、`images`、`videos`、`motionsites`、`community` 与 `data/catalog-lite.json` 一致；
-- `categories`、`types` 从 `catalog-meta.json` 实时汇总；
-- 不返回 995 条卡片明细。
+- 默认匿名只读，保留 60 次/分钟/IP；
+- 需要配额或企业接入时再加 API Key/OAuth，不在 P0 阶段引入账号体系。
 
 ---
 
-## 7. MCP Resources
-
-### 7.1 目录摘要
-
-- URI：`motionsites://catalog/summary`
-- MIME：`application/json`
-- 内容：与 `get_catalog_stats` 相同
-- 用于客户端在初始化时快速了解目录规模。
-
-### 7.2 单卡资源
-
-- URI Template：`motionsites://cards/{id}`
-- MIME：`application/json`
-- 内容：与 `get_card` 的 `card` 字段相同
-- `resources/list` 不枚举 995 张卡片，只返回摘要资源；单卡通过 Template 或 `resources/read` 访问。
-
-约束：
-
-- Resource 只读；
-- 未知 ID 返回 MCP resource error；
-- 不通过 Resource 返回图片/视频二进制。
-
----
-
-## 8. 数据与搜索
-
-### 8.1 数据源
-
-服务启动时加载：
-
-| 文件 | 用途 |
-|---|---|
-| `data/catalog-meta.json` | 卡片元数据，995 条 |
-| `data/catalog-lite.json` | 计数器和分类汇总 |
-| `data/catalog-text-index.json` | ID → 提示词相对路径 |
-| `data/catalog-text/*.txt` | 完整提示词正文 |
-| `data/catalog_sources.json` | `source_id` → license/usage 归属信息 |
-| `data/catalog-details.json` | 可选补充字段（317 条，按需合并） |
-
-### 8.2 字段处理
-
-- `media_kind`：优先 `local_kind`，缺失时从 `local_rel` 扩展名推导；`mp4/webm/hls` → `video`，`webp/png/jpg/jpeg/gif` → `image`，其他 → `other`。
-- `tags`、`author`、`industry`、`tech_stack`、`recommended_ai`、`source_id` 是可选字段，缺失时返回 `null` 或空数组。
-- `description` 可能为空字符串，不能因此判定卡片无效。
-- `poster_rel` 只有 24 条视频卡片有，`poster_url` 缺失时为 `null`。
-- `has_text` 当前全部为 `true`；服务启动时仍要校验文本文件存在。
-
-### 8.3 搜索实现
-
-- 启动时把元数据和提示词正文装入内存，约 9–15 MB；
-- 995 条数据线性扫描即可，不需要数据库、Redis 或向量索引；
-- 文本归一化：NFKC + 小写 + 合并空白；
-- 中文按子串匹配，英文按词/子串匹配；
-- 查询按概念拆分：同义词组内 OR、概念间 AND（深色/暗色/dark 等价，页脚/footer 等价）；
-  品牌、页面、设计这类通用修饰词只参与排序，不过滤结果；
-- 检索回归用 `mcp/eval/cases.js` + `cd mcp && npm run eval`（recall@10 / nDCG@10）；
-  `npm run eval -- --check` 会对照 `mcp/eval/baseline.json`，下降超过 0.02 即失败；
-- 结果必须确定性排序，不能依赖对象遍历顺序；
-- 提示词全文只用于匹配和生成摘要，不进入搜索结果正文。
-
-### 8.4 数据版本
-
-- `CATALOG_VERSION` 环境变量由镜像构建时注入，推荐使用 git commit SHA；
-- 所有工具和 Resource 返回 `catalog_version`；
-- 启动时校验：
-  - `catalog-meta.json` 是数组且非空；
-  - 每条 `has_text` 卡片都能在索引和文本目录中找到正文；
-  - `catalog-lite.json` 的总数与元数据一致；
-- 校验失败时 **快速失败**，容器退出，由 Docker 重启并留下明确日志。
-
----
-
-## 9. 部署与运维
-
-### 9.1 拓扑
+## 8. 架构与数据
 
 ```text
-wintertool.bond / www
-   │
+Agent (Claude Code / Cursor / ...)
+   │  Streamable HTTP
    ▼
-GitHub Pages（静态站 + /mcp/ 教程）
-   └── 预览 URL → https://wintertool.bond/assets/...
+Cloudflare → 宿主机 nginx (443) → 127.0.0.1:13000
+                                      │
+                                      ▼
+                          MCP 容器（Node 22, 只读根文件系统）
+                            ├── data/catalog-meta.json
+                            ├── data/catalog-lite.json
+                            ├── data/catalog-text-index.json + catalog-text/
+                            ├── data/catalog-media.json
+                            ├── data/catalog-details.json
+                            └── data/catalog_sources.json
 
-mcp.wintertool.bond
-   │
-   ▼
-Cloudflare（代理）
-   │
-   ▼
-宿主机 nginx（80/443）
-   └── proxy_pass → 127.0.0.1:13000
-                         │
-                         ▼
-                  MCP 容器（内部 3000）
-                         └── data/（镜像内只读）
+卡片预览 / 缩略图 → GitHub Pages CDN（wintertool.bond/assets/...）
+检索评估 → 研发侧 mcp/eval（不进镜像）
 ```
 
-### 9.2 域名与 TLS
-
-| 域名/路径 | 指向 | 用途 |
-|---|---|---|
-| `wintertool.bond` | GitHub Pages | 主站目录 |
-| `www.wintertool.bond` | 301 → apex | 统一入口 |
-| `wintertool.bond/mcp/` | GitHub Pages → `public/mcp/` | MCP 使用教程 |
-| `mcp.wintertool.bond` | VPS nginx → `127.0.0.1:13000` | MCP Endpoint |
-
-- `wintertool.bond` 与 `www` 使用 GitHub Pages 的 A/AAAA 或 CNAME 记录；Cloudflare 先用 **DNS only**，避免干扰 Pages 的域名校验与证书；
-- `mcp.wintertool.bond` 指向当前 VPS，Cloudflare 代理保持开启；
-- 当前 VPS 使用 `mcp.wintertool.bond` 的自签证书，Cloudflare SSL/TLS 模式为 **Full**（证书有效期至 2029-03-08）；
-- 如果改用 Cloudflare Origin Certificate，可将模式提升为 **Full (strict)**；
-- VPS nginx 只暴露 `mcp` 子域，不再提供主站静态文件；
-- 如果 Cloudflare 返回 525/526，检查源站证书和 SSL/TLS 模式是否匹配。
-
-注意：`wintertool.bond/mcp/` 是给人看的教程页，`mcp.wintertool.bond/mcp` 才是 MCP Endpoint，页面中必须显著区分。
-
-### 9.3 Docker 镜像
-
-- MCP 镜像包含 Node 运行时、MCP 代码、`data/`；
-- **不包含** `assets/`，预览媒体由 GitHub Pages 提供；
-- `.dockerignore` 排除 `.git`、`assets`、`scripts/tests`、`deploy`、`archive`、`sources`；
-- 数据打进镜像，镜像 tag 使用 git commit SHA，保证代码和数据一起回滚；
-- 生产环境不使用 `latest`；
-- 静态站不打进 MCP 镜像，由 GitHub Pages 从 `public/` 产物提供。
-
-### 9.4 Compose 服务
-
-- `mcp`：内部 `3000`，映射到宿主机 `127.0.0.1:13000`，`restart: unless-stopped`，healthcheck，日志轮转；
-- nginx 在宿主机上运行，只负责 `mcp.wintertool.bond` 反向代理，不服务静态站；
-- 可选加固：非 root、只读根文件系统、`tmpfs /tmp`、`cap_drop: ALL`、`no-new-privileges`；
-- 资源限制建议：`mem_limit: 512m`、`cpus: 1.0`；
-- 不挂载 Docker socket。
-
-### 9.5 部署流程
-
-**静态站：GitHub Pages**
-
-1. 合并/推送到 `main`；
-2. `.github/workflows/pages.yml` 执行 `node scripts/build.js` 和 `node scripts/stage-public.js`；
-3. 只上传 `public/`（`index.html`、`ms_script.js`、`data/`、`assets/`、`mcp/` 教程、`CNAME`）到 Pages；
-4. 在 GitHub Pages 设置 `https://wintertool.bond` 并启用 HTTPS。
-
-**MCP：VPS**
-
-1. 构建并推送 MCP 镜像到 GHCR，tag 为 `sha-<full-sha>`；
-2. VPS 执行 `docker compose pull mcp && docker compose up -d mcp`；
-3. `nginx -t && systemctl reload nginx`（仅 `mcp.wintertool.bond`）；
-4. 外部健康检查访问 `/healthz`；
-5. 回滚时把 `MCP_IMAGE` 切回上一个 SHA，再 `up -d`。
-
-完整 Cloudflare/GitHub 操作顺序见 `deploy/github-pages.md`。不要在 VPS 上启动静态站 nginx server block；Pages 是唯一静态入口。
-
-### 9.6 环境变量
-
-| 变量 | 必填 | 默认 | 说明 |
-|---|---|---|---|
-| `PORT` | 否 | `3000` | 容器监听端口 |
-| `PUBLIC_CATALOG_BASE_URL` | 是 | `https://wintertool.bond` | 预览 URL 前缀；按主站实际地址配置 |
-| `CATALOG_VERSION` | 是 | `dev` | git SHA 或构建版本 |
-| `RATE_LIMIT_PER_MIN` | 否 | `60` | 每 IP 每分钟请求数 |
-| `LOG_LEVEL` | 否 | `info` | 日志级别 |
-| `TRUST_PROXY` | 否 | `1` | 是否信任 nginx/Cloudflare 转发头 |
-
-### 9.7 可观测性
-
-- 日志输出到 stdout，JSON 行格式；
-- 每条日志包含：request_id、method、tool、duration_ms、status、result_count、client_ip_hash；不记录完整提示词；
-- Docker 日志轮转：`max-size=10m`、`max-file=3`；
-- 外部 uptime 监控每 60 秒检查 `https://wintertool.bond/`、`https://wintertool.bond/mcp/` 和 `https://mcp.wintertool.bond/healthz`，连续 2 次失败告警；
-- 不做 Prometheus/Grafana v1，避免额外运维面。
-
-### 9.8 主站托管决策
-
-**已选择：静态站由 GitHub Pages 托管，MCP 留在当前 VPS。**
-
-理由：
-
-- 静态站和 124 MB 媒体走 GitHub 的 CDN，不消耗 VPS 25 Mbps；
-- 主站与 MCP 分离故障域；
-- 当前 VPS 只承担轻量 MCP API，资源压力更小；
-- Pages workflow 只上传 `public/` 产物，不会暴露 `mcp/` 源码和 PRD。
-
-必须遵守的约束：
-
-- `.github/workflows/pages.yml` 必须构建 `public/`，不能上传仓库根目录；
-- `public/` 包含 `index.html`、`ms_script.js`、`data/`、`assets/`、`mcp/` 教程和 `CNAME`；
-- VPS nginx 在切换后只保留 `mcp.wintertool.bond` 反向代理，不再服务静态站；
-- GitHub Pages 有约 1 GB 站点大小限制和 100 GB/月软带宽限制，当前 134 MB 产物在限制内；
-- 实现完成后同步更新 `AGENTS.md`、`README.md` 的部署说明。
-
-### 9.9 带宽与媒体策略
-
-当前 `assets/` 约 **124 MB**：
-
-- 图片约 **36 MB**，866 个 webp，平均约 40 KB，最大约 310 KB；
-- 视频约 **86 MB**，124 个 mp4，平均约 690 KB，最大约 8.7 MB；
-- 超过 1 MB 的文件 25 个，超过 5 MB 的 7 个。
-
-静态站迁到 GitHub Pages 后，媒体不再经过 VPS 的 25 Mbps；MCP 只返回 JSON 和绝对 URL，API 流量很小。
-
-限制和后续优化：
-
-- GitHub Pages 约 **1 GB 站点大小**、**100 GB/月软带宽**；当前产物约 134 MB；
-- 视频是主要流量来源；如果后续视频流量接近限制，可把视频迁到 Cloudflare R2（不计 egress）或使用独立媒体域名；
-- 列表页可继续优化为 poster-first，视频在 hover/点击后加载，减少首次流量；
-- 不需要再为静态站配置 VPS 带宽或 nginx 缓存。
+- 启动时加载全部卡片与正文，校验计数、正文存在、重复 ID；失败快速退出；
+- 检索为内存线性扫描，995 条不需要数据库；
+- `catalog_version` 开发态为数据哈希，生产为 git SHA；
+- `scripts/release-mcp.sh` 构建数据 → 审计 → 测试 → 评估门 → 重建镜像 → 校验 `/healthz`；
+- Pages 只上传 `public/`，不暴露 MCP 源码和 PRD。
 
 ---
 
-## 10. 非功能要求
+## 9. 安全、隐私、合规
 
-### 10.1 性能
+- 只读；无写入工具；ID 仅允许安全字符，禁止路径拼接；
+- 参数由 zod 校验；错误响应不含堆栈、路径、环境变量；
+- 限流 60 次/分钟/IP，超限 429 + `Retry-After`；请求体上限 64 KB；
+- CORS 默认 `*`（公开只读、无 Cookie），需要时用 `MCP_ALLOWED_ORIGINS` 收紧；
+- 日志不记录提示词正文；IP 只存哈希/截断；日志保留 7 天；
+- 社区内容展示 license 与来源；提供下架通道；
+- 依赖锁定，镜像固定 tag/digest，定期更新基础镜像；
+- 协议层当前不启用 OAuth；企业场景在 P2 评估。
 
-- 启动加载数据 < 3 秒；
-- `search_cards` p95 < 300 ms（服务端）；
-- `get_card` p95 < 200 ms；
-- 20 并发搜索请求无错误；
-- 单次响应体上限 256 KB（最长提示词约 78 KB）。
+---
 
-### 10.2 可用性
+## 10. 部署与运维
 
-- 单实例、单 VPS，目标 99.5%；
-- 容器异常自动重启；
-- 数据损坏时快速失败，不返回部分错误数据；
-- 重启后客户端重新初始化即可恢复。
+### 10.1 发布
 
-### 10.3 安全
+```bash
+./scripts/release-mcp.sh          # 数据构建 + 审计 + 测试 + 评估 + 部署 + 校验
+```
 
-- 只读，不提供写入工具；
-- 参数校验和长度限制；
-- ID 仅允许安全字符，禁止路径拼接；
-- 不读取用户指定路径；
-- 错误响应不含堆栈、文件路径或环境变量；
-- 限流：默认每 IP 60 次/分钟，超限返回 429 + `Retry-After`；
-- CORS：公开只读服务允许 `*`，暴露 `Mcp-Session-Id` 等必要头；
-- 依赖锁定，镜像固定 digest/tag，定期更新基础镜像；
-- 可选 Cloudflare 代理提供 DDoS 防护和边缘限流。
+当前为手工执行；P0-3 改为 CI 构建 GHCR 镜像、VPS 按 SHA tag 拉取。
 
-### 10.4 隐私与内容
+### 10.2 环境变量
 
-- 无账号、无用户数据存储；
-- 不记录提示词正文；
-- 日志保留 7 天，IP 以哈希或截断形式存储；
-- 提示词和预览版权归原作者，服务需返回来源和 license（可用时），并链接到仓库 LICENSE/README。
+| 变量 | 默认 | 说明 |
+|---|---|---|
+| `PORT` | `3000` | 容器内端口，宿主映射 `127.0.0.1:13000` |
+| `PUBLIC_CATALOG_BASE_URL` | `https://wintertool.bond` | 预览/缩略图 URL 前缀 |
+| `CATALOG_VERSION` | git SHA 或数据哈希 | 所有响应返回 |
+| `RATE_LIMIT_PER_MIN` | `60` | 每 IP 每分钟 |
+| `MCP_ALLOWED_HOSTS` | `mcp.wintertool.bond,localhost,127.0.0.1,mcp` | Host 校验 |
+| `MCP_ALLOWED_ORIGINS` | `*` | CORS，可收紧 |
+| `TRUST_PROXY` | `1` | 读取 Cloudflare/nginx 转发头 |
+| `MAX_BODY_BYTES` | `65536` | 请求体上限 |
 
-### 10.5 兼容性
+### 10.3 可用性与回滚
 
-- 使用官方 MCP SDK 和稳定协议版本；
-- 至少通过 MCP Inspector、Claude Desktop、Cursor 中的两个真实客户端；
-- 不依赖客户端支持 Resources；Tools 必须独立可用；
-- 同时支持中文和英文查询。
+- 单实例、单 VPS，目标 99.5%，容器异常自动重启；
+- 数据损坏快速失败，不返回部分数据；
+- 回滚：切回上一个镜像 tag，`docker compose up -d`，校验 `/healthz` 的 `cards` 与 `catalog_version`；
+- TLS：`mcp.wintertool.bond` 当前自签证书 + Cloudflare Full，证书 2029-03-08 到期；可换 Origin Certificate 升级 Full (strict)。
 
 ---
 
 ## 11. 验收标准
 
-### 11.1 协议
+### 11.1 已通过（v1 + 本轮）
 
-- [ ] MCP Inspector 可完成 `initialize`、`tools/list`、`tools/call`、`resources/list`、`resources/read`；
-- [ ] `tools/list` 返回 3 个工具，schema 合法；
-- [ ] 无效参数返回结构化错误，不崩溃；
-- [ ] 客户端断开后服务端不残留异常状态。
+- [x] `initialize` / `tools/list` / `tools/call` / `resources/read` 可用；
+- [x] 3 个工具都有 `outputSchema` 与 `structuredContent`；
+- [x] `search_cards` 支持全部过滤参数、分页与确定性排序；
+- [x] `get_card` 返回完整正文、尺寸、缩略图、归属；未知 ID 有建议；
+- [x] 统计与 `catalog-lite.json` 一致；
+- [x] 分类/类型归一化，`Mobile` 与 `mobile` 不再分裂；
+- [x] 317 条 details 字段合并后，作者/标签/创建时间可见；
+- [x] 检索评估 72 条，`--check` 可防回退；
+- [x] 发布脚本校验线上卡片数与版本；
+- [x] 根测试 41、MCP 测试 22 通过。
 
-### 11.2 功能
+### 11.2 P0 退出标准
 
-- [ ] 空 query 返回前 10 张卡片，顺序与 `sort_order` 一致；
-- [ ] `query=3D`、`query=深色` 都能返回合理结果；
-- [ ] `category=Hero Section`、`type=hero`、`source_kind=community`、`media_kind=video`、`is_free=true` 筛选正确；
-- [ ] `limit=50` 生效，`limit=51` 被拒绝；
-- [ ] `offset` 分页正确，`next_offset` 在最后一页为 `null`；
-- [ ] `get_card(dreamcore-landing)` 返回完整提示词和可访问的预览 URL；
-- [ ] 未知 ID 返回 `CARD_NOT_FOUND`；
-- [ ] `get_catalog_stats` 返回 995 / 871 / 124 / 515 / 480，与 `catalog-lite.json` 一致；
-- [ ] Resource summary 和 card template 可读取；
-- [ ] `catalog_version` 在每次响应中一致。
+- [ ] 有工具级调用量、错误率、p50/p95 指标与告警；
+- [ ] 有 ToS、隐私说明、下架流程，且搜索结果展示归属；
+- [ ] MCP 镜像由 CI 构建并按 SHA 发布，回滚演练通过；
+- [ ] 文档工具表与 `tools/list` 自动一致；
+- [ ] 线上 `/healthz` 可被外部监控，连续失败有通知。
 
-### 11.3 运维
+### 11.3 P1 退出标准
 
-- [ ] `https://wintertool.bond/` 返回 200，静态目录和资源可访问；
-- [ ] `https://wintertool.bond/mcp/` 返回 200；
-- [ ] `https://mcp.wintertool.bond/healthz` 返回 200；
-- [ ] TLS 证书有效，HTTP 自动跳转 HTTPS；
-- [ ] 容器重启后服务自动恢复；
-- [ ] 数据文件缺失时容器快速失败并输出明确日志；
-- [ ] 镜像 tag 回滚后 `catalog_version` 同步回退；
-- [ ] 日志可定位一次工具调用，且不包含提示词正文；
-- [ ] 超过限流返回 429。
-
-### 11.4 安全
-
-- [ ] `id=../../etc/passwd` 被拒绝；
-- [ ] 超过 200 字符的 query 被拒绝；
-- [ ] 错误响应不包含堆栈或绝对路径；
-- [ ] MCP 端口不直接暴露公网；
-- [ ] 容器以非 root 运行；
-- [ ] 只读根文件系统下服务可正常工作。
-
-### 11.5 主站教程页
-
-- [ ] `https://wintertool.bond/mcp/` 返回 200，视觉与主站一致；
-- [ ] 页面显著展示 MCP Endpoint，并与教程页 URL 明确区分；
-- [ ] 至少提供 Claude Code、Claude App、Cursor、opencode、VS Code 的接入说明；
-- [ ] 每个命令/地址都有复制按钮，复制内容可直接使用；
-- [ ] 中英文切换正常，移动端可用；
-- [ ] 首页有明确入口（导航或 CTA）跳到 `/mcp/`；
-- [ ] 工具名称、参数与 MCP 服务实际 schema 一致；
-- [ ] 包含“只读、无需账号、限流、数据来源/许可”等 FAQ。
+- [ ] `get_card` 支持 `summary` / `sections` / `max_chars`，且不破坏旧调用；
+- [ ] `similar_cards` 与精选集合可用，top-6 相关率 ≥ 80%；
+- [ ] 至少 2 个真实客户端可调用 MCP Prompts；
+- [ ] nDCG@10 ≥ 0.92、precision@10 ≥ 0.75，p95 无明显退化；
+- [ ] 英文描述可读，缩略图覆盖 100%。
 
 ---
 
 ## 12. 里程碑
 
-| 阶段 | 内容 | 产出 |
+| 阶段 | 内容 | 状态 |
 |---|---|---|
-| M0 | PRD 确认 | 本文档定稿 |
-| M1 | 数据层与搜索 | `mcp/src/catalog.js`、单元测试 |
-| M2 | MCP HTTP 服务 | `/mcp`、3 个 Tools、Resources、`/healthz` |
-| M3 | Docker/nginx 本地联调 | Compose 启动成功，Inspector 通过 |
-| M4 | 主站迁移与教程页 | `public/` 发布、`wintertool.bond`、`/mcp/` 上线 |
-| M5 | MCP VPS 部署 | `mcp.wintertool.bond` 可访问 |
-| M6 | 稳定性补齐 | 限流、日志、健康检查、回滚演练 |
-| M7 | CI/CD | GHCR 自动构建，VPS 按 tag 发布 |
+| M0 | 数据层、3 个工具、HTTP 服务、部署 | 已完成 |
+| M1 | 类型化输出、媒体元数据、分类归一、details 合并、同义词检索、评估门、发布脚本 | 已完成 |
+| M2 | P0：可观测性、合规、CI/回滚、文档契约 | 待执行 |
+| M3 | P1：上下文预算、相似/集合、Prompts、排序打磨、i18n | 待排期 |
+| M4 | P2：账号/配额/REST/playground/反馈闭环 | 后续 |
 
 ---
 
-## 13. 待确认决策
+## 13. 开放决策
 
-以下为 v1 默认方案，需产品确认：
-
-1. **静态站托管**：已决定使用 GitHub Pages；当前 VPS 只保留 MCP 反向代理。
-2. **访问控制**：v1 公网只读、不鉴权；若担心滥用，后续加 API Key 或 OAuth。
-3. **预览地址**：使用 `https://wintertool.bond`，通过 `PUBLIC_CATALOG_BASE_URL` 配置。
-4. **提示词公开范围**：与静态站一致，完整提示词公开返回。
-5. **限流默认值**：每 IP 60 次/分钟，是否调整。
-6. **来源与 license**：有 `source_id` 时返回归属信息，是否需要在每个搜索结果中展示。
-7. **部署环境**：是否需要额外的 `mcp-staging.wintertool.bond` 预发布域名。
-8. **教程页语言**：默认中英双语，是否还需要其他语言。
-9. **Cloudflare 代理**：已开启；MCP 源站当前使用自签证书 + Full，证书 2029-03-08 到期；后续可换 Origin Certificate 并升级 Full (strict)。
+1. **商业路径**：永久免费，还是精选包/订阅？决定 P2 是否投入账号与配额。
+2. **是否提供 REST/JSON API**：如果主要用户是 Agent 平台，REST 优先级可提前；目前仍以 MCP 为主。
+3. **英文优先级**：是否把英文描述列入 P1 必做，取决于英文用户占比。
+4. **认证策略**：继续匿名只读，还是尽快加 API Key 以支持配额与滥用控制。
+5. **语义检索**：只有在评估集 nDCG 提升且 p95 < 300 ms 时才上线；否则保持概念检索。
+6. **合规主体**：ToS/隐私的适用法域、联系邮箱与下架 SLA 需要确认。
+7. **预发布环境**：是否需要 `mcp-staging.wintertool.bond`。
 
 ---
 
-## 14. 主站 MCP 教程页
+## 14. 变更记录
 
-### 14.1 页面定位
+### v0.2（2026-12-08）
 
-- URL：`https://wintertool.bond/mcp/`
-- 面向访问主站的用户，不是 API 文档仓库；
-- 目标：让不了解 MCP 的用户在 1 分钟内完成接入；
-- 参考 [getdesign.md/mcp](https://getdesign.md/mcp) 的“选工具 → 复制配置 → 提问”结构，但不复制其登录、付费和视频生成流程；
-- 我们的差异点：**免费、无需账号、只读、完整提示词、本地预览**。
+- 重排优先级：P0 从「工具数量」改为「可观测性、合规、发布回滚、文档契约」；
+- 补充现状盘点与实测指标（72 条评估、p95、数据覆盖）；
+- 新增 P1：上下文预算、相似卡片/集合、MCP Prompts、排序打磨、i18n/facets；
+- 明确 P2 与「不做」清单，删除 `get_random_card`；
+- 更新数据规模、工具输出、部署命令与验收标准；
+- 增加「开放决策」，把商业化、认证、语义检索留待产品确认。
 
-### 14.2 页面结构
+### v0.1（2026-12-04）
 
-1. **Hero**
-   - 标题：把 995 个动效 UI 参考接入你的 AI；
-   - 副标题：搜索参考、读取完整提示词、拿到预览地址；
-   - 主 CTA：复制 MCP Endpoint `https://mcp.wintertool.bond/mcp`；
-   - 次 CTA：查看可用工具 / 示例提问。
-
-2. **一步接入**
-   - 工具切换：Claude Code、Claude App、Cursor、opencode、VS Code、ChatGPT、其他；
-   - 每个工具展示一条命令或一段配置，带复制按钮；
-   - 公共说明：无需账号、只读、远程 HTTP，不需要本地安装 Node；
-   - 对不支持远程 MCP 的客户端，给出“升级客户端”或“查看官方文档”的提示。
-
-3. **能做什么**
-   - 用自然语言找参考；
-   - 读取某张卡片的完整提示词；
-   - 按分类、来源、媒体类型筛选；
-   - 获取目录统计；
-   - 四个真实示例提问。
-
-4. **工具说明**
-   - 表格：`search_cards`、`get_card`、`get_catalog_stats`；
-   - 每个工具一行说明 + 一个参数示例；
-   - 注明只读、分页上限、限流。
-
-5. **FAQ**
-   - 免费吗？是否需要账号？
-   - 会不会修改目录？
-   - 数据多久更新？
-   - 返回预览图片还是 URL？
-   - 为什么没有结果？
-   - 为什么返回 429？
-   - 提示词和预览的版权/来源？
-   - 如何断开连接？
-
-6. **页脚**
-   - 返回目录首页；
-   - GitHub / README / LICENSE；
-   - MCP Endpoint 状态或 `/healthz` 链接。
-
-### 14.3 内容与实现要求
-
-- 视觉沿用主站的字体、颜色、间距和双语切换；
-- 端点和命令使用等宽字体，并提供一键复制；
-- 中英文内容同步，不能只做中文；
-- 教程页是静态页面，路径 `/mcp/`；不能与 `mcp.wintertool.bond/mcp` 混淆；
-- 工具名称、参数和描述应与服务端 schema 保持单一事实来源，避免文档漂移；
-- 教程页源文件与 MCP 服务端代码分开放，构建时输出到 `public/mcp/index.html`，Pages workflow 只上传 `public/`，不会公开服务端源码；
-- 首页导航或首屏增加“接入你的 AI”入口；
-- 加基本 SEO/OG 元数据，便于分享；
-- 不承诺未实现的能力，例如语义搜索、写入、图片生成。
-
----
-
-## 15. 示例调用
-
-### 15.1 搜索
-
-```json
-{
-  "name": "search_cards",
-  "arguments": {
-    "query": "dark 3D hero",
-    "category": "Hero Section",
-    "media_kind": "video",
-    "limit": 5
-  }
-}
-```
-
-### 15.2 获取单卡
-
-```json
-{
-  "name": "get_card",
-  "arguments": {
-    "id": "dreamcore-landing"
-  }
-}
-```
-
-### 15.3 错误示例
-
-```json
-{
-  "isError": true,
-  "content": [
-    {
-      "type": "text",
-      "text": "CARD_NOT_FOUND: no card with id \"unknown-id\". Did you mean: ..."
-    }
-  ]
-}
-```
+- 初版：只读 MCP、3 个工具、Resources、Docker/nginx 部署、968 条数据。
