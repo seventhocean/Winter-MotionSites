@@ -35,18 +35,27 @@ python3 -m http.server 8000 --directory public
 
 ## MCP: current VPS
 
-Only the MCP container runs here:
+Only the MCP container runs here. The release script builds the data, runs the MCP
+tests, rebuilds the image, restarts the container and fails if `/healthz` does not
+report the catalogue in `data/`:
 
 ```bash
 cd /home/Winter-MotionSites
-docker compose up -d --build
-curl -fsS http://127.0.0.1:13000/healthz
+./scripts/release-mcp.sh
 ```
 
-Set a traceable data version when deploying:
+It derives `CATALOG_VERSION` from `git rev-parse --short HEAD` (adding `-dirty` for an
+uncommitted tree), so `/healthz` and every tool response stay traceable to a commit.
+Pass `--skip-build` or `--skip-tests` for a fast restart; `CATALOG_VERSION=...` overrides
+the version.
+
+Manual equivalent:
 
 ```bash
-CATALOG_VERSION=$(git rev-parse --short HEAD) docker compose up -d
+node scripts/build.js && node scripts/audit-catalog.js
+cd mcp && npm test
+CATALOG_VERSION=$(git rev-parse --short HEAD) docker compose up -d --build mcp
+curl -fsS http://127.0.0.1:13000/healthz   # cards must equal data/catalog-lite.json total
 ```
 
 `docker-compose.yml` binds MCP to `127.0.0.1:13000`; port 3000 is already used by
