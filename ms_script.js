@@ -17,7 +17,7 @@ const I18N = {
     heroLede: '每一页都配着预览和完整提示词：挑一个，复制，交给你的 AI，几分钟做出同款。',
     heroNote: '无需登录 · 无第三方追踪 · 全部离线可用',
     heroNow: '正在放映',
-    mcpTitle: '把这 968 条接入你的 AI',
+    mcpTitle: '把这 995 条接入你的 AI',
     mcpSub: '让 Claude、Cursor、opencode、VS Code 或 ChatGPT 直接搜索目录、读取完整提示词、拿到预览地址。免费、只读、无需账号。',
     mcpCta: '查看接入方式',
     browse: '浏览目录',
@@ -316,7 +316,7 @@ let __MS_VIDEO_ACTIVE = 0;
 async function fetchJSON(url) {
   // BUST-CACHE: append a build stamp so each deploy invalidates browser caches.
   const sep = url.includes('?') ? '&' : '?';
-  const fullUrl = url + sep + 'v=20261207v1';
+  const fullUrl = url + sep + 'v=20261208v2';
   const res = await fetch(fullUrl, { cache: 'no-store' });
   if (!res.ok) throw new Error('fetchJSON ' + url + ' ' + res.status);
   return res.json();
@@ -366,7 +366,7 @@ async function loadPromptText(id) {
   if (!rel) { __MS_TEXT_CACHE[id] = ''; return ''; }
   const p = (async function () {
     try {
-      const res = await fetch('data/' + rel + '?v=20261207v1', { cache: 'no-store' });
+      const res = await fetch('data/' + rel + '?v=20261208v2', { cache: 'no-store' });
       if (!res.ok) throw new Error('text ' + id + ' ' + res.status);
       const txt = await res.text();
       __MS_TEXT_CACHE[id] = txt;
@@ -1651,7 +1651,7 @@ async function bootstrap() {
   DATA = metaResult.value;
   if (DATA && !Array.isArray(DATA) && Array.isArray(DATA.cards)) DATA = DATA.cards;
   if (!Array.isArray(DATA)) DATA = [];
-  // Stable identity numbers: 001..968 in published order, independent of filters.
+  // Stable identity numbers: 001..995 in published order, independent of filters.
   DATA.forEach(function (x, i) {
     x._n = i + 1;
     x._kind = kindOf(x);

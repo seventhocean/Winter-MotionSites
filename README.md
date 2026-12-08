@@ -1,6 +1,6 @@
 # MotionSites Prompts
 
-**968 motion-driven UI prompt cards — each with a local preview and the complete prompt.**
+**995 motion-driven UI prompt cards — each with a local preview and the complete prompt.**
 
 [Live catalogue](https://wintertool.bond/) · [MCP setup](https://wintertool.bond/mcp/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
@@ -10,7 +10,7 @@ copy the prompt, or export it as Markdown. No account, no tracking, and no exter
 
 ## 中文简介
 
-MotionSites Prompts 是一个离线优先的动效 UI 提示词资料库，收录 **968** 个落地页、Hero、仪表盘、
+MotionSites Prompts 是一个离线优先的动效 UI 提示词资料库，收录 **995** 个落地页、Hero、仪表盘、
 定价页、作品集与 3D 展示案例。每张卡片都包含**本地预览**和**完整提示词**，支持按分类、类型、来源
 和媒体格式筛选（`⌘K` 命令面板），提供放映 / 印相 / 索引三种视图、复制提示词、导出 Markdown、
 明暗两套主题、中英双语界面和全键盘操作。
@@ -23,14 +23,14 @@ MotionSites Prompts 是一个离线优先的动效 UI 提示词资料库，收�
 
 | | |
 |---|---|
-| Cards | **968** |
-| Complete prompts | **968** — every card has a readable body |
-| Image previews | **844** (webp / png / jpg) |
+| Cards | **995** |
+| Complete prompts | **995** — every card has a readable body |
+| Image previews | **871** (webp / png / jpg) |
 | Video previews | **124** (mp4 loops) |
 | Categories | **62** |
 | Card types | **35** |
-| Source tracks | **488** MotionSites · **480** Community |
-| Local media | **~124 MB**, served from this repository |
+| Source tracks | **515** MotionSites · **480** Community |
+| Local media | **~145 MB**, served from this repository |
 | Runtime dependencies | **0** |
 
 ## Highlights
@@ -44,7 +44,7 @@ MotionSites Prompts 是一个离线优先的动效 UI 提示词资料库，收�
 - **Search and filters** — press `/` or `⌘K` for the command palette: search titles, descriptions,
   prompts and tags, and filter by category, type, source (MotionSites / Community) and media format.
 - **Three views** — *Reel* (one scene at a time), *Sheet* (contact sheet of every preview) and
-  *Index* (a sortable table with no imagery, for finding a specific card among 968).
+  *Index* (a sortable table with no imagery, for finding a specific card among 995).
 - **Prompt workflow** — open a scene to read the complete prompt with line numbers and section
   anchors, copy it to the clipboard, or export it as a Markdown file. Every scene has its own
   shareable URL (`#p/<id>`).

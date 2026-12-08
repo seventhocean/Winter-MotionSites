@@ -5,13 +5,13 @@ import { createCatalog } from '../src/catalog.js';
 
 const catalog = createCatalog();
 
-test('catalog loads all 968 cards and text bodies', () => {
+test('catalog loads all 995 cards and text bodies', () => {
   const stats = catalog.getStats();
-  assert.equal(stats.total, 968);
-  assert.equal(stats.complete, 968);
-  assert.equal(stats.images, 844);
+  assert.equal(stats.total, 995);
+  assert.equal(stats.complete, 995);
+  assert.equal(stats.images, 871);
   assert.equal(stats.videos, 124);
-  assert.equal(stats.motionsites, 488);
+  assert.equal(stats.motionsites, 515);
   assert.equal(stats.community, 480);
   assert.equal(stats.concepts, 0);
   assert.match(stats.catalog_version, /^dev-[a-f0-9]{12}$/);
@@ -47,7 +47,7 @@ test('search filters by category, source, media and free flag', () => {
 test('empty query uses curated sort order and supports pagination', () => {
   const first = catalog.searchCards({ limit: 5 });
   const second = catalog.searchCards({ limit: 5, offset: 5 });
-  assert.equal(first.total, 968);
+  assert.equal(first.total, 995);
   assert.equal(second.offset, 5);
   assert.notDeepEqual(first.items.map((card) => card.id), second.items.map((card) => card.id));
   assert.equal(first.next_offset, 5);
@@ -82,7 +82,7 @@ test('Chinese natural-language queries match beyond the exact phrase', () => {
 test('stopword-only Chinese queries do not match the whole catalog', () => {
   const result = catalog.searchCards({ query: '的', limit: 5 });
   assert.ok(result.total > 0);
-  assert.ok(result.total < 968);
+  assert.ok(result.total < 995);
 });
 
 test('CJK bigrams keep words that contain function characters', () => {
@@ -98,7 +98,7 @@ test('Chinese exact terms keep their precision', () => {
 });
 
 test('ASCII-only queries keep token AND semantics', () => {
-  assert.equal(catalog.searchCards({ query: '3D' }).total, 325);
-  assert.equal(catalog.searchCards({ query: 'dark hero' }).total, 552);
+  assert.equal(catalog.searchCards({ query: '3D' }).total, 332);
+  assert.equal(catalog.searchCards({ query: 'dark hero' }).total, 565);
 });
 

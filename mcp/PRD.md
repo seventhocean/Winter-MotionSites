@@ -14,11 +14,11 @@
 
 ## 1. 背景与问题
 
-MotionSites Prompts 目前是一个静态目录，包含 **968 张**动效 UI 提示词卡片，每张卡片都有：
+MotionSites Prompts 目前是一个静态目录，包含 **995 张**动效 UI 提示词卡片，每张卡片都有：
 
 - 元数据：标题、描述、分类、类型、来源、媒体类型、预览路径
 - 完整提示词正文：平均约 9,300 字符，最长约 77,700 字符
-- 本地预览：844 张图片 + 124 个视频
+- 本地预览：871 张图片 + 124 个视频
 
 当前 AI 客户端如果想使用这些内容，只能：
 
@@ -59,7 +59,7 @@ MotionSites Prompts 目前是一个静态目录，包含 **968 张**动效 UI �
 | `search_cards` 服务端 p95 | < 300 ms |
 | `get_card` 服务端 p95 | < 200 ms |
 | 工具调用错误率 | < 1%（不含客户端参数错误） |
-| 数据一致性 | 968 张卡片全部可检索，提示词全部可取 |
+| 数据一致性 | 995 张卡片全部可检索，提示词全部可取 |
 | 部署回滚时间 | < 5 分钟 |
 | 客户端兼容 | MCP Inspector + 至少 2 个真实客户端通过 |
 
@@ -296,12 +296,12 @@ v1 明确不做：
 ```json
 {
   "catalog_version": "sha-abc1234",
-  "total": 968,
-  "complete": 968,
-  "images": 844,
+  "total": 995,
+  "complete": 995,
+  "images": 871,
   "videos": 124,
   "concepts": 0,
-  "motionsites": 488,
+  "motionsites": 515,
   "community": 480,
   "categories": {
     "Hero Section": 247,
@@ -319,7 +319,7 @@ v1 明确不做：
 
 - `total`、`complete`、`images`、`videos`、`motionsites`、`community` 与 `data/catalog-lite.json` 一致；
 - `categories`、`types` 从 `catalog-meta.json` 实时汇总；
-- 不返回 968 条卡片明细。
+- 不返回 995 条卡片明细。
 
 ---
 
@@ -337,7 +337,7 @@ v1 明确不做：
 - URI Template：`motionsites://cards/{id}`
 - MIME：`application/json`
 - 内容：与 `get_card` 的 `card` 字段相同
-- `resources/list` 不枚举 968 张卡片，只返回摘要资源；单卡通过 Template 或 `resources/read` 访问。
+- `resources/list` 不枚举 995 张卡片，只返回摘要资源；单卡通过 Template 或 `resources/read` 访问。
 
 约束：
 
@@ -355,7 +355,7 @@ v1 明确不做：
 
 | 文件 | 用途 |
 |---|---|
-| `data/catalog-meta.json` | 卡片元数据，968 条 |
+| `data/catalog-meta.json` | 卡片元数据，995 条 |
 | `data/catalog-lite.json` | 计数器和分类汇总 |
 | `data/catalog-text-index.json` | ID → 提示词相对路径 |
 | `data/catalog-text/*.txt` | 完整提示词正文 |
@@ -373,7 +373,7 @@ v1 明确不做：
 ### 8.3 搜索实现
 
 - 启动时把元数据和提示词正文装入内存，约 9–15 MB；
-- 968 条数据线性扫描即可，不需要数据库、Redis 或向量索引；
+- 995 条数据线性扫描即可，不需要数据库、Redis 或向量索引；
 - 文本归一化：NFKC + 小写 + 合并空白；
 - 中文按子串匹配，英文按词/子串匹配；
 - 结果必须确定性排序，不能依赖对象遍历顺序；
@@ -590,7 +590,7 @@ Cloudflare（代理）
 - [ ] `offset` 分页正确，`next_offset` 在最后一页为 `null`；
 - [ ] `get_card(dreamcore-landing)` 返回完整提示词和可访问的预览 URL；
 - [ ] 未知 ID 返回 `CARD_NOT_FOUND`；
-- [ ] `get_catalog_stats` 返回 968 / 844 / 124 / 488 / 480，与 `catalog-lite.json` 一致；
+- [ ] `get_catalog_stats` 返回 995 / 871 / 124 / 515 / 480，与 `catalog-lite.json` 一致；
 - [ ] Resource summary 和 card template 可读取；
 - [ ] `catalog_version` 在每次响应中一致。
 
@@ -672,7 +672,7 @@ Cloudflare（代理）
 ### 14.2 页面结构
 
 1. **Hero**
-   - 标题：把 968 个动效 UI 参考接入你的 AI；
+   - 标题：把 995 个动效 UI 参考接入你的 AI；
    - 副标题：搜索参考、读取完整提示词、拿到预览地址；
    - 主 CTA：复制 MCP Endpoint `https://mcp.wintertool.bond/mcp`；
    - 次 CTA：查看可用工具 / 示例提问。

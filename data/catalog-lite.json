@@ -1,23 +1,23 @@
 {
-  "total": 968,
-  "complete": 968,
-  "images": 844,
+  "total": 995,
+  "complete": 995,
+  "images": 871,
   "videos": 124,
   "concepts": 0,
-  "motionsites": 488,
+  "motionsites": 515,
   "community": 480,
   "topCategories": [
     {
       "name": "Hero Section",
-      "n": 247
+      "n": 251
     },
     {
       "name": "Landing Page",
-      "n": 185
+      "n": 190
     },
     {
       "name": "Components",
-      "n": 116
+      "n": 118
     },
     {
       "name": "Interactive",
@@ -25,7 +25,7 @@
     },
     {
       "name": "SaaS",
-      "n": 31
+      "n": 38
     },
     {
       "name": "Pricing Page",
@@ -33,11 +33,11 @@
     },
     {
       "name": "Features Section",
-      "n": 14
+      "n": 17
     },
     {
       "name": "Portfolio",
-      "n": 13
+      "n": 16
     },
     {
       "name": "Mobile App",
@@ -45,12 +45,14 @@
     }
   ],
   "categories": {
-    "Landing Page": 185,
-    "Hero Section": 247,
-    "Portfolio": 13,
-    "SaaS": 31,
+    "Landing Page": 190,
+    "Hero Section": 251,
+    "Portfolio": 16,
+    "SaaS": 38,
     "Agency": 12,
-    "Features Section": 14,
+    "Features Section": 17,
+    "Components": 118,
+    "Footer Section": 11,
     "Pricing Page": 23,
     "Mobile App": 13,
     "Transportation": 4,
@@ -69,7 +71,6 @@
     "3D Website": 4,
     "404 Pages": 3,
     "Services": 2,
-    "Components": 116,
     "Forms & Contact": 13,
     "Process & Stats": 2,
     "Testimonials": 6,
@@ -80,7 +81,7 @@
     "Blog & Editorial": 4,
     "Cards": 5,
     "Dashboards": 12,
-    "CTA Section": 8,
+    "CTA Section": 9,
     "Benefits": 2,
     "Info": 1,
     "Why Us": 1,
@@ -90,9 +91,9 @@
     "Projects": 1,
     "FAQ & Help": 1,
     "Interactive": 94,
-    "Footer Section": 10,
     "AI Apps": 6,
     "HR": 1,
+    "Sections": 11,
     "Web3": 2,
     "Automotive": 1,
     "Animations & Backgrounds": 12,
@@ -105,8 +106,7 @@
     "Analytics": 1,
     "Cybersecurity": 1,
     "3D": 1,
-    "Footers": 1,
-    "Sections": 10
+    "Footers": 1
   },
   "version": 2
 }

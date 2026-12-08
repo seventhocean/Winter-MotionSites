@@ -74,7 +74,7 @@ test('resources expose the summary and card template', async () => {
   await withClient(async (client) => {
     const summary = await client.readResource({ uri: 'motionsites://catalog/summary' });
     const stats = JSON.parse(summary.contents[0].text);
-    assert.equal(stats.total, 968);
+    assert.equal(stats.total, 995);
 
     const templates = await client.listResourceTemplates();
     assert.ok(templates.resourceTemplates.some((item) => item.uriTemplate === 'motionsites://cards/{id}'));

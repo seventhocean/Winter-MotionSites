@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Static, offline-first catalogue of 968 motion-UI prompt cards. No runtime framework, no bundler,
+Static, offline-first catalogue of 995 motion-UI prompt cards. No runtime framework, no bundler,
 no CDN. The root build/audit/verify pipeline is plain Node 18+; there is **no root `package.json`,
 no root dependency install, and no lint/typecheck step** — do not run `npm install` at the repo
 root or invent root npm scripts.
@@ -101,7 +101,7 @@ cd mcp && PORT=3100 npm start                # host port 3000 is already taken b
 - `scripts/lib/catalog-utils.js` holds prompt extraction, hashing, asset detection, audit rules, and
   import helpers. `scripts/import-community.js` is exercised only by tests/fixtures.
 - `mcp/` is a separate ESM Node 20+ service using the v2 `@modelcontextprotocol/server` SDK.
-  `src/catalog.js` loads all 968 cards and prompt bodies at startup; `src/server-factory.js`
+  `src/catalog.js` loads all 995 cards and prompt bodies at startup; `src/server-factory.js`
   registers the three read-only tools/resources; `src/server.js` is the Streamable HTTP entrypoint.
   It reads `data/` directly (locally from the repo root, in Docker via `CATALOG_ROOT=/app`).
 - `archive/` and `sources/` are gitignored research/scratch directories, not build inputs.

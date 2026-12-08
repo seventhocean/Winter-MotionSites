@@ -2,6 +2,18 @@
 
 All notable changes to this project.
 
+## [2.3.0] — 2026-12-08
+
+- Catalogue grows to **995 cards** (515 MotionSites · 480 Community) by adding 27 complete
+  MotionSites prompts that were missing from the scrape, recovered from the July
+  `motionsites-prompts-html` snapshot. Includes Yacht Club, Shamoni, Nike Premium Landing,
+  Investor Deck, Loader Animation, Social Media Posts and the ClearInvoice/Datacore/Synapse heroes.
+- Previews for the 27 cards were re-captured from the live catalogue and converted to animated
+  WebP (640px, quality 55), adding ~22 MB instead of the ~167 MB of source GIFs. Thumbnails were
+  regenerated for the hero wall.
+- Counts updated across the site, MCP server/tests and docs: 995 total, 871 images, 124 videos,
+  515 MotionSites. `BUILD_STAMP` is now `20261208v2`.
+
 ## [2.2.0] — 2026-12-08
 
 - **Hero copy** now states the product, not the mechanism: “968 个页面，和它们的做法。” /
