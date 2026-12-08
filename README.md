@@ -2,7 +2,7 @@
 
 **995 motion-driven UI prompt cards — each with a local preview and the complete prompt.**
 
-[Live catalogue](https://wintertool.bond/) · [MCP setup](https://wintertool.bond/mcp/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Live catalogue](https://wintertool.bond/) · [MCP setup](https://wintertool.bond/mcp/) · [Handover](HANDOVER.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 MotionSites Prompts is a curated, self-contained catalogue of landing pages, hero sections,
 dashboards, pricing pages, portfolios and 3D showcases. Browse the visual reference, open a card,
@@ -27,10 +27,10 @@ MotionSites Prompts 是一个离线优先的动效 UI 提示词资料库，收�
 | Complete prompts | **995** — every card has a readable body |
 | Image previews | **871** (webp / png / jpg) |
 | Video previews | **124** (mp4 loops) |
-| Categories | **62** |
-| Card types | **35** |
+| Categories | **60** |
+| Card types | **31** |
 | Source tracks | **515** MotionSites · **480** Community |
-| Local media | **~145 MB**, served from this repository |
+| Local media | **~153 MB**, served from this repository |
 | Runtime dependencies | **0** |
 
 ## Highlights
@@ -184,11 +184,14 @@ with its own `package.json`; the root static build remains dependency-free.
 cd mcp
 npm ci
 npm test
+npm run eval                 # retrieval quality gate (recall@10 / nDCG@10)
+npm run annotate -- --dry-run  # Reference annotation plan (needs VISION_* to run)
 PORT=3100 npm start   # port 3000 is occupied by another local container
 ```
 
-The remote endpoint is `https://mcp.wintertool.bond/mcp`. The main site serves the setup
-guide at `/mcp/`. See [`mcp/PRD.md`](mcp/PRD.md) for the product contract and
+The remote endpoint is `https://mcp.wintertool.bond/mcp`. Deploy with
+`./scripts/release-mcp.sh`. The main site serves the setup guide at `/mcp/`. See
+[`mcp/PRD.md`](mcp/PRD.md) for the product contract and
 [`deploy/github-pages.md`](deploy/github-pages.md) for the GitHub + Cloudflare cutover.
 
 ## Deploy

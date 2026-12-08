@@ -8,6 +8,8 @@ root or invent root npm scripts.
 `mcp/` is a separate Node 20+ MCP server with its own `package.json` and `package-lock.json`.
 Install and test it only from that directory. The static site never imports the MCP package.
 
+Current state, open decisions and the handover checklist live in `HANDOVER.md`.
+
 ## Commands (run from repo root)
 
 ```bash
