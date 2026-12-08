@@ -161,7 +161,7 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/healthz') {
     json(res, 200, {
       status: 'ok',
-      service: 'motionsites-prompts-mcp',
+      service: 'motionsites-reference-mcp',
       version: PACKAGE.version,
       catalog_version: catalog.catalogVersion,
       uptime_s: Math.round((Date.now() - STARTED_AT) / 1000),
@@ -172,7 +172,7 @@ const server = http.createServer((req, res) => {
 
   if (url.pathname === '/') {
     json(res, 200, {
-      service: 'motionsites-prompts-mcp',
+      service: 'motionsites-reference-mcp',
       version: PACKAGE.version,
       endpoint: 'https://mcp.wintertool.bond/mcp',
       docs: 'https://wintertool.bond/mcp/',

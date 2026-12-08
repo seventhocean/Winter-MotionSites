@@ -139,7 +139,7 @@ Cloudflare（代理）
 | 检索 nDCG@10 | 0.884 |
 | 检索 precision@10 | 0.687 |
 | 检索 p95 | 83 ms（进程内，186 次采样） |
-| 测试 | MCP 33，根仓库 43 |
+| 测试 | MCP 34，根仓库 43 |
 | 媒体体积 | `assets/` 约 153 MB，`data/` 约 22 MB |
 
 ### 5.3 未完成
@@ -148,15 +148,15 @@ Cloudflare（代理）
 |---|---|
 | 视觉标注 pilot / 全量 | 已完成（995 / 995，0 invalid，模型 `opencode-go/deepseek-v4.1-flash`） |
 | `data/catalog-reference.json` | 已生成（4.28 MB，995 张，已接入 `catalog.js` 与 `mcp/Dockerfile`） |
-| 属性检索 / brief 模式 | 已接入 `search_cards`（硬过滤+软加权+`match_reasons`）与 `get_card`（默认 `brief`，支持 `full`） |
-| 工具改名 `search_references` | 未执行 |
+| 属性检索 / brief 模式 | 已上线（`search_references` 硬过滤+软加权+`match_reasons`；`get_reference` 默认 `brief`，支持 `full`） |
+| 工具改名 + `compose_moodboard` | 已完成（4 个工具：`search_references` / `get_reference` / `compose_moodboard` / `get_catalog_stats`，服务端名 `motionsites-reference`） |
 | 工具级指标、告警 | 未实现 |
 | ToS / 隐私 / 下架流程 | 未建立 |
 | MCP CI（GHCR + SHA tag） | 未建立，当前手工发布 |
 | 100 张视频 poster | 已通过 `scripts/generate-video-posters.js` 补齐（124/124，缩略图 995/995） |
 | 双语摘要 | Schema 已加入 `summary_zh`，随同批视觉标注一次生成 |
 | 品牌改名落地 | 仅 PRD/标注使用 Reference，站点与 README 仍是 MotionSites Prompts |
-| 教程页同步新工具/字段 | 未做 |
+| 教程页同步新工具/字段 | 已同步 `site/mcp/index.html`（4 工具、属性参数、brief/full 与 moodboard） |
 
 ---
 
@@ -267,7 +267,7 @@ cd /home/Winter-MotionSites
 ## 9. MCP 服务细节
 
 - 端点：`POST/GET /mcp`；`GET /healthz`；`GET /` 返回服务信息。
-- 工具：`search_cards`、`get_card`、`get_catalog_stats`；资源：`motionsites://catalog/summary`、模板 `motionsites://cards/{id}`。
+- 工具：`search_references`、`get_reference`、`compose_moodboard`、`get_catalog_stats`；资源：`motionsites://catalog/summary`、模板 `motionsites://cards/{id}`。
 - 检索：概念间 AND、同义词组内 OR、通用修饰词只参与排序；未知中文词退化为二元组。
 - 输出：`structuredContent` + 文本 JSON + `resource_link`（缩略图/预览/poster）。
 - 错误：`CARD_NOT_FOUND` + 建议；`INVALID_ARGUMENT`；HTTP 429 `RATE_LIMITED`。

@@ -940,6 +940,196 @@ export function createCatalog(options = {}) {
     };
   }
 
+  function jaccardDistance(aList, bList) {
+    const a = new Set(aList);
+    const b = new Set(bList);
+    if (a.size === 0 && b.size === 0) return 0;
+    let inter = 0;
+    for (const v of a) if (b.has(v)) inter += 1;
+    const union = a.size + b.size - inter;
+    return union === 0 ? 0 : 1 - inter / union;
+  }
+
+  function aestheticDistance(aEntry, bEntry) {
+    const ra = aEntry.reference;
+    const rb = bEntry.reference;
+    if (!ra || !rb) return 0.5;
+    let dist = 0;
+    if (ra.palette?.mode !== rb.palette?.mode) dist += 0.25;
+    dist += 0.25 * jaccardDistance(asArray(ra.style), asArray(rb.style));
+    dist += 0.15 * jaccardDistance(asArray(ra.mood), asArray(rb.mood));
+    if (ra.typography?.heading_style !== rb.typography?.heading_style) dist += 0.15;
+    if (ra.layout?.grid !== rb.layout?.grid) dist += 0.06;
+    dist += 0.04 * jaccardDistance(asArray(ra.layout?.structure), asArray(rb.layout?.structure));
+    dist += 0.10 * jaccardDistance(aEntry.colorFamilies, bEntry.colorFamilies);
+    return Number(dist.toFixed(3));
+  }
+
+  function directionLabel(entry) {
+    const ref = entry.reference;
+    if (!ref) return entry.record.category || entry.record.type || 'reference';
+    const parts = [];
+    if (ref.palette?.mode) parts.push(ref.palette.mode);
+    const topStyles = asArray(ref.style).slice(0, 2);
+    if (topStyles.length) parts.push(topStyles.join(' / '));
+    if (ref.typography?.heading_style) parts.push(ref.typography.heading_style);
+    if (ref.layout?.grid) parts.push(ref.layout.grid);
+    return parts.join(' · ');
+  }
+
+  function describeDistinctions(entry, others) {
+    const ref = entry.reference;
+    if (!ref || !others.length) return [];
+    const notes = [];
+    const otherModes = new Set(others.map((o) => o.reference?.palette?.mode).filter(Boolean));
+    if (ref.palette?.mode && !otherModes.has(ref.palette.mode)) {
+      notes.push(`palette_mode:${ref.palette.mode} (unique among directions)`);
+    }
+    const otherHeading = new Set(others.map((o) => o.reference?.typography?.heading_style).filter(Boolean));
+    if (ref.typography?.heading_style && !otherHeading.has(ref.typography.heading_style)) {
+      notes.push(`typography:${ref.typography.heading_style}`);
+    }
+    const otherStyles = new Set(others.flatMap((o) => asArray(o.reference?.style)));
+    const uniqueStyles = asArray(ref.style).filter((s) => !otherStyles.has(s)).slice(0, 2);
+    if (uniqueStyles.length) notes.push(`style:${uniqueStyles.join(', ')}`);
+
+    const otherMoods = new Set(others.flatMap((o) => asArray(o.reference?.mood)));
+    const uniqueMoods = asArray(ref.mood).filter((m) => !otherMoods.has(m)).slice(0, 2);
+    if (uniqueMoods.length) notes.push(`mood:${uniqueMoods.join(', ')}`);
+
+    const otherGrids = new Set(others.map((o) => o.reference?.layout?.grid).filter(Boolean));
+    if (ref.layout?.grid && !otherGrids.has(ref.layout.grid)) {
+      notes.push(`grid:${ref.layout.grid}`);
+    }
+    return notes;
+  }
+
+  function composeMoodboard(input = {}) {
+    const brief = String(input.brief ?? input.query ?? '').trim();
+    if (brief.length > 200) throw new Error('brief must be 200 characters or fewer');
+    const count = Math.min(Math.max(Number(input.count) || 3, 2), 5);
+    const diversity = input.diversity === 'high' ? 'high' : 'balanced';
+    const lambda = diversity === 'high' ? 0.75 : 0.55;
+
+    // Pull a candidate pool of up to 48 relevant references.
+    const poolSize = 48;
+    const baseInput = {
+      ...input,
+      query: brief,
+      limit: poolSize,
+      offset: 0,
+      sort: 'relevance',
+    };
+    let searchRes = searchCards(baseInput);
+    let widened = false;
+
+    // If a very narrow brief yielded fewer than `count` items, widen by relaxing
+    // the text query while keeping structural filters (surface/kind/palette_mode).
+    if (searchRes.items.length < count && brief) {
+      const fallbackRes = searchCards({
+        ...baseInput,
+        query: '',
+        limit: poolSize,
+      });
+      const seen = new Set(searchRes.items.map((item) => item.id));
+      const mergedItems = [...searchRes.items];
+      for (const item of fallbackRes.items) {
+        if (!seen.has(item.id)) {
+          seen.add(item.id);
+          mergedItems.push(item);
+        }
+        if (mergedItems.length >= poolSize) break;
+      }
+      searchRes = { ...searchRes, items: mergedItems };
+      widened = true;
+    }
+
+    const candidates = searchRes.items
+      .map((item, rank) => ({
+        item,
+        entry: byId.get(item.id),
+        // Normalized relevance in (0, 1] favoring higher-ranked search hits + craft quality.
+        relevance: 1 / (1 + rank * 0.12) + ((byId.get(item.id)?.reference?.craft?.quality || 7) - 7) * 0.03,
+      }))
+      .filter((c) => Boolean(c.entry));
+
+    const picked = [];
+    const remaining = [...candidates];
+
+    while (picked.length < count && remaining.length > 0) {
+      if (picked.length === 0) {
+        picked.push(remaining.shift());
+        continue;
+      }
+      let bestIdx = 0;
+      let bestMmr = -Infinity;
+      for (let i = 0; i < remaining.length; i += 1) {
+        const cand = remaining[i];
+        let minDist = Infinity;
+        for (const chosen of picked) {
+          const d = aestheticDistance(cand.entry, chosen.entry);
+          if (d < minDist) minDist = d;
+        }
+        const mmr = (1 - lambda) * cand.relevance + lambda * minDist;
+        if (mmr > bestMmr) {
+          bestMmr = mmr;
+          bestIdx = i;
+        }
+      }
+      picked.push(remaining.splice(bestIdx, 1)[0]);
+    }
+
+    const directions = picked.map(({ item, entry }, idx) => {
+      const ref = entry.reference;
+      const others = picked.filter((_, j) => j !== idx).map((p) => p.entry);
+      return {
+        direction_index: idx + 1,
+        direction_label: directionLabel(entry),
+        summary: ref?.summary || item.description || item.title,
+        summary_zh: ref?.summary_zh || null,
+        distinct_from_others: describeDistinctions(entry, others),
+        why_it_works: ref?.craft?.why_it_works || [],
+        avoid: ref?.craft?.avoid || [],
+        tokens: ref
+          ? {
+              palette_mode: ref.palette.mode,
+              colors: ref.palette.colors,
+              color_families: entry.colorFamilies,
+              heading_style: ref.typography.heading_style,
+              body_style: ref.typography.body_style,
+              families: ref.typography.families,
+              layout_grid: ref.layout.grid,
+              layout_structure: ref.layout.structure,
+              whitespace: ref.layout.whitespace,
+              motion_presence: ref.motion.presence,
+            }
+          : null,
+        card: item,
+      };
+    });
+
+    // Pairwise diversity score (0-1) so callers can see how distinct the board is.
+    let pairSum = 0;
+    let pairCount = 0;
+    for (let i = 0; i < picked.length; i += 1) {
+      for (let j = i + 1; j < picked.length; j += 1) {
+        pairSum += aestheticDistance(picked[i].entry, picked[j].entry);
+        pairCount += 1;
+      }
+    }
+
+    const out = {
+      catalog_version: catalogVersion,
+      brief: brief || null,
+      diversity,
+      diversity_score: pairCount ? Number((pairSum / pairCount).toFixed(3)) : 0,
+      pool_size: candidates.length,
+      directions,
+    };
+    if (widened) out.widened_from_brief = true;
+    return out;
+  }
+
   return {
     root,
     baseUrl,
@@ -947,6 +1137,7 @@ export function createCatalog(options = {}) {
     size: entries.length,
     searchCards,
     getCard,
+    composeMoodboard,
     getStats,
     suggestCardIds,
   };

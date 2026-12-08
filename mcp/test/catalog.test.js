@@ -248,3 +248,17 @@ test('Reference annotations power attribute hard filters, soft boosts, brief mod
   assert.ok(Array.isArray(brief.card.reference.color_families));
 });
 
+test('composeMoodboard selects distinct visual directions with tokens and tradeoffs', () => {
+  const board = catalog.composeMoodboard({ brief: 'SaaS landing page', count: 3, diversity: 'high' });
+  assert.equal(board.directions.length, 3);
+  const ids = new Set(board.directions.map((d) => d.card.id));
+  assert.equal(ids.size, 3, 'moodboard must not return duplicate cards');
+  assert.ok(board.diversity_score > 0.25, `expected diverse board, got ${board.diversity_score}`);
+  for (const dir of board.directions) {
+    assert.ok(dir.direction_label.length > 0);
+    assert.ok(dir.summary_zh);
+    assert.ok(dir.tokens && dir.tokens.colors.length >= 1);
+    assert.ok(dir.why_it_works.length >= 1);
+  }
+});
+
