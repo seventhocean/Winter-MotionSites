@@ -2,6 +2,15 @@
 
 All notable changes to this project.
 
+## [2.2.0] — 2026-12-08
+
+- **Hero copy** now states the product, not the mechanism: “968 个页面，和它们的做法。” /
+  “968 pages, each with its prompt.” The old line led with the internal numbering scheme and the
+  old lede read like a README (“no login, no tracking”). The trust facts moved to a quiet line
+  under the CTA.
+- Adds `scripts/build-cjk-subset.js` so the Chinese serif subset can be regenerated when the zh-CN
+  copy gains new characters (184 glyphs, 34 KB per weight). `fonts.css` is now `?v=4`.
+
 ## [2.1.0] — 2026-12-08
 
 - **Hero backdrop** is now a wall of real catalogue tiles drifting in alternating directions, with

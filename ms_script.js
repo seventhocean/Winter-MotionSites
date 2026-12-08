@@ -13,8 +13,9 @@
 const I18N = {
   'zh-CN': {
     skip: '跳到目录',
-    heroTitle: '{n} 个动效场景，<br><em>逐一编号</em>。',
-    heroLede: 'MotionSites 目录里的每一条提示词，都带本地预览和完整正文。无需登录，无第三方追踪。',
+    heroTitle: '{n} 个页面，<br>和它们的<em>做法</em>。',
+    heroLede: '每一页都配着预览和完整提示词：挑一个，复制，交给你的 AI，几分钟做出同款。',
+    heroNote: '无需登录 · 无第三方追踪 · 全部离线可用',
     heroNow: '正在放映',
     mcpTitle: '把这 968 条接入你的 AI',
     mcpSub: '让 Claude、Cursor、opencode、VS Code 或 ChatGPT 直接搜索目录、读取完整提示词、拿到预览地址。免费、只读、无需账号。',
@@ -106,8 +107,9 @@ const I18N = {
   },
   'en': {
     skip: 'Skip to catalogue',
-    heroTitle: '{n} scenes of <em>motion</em>,<br>indexed.',
-    heroLede: 'Every prompt in the MotionSites catalogue, with a local preview and its full body. No login, no third-party tracking.',
+    heroTitle: '{n} pages,<br>each with its prompt.',
+    heroLede: 'Every page ships with its preview and the full prompt. Pick one, copy it, hand it to your AI, and rebuild it in minutes.',
+    heroNote: 'No login · No third-party tracking · Works offline',
     heroNow: 'Now showing',
     mcpTitle: 'Give your AI the whole catalogue',
     mcpSub: 'Let Claude, Cursor, opencode, VS Code or ChatGPT search the catalogue, read the complete prompt and get preview URLs. Free, read-only, no account.',
