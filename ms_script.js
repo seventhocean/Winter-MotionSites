@@ -13,11 +13,11 @@
 const I18N = {
   'zh-CN': {
     skip: '跳到目录',
-    heroTitle: '{n} 个页面，<br>和它们的<em>做法</em>。',
-    heroLede: '每一页都配着预览和完整提示词：挑一个，复制，交给你的 AI，几分钟做出同款。',
-    heroNote: '无需登录 · 无第三方追踪 · 全部离线可用',
+    heroTitle: '{n} 个动效页面，<br>附完整复刻提示词。',
+    heroLede: '每一页都配着预览和完整提示词：挑一个，复制，或用 MCP 直接交给你的 AI。',
+    heroNote: '免费开放 · 无需登录 · 支持 MCP 直连',
     heroNow: '正在放映',
-    mcpTitle: '把这 995 条接入你的 AI',
+    mcpTitle: '把这 {n} 条接入你的 AI',
     mcpSub: '让 Claude、Cursor、opencode、VS Code 或 ChatGPT 直接搜索目录、读取完整提示词、拿到预览地址。免费、只读、无需账号。',
     mcpCta: '查看接入方式',
     browse: '浏览目录',
@@ -50,6 +50,7 @@ const I18N = {
     close: '关闭 (Esc)',
     catLabel: '分类',
     allCatsChip: '全部',
+    videoOnly: '仅看视频',
     typeLabel: '类型',
     mediaLabel: '媒体',
     sourceLabel: '来源',
@@ -80,6 +81,9 @@ const I18N = {
     metaLocal: '本地资源',
     metaNoRemote: '该条目未提供远端预览地址。',
     factCategory: '分类',
+    factId: 'ID',
+    copyMcp: '复制 MCP 引用',
+    copiedMcp: '已复制 MCP 引用',
     factType: '类型',
     factSource: '来源',
     factMedia: '媒体',
@@ -107,11 +111,11 @@ const I18N = {
   },
   'en': {
     skip: 'Skip to catalogue',
-    heroTitle: '{n} pages,<br>each with its prompt.',
-    heroLede: 'Every page ships with its preview and the full prompt. Pick one, copy it, hand it to your AI, and rebuild it in minutes.',
-    heroNote: 'No login · No third-party tracking · Works offline',
+    heroTitle: '{n} motion pages,<br>prompts included.',
+    heroLede: 'Every page ships with its preview and the full prompt. Pick one, copy it, or hand it straight to your AI over MCP.',
+    heroNote: 'Free · No login · MCP ready',
     heroNow: 'Now showing',
-    mcpTitle: 'Give your AI the whole catalogue',
+    mcpTitle: 'Give your AI all {n} cards',
     mcpSub: 'Let Claude, Cursor, opencode, VS Code or ChatGPT search the catalogue, read the complete prompt and get preview URLs. Free, read-only, no account.',
     mcpCta: 'See how to connect',
     browse: 'Browse the catalogue',
@@ -144,6 +148,7 @@ const I18N = {
     close: 'Close (Esc)',
     catLabel: 'Cat',
     allCatsChip: 'All',
+    videoOnly: 'Videos only',
     typeLabel: 'Type',
     mediaLabel: 'Media',
     sourceLabel: 'Source',
@@ -174,6 +179,9 @@ const I18N = {
     metaLocal: 'Local asset',
     metaNoRemote: 'No remote preview URL was published for this entry.',
     factCategory: 'Category',
+    factId: 'ID',
+    copyMcp: 'Copy MCP ref',
+    copiedMcp: 'MCP reference copied',
     factType: 'Type',
     factSource: 'Source',
     factMedia: 'Media',
@@ -223,6 +231,14 @@ const t = (k, vars) => {
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad3 = (n) => String(n == null ? 0 : n).padStart(3, '0');
+// A handful of source titles are stored all lowercase ("guardnet landing"). Normalise those for
+// display, and leave titles that already carry intentional casing alone.
+const displayTitle = (s) => {
+  const str = String(s == null ? '' : s);
+  return /[A-Z]/.test(str) ? str : str.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+};
+// Section labels come out of the prompt body verbatim; strip the Markdown punctuation.
+const cleanLabel = (s) => String(s || '').replace(/[`*_]/g, '').replace(/[:：]\s*$/, '').replace(/\s+/g, ' ').trim();
 const fnv = (id) => { let h = 2166136261 >>> 0; for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 const reducedMotion = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 
@@ -656,6 +672,7 @@ function render() {
   $('crumbs').textContent = LIST.length.toLocaleString() + ' / ' + DATA.length.toLocaleString() + (STATE.cat ? ' · ' + STATE.cat : '');
   renderActiveFilters();
   renderCatChips();
+  renderVideoToggle();
   syncTocCurrent();
   renderProgressive(LIST);
   if (CMD.open) renderCmdResults();
@@ -717,9 +734,10 @@ function renderBatch(list, start, end) {
 
 // -------- 6. views --------
 function frameHTML(x) {
-  return '<article class="frame" tabindex="0" role="button" data-id="' + esc(x.id) + '" data-kind="' + x._kind + '" aria-label="' + esc(pad3(x._n) + ' ' + x.title) + '">'
+  const ttl = displayTitle(x.title);
+  return '<article class="frame" tabindex="0" role="button" data-id="' + esc(x.id) + '" data-kind="' + x._kind + '" aria-label="' + esc(pad3(x._n) + ' ' + ttl) + '">'
     + lazyMediaOf(x)
-    + '<div class="cap"><span class="row1"><span class="num">' + pad3(x._n) + '</span><span class="cat">' + esc(x.category || '') + '</span></span><span class="ttl">' + esc(x.title) + '</span></div>'
+    + '<div class="cap"><span class="row1"><span class="num">' + pad3(x._n) + '</span><span class="cat">' + esc(x.category || '') + '</span></span><span class="ttl">' + esc(ttl) + '</span></div>'
     + '<i class="dot"></i>'
     + '</article>';
 }
@@ -741,9 +759,9 @@ function indexHeadHTML() {
 }
 
 function rowHTML(x) {
-  return '<div class="row" tabindex="0" role="button" data-id="' + esc(x.id) + '" aria-label="' + esc(pad3(x._n) + ' ' + x.title) + '">'
+  return '<div class="row" tabindex="0" role="button" data-id="' + esc(x.id) + '" aria-label="' + esc(pad3(x._n) + ' ' + displayTitle(x.title)) + '">'
     + '<span class="num">' + pad3(x._n) + '</span>'
-    + '<span class="ttl">' + esc(x.title) + '</span>'
+    + '<span class="ttl">' + esc(displayTitle(x.title)) + '</span>'
     + '<span class="cat">' + esc(x.category || '—') + '</span>'
     + '<span class="typ">' + esc(typeLabel(x._type)) + '</span>'
     + '<span class="src">' + esc(sourceLabel(x)) + '</span>'
@@ -769,6 +787,15 @@ function setView(v) {
     render();
     flipPlay(before);
   });
+  // Switching views from the hero changes something the visitor cannot see. Bring the
+  // catalogue into view so the switch has a visible effect.
+  const cat = $('catalogue');
+  if (cat) {
+    const r = cat.getBoundingClientRect();
+    if (r.top >= window.innerHeight || r.bottom <= 0) {
+      cat.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
+    }
+  }
 }
 
 // FLIP fallback for browsers without view transitions: cards already on screen
@@ -808,7 +835,8 @@ function renderActiveFilters() {
   const box = $('active-filters');
   const chips = [];
   if (STATE.type) chips.push(['type', typeLabel(STATE.type)]);
-  if (STATE.media) chips.push(['media', kindLabel(STATE.media)]);
+  // The video toggle already shows the video filter, so do not repeat it as a chip.
+  if (STATE.media && STATE.media !== 'video') chips.push(['media', kindLabel(STATE.media)]);
   if (STATE.source) chips.push(['source', STATE.source === 'community' ? t('sourceCommunity') : t('sourceMotionsites')]);
   if (STATE.q.trim()) chips.push(['q', '"' + STATE.q.trim() + '"']);
   let html = chips.map(function (c) {
@@ -827,6 +855,24 @@ function renderCatChips() {
     return '<button type="button" class="fchip" data-cat="' + esc(value) + '" aria-pressed="' + String(STATE.cat === value) + '">' + esc(label) + ' <span class="x">' + n + '</span></button>';
   };
   box.innerHTML = chip('', t('allCatsChip'), DATA.length) + top.map(function (c) { return chip(c[0], c[0], c[1]); }).join('');
+  syncChipsFade();
+}
+
+// The chip row scrolls sideways on narrow screens; fade its right edge so that is visible.
+function syncChipsFade() {
+  const wrap = $('cat-chips-wrap');
+  const box = $('cat-chips');
+  if (!wrap || !box) return;
+  wrap.dataset.overflow = box.scrollWidth > box.clientWidth + 2 ? '1' : '0';
+  wrap.dataset.end = box.scrollLeft + box.clientWidth >= box.scrollWidth - 4 ? '1' : '0';
+}
+
+function renderVideoToggle() {
+  const b = $('video-only');
+  if (!b) return;
+  const n = DATA.filter(function (x) { return x._kind === 'video'; }).length;
+  b.innerHTML = esc(t('videoOnly')) + ' <span class="x">' + n + '</span>';
+  b.setAttribute('aria-pressed', String(STATE.media === 'video'));
 }
 
 function setFilter(key, value, opts) {
@@ -938,7 +984,7 @@ function heroShow(i) {
   frame.innerHTML = heroFrameHTML(item);
   const v = frame.querySelector('video');
   if (v) { const p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  $('hero-frame-cap').textContent = item.title;
+  $('hero-frame-cap').textContent = displayTitle(item.title);
 
   $('hero-idx').textContent = pad3(item._n);
   $('hero-cat').textContent = item.category || '';
@@ -1033,6 +1079,7 @@ function renderRoomMeta(item) {
 
   const rows = [];
   const push = function (k, v) { if (v != null && v !== '') rows.push('<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>'); };
+  push(t('factId'), item.id);
   push(t('factCategory'), item.category);
   push(t('factType'), typeLabel(item._type));
   push(t('factSource'), sourceLabel(item));
@@ -1077,7 +1124,8 @@ function renderPrompt(body) {
   box.innerHTML = html;
   box.scrollTop = 0;
   $('prompt-toc').innerHTML = toc.map(function (h) {
-    return '<button type="button" data-l="' + h.i + '">' + esc(h.label) + '</button>';
+    const label = cleanLabel(h.label);
+    return label ? '<button type="button" data-l="' + h.i + '">' + esc(label) + '</button>' : '';
   }).join('');
   const chars = body.length;
   $('prompt-stat').textContent = t('promptStat', { c: chars.toLocaleString(), k: Math.round(chars / 4).toLocaleString() });
@@ -1111,7 +1159,7 @@ async function renderRoom(item) {
   const token = ++ROOM.token;
   $('room-num').textContent = pad3(item._n);
   $('room-total').textContent = String(DATA.length);
-  $('room-title').textContent = item.title;
+  $('room-title').textContent = displayTitle(item.title);
   $('room-media').innerHTML = roomMediaHTML(item);
   const bd = $('room-backdrop');
   if (item._kind === 'image') { bd.style.backgroundImage = 'url("' + item.local_rel.replace(/"/g, '%22') + '")'; bd.classList.add('on'); }
@@ -1298,7 +1346,7 @@ function resHTML(x, i) {
   if (src) thumb = '<img loading="lazy" decoding="async" src="' + esc(src) + '" alt="">';
   return '<div class="res" role="option" data-id="' + esc(x.id) + '" aria-selected="' + String(i === CMD.sel) + '">'
     + thumb
-    + '<span class="txt"><span class="ttl">' + esc(x.title) + '</span><span class="sub">' + esc((x.category || '—') + ' · ' + typeLabel(x._type)) + '</span></span>'
+    + '<span class="txt"><span class="ttl">' + esc(displayTitle(x.title)) + '</span><span class="sub">' + esc((x.category || '—') + ' · ' + typeLabel(x._type)) + '</span></span>'
     + '<span class="num">' + pad3(x._n) + '</span>'
     + '</div>';
 }
@@ -1375,6 +1423,8 @@ function applyLang() {
 
   if (DATA.length) {
     $('hero-title').innerHTML = t('heroTitle', { n: DATA.length.toLocaleString() });
+    const mcpH = $('mcp-h');
+    if (mcpH) mcpH.textContent = t('mcpTitle', { n: DATA.length.toLocaleString() });
     tocInit();
     renderFooter();
     renderFilterChips();
@@ -1522,6 +1572,19 @@ $('cat-chips').addEventListener('click', function (e) {
   if (!b) return;
   const value = b.dataset.cat;
   setFilter('cat', STATE.cat === value && value ? '' : value);
+});
+$('cat-chips').addEventListener('scroll', syncChipsFade, { passive: true });
+window.addEventListener('resize', syncChipsFade);
+
+$('video-only').addEventListener('click', function () {
+  setFilter('media', STATE.media === 'video' ? '' : 'video');
+});
+
+$('copy-mcp').addEventListener('click', async function () {
+  const item = currentItem();
+  if (!item) return;
+  const ok = await copyText('get_card("' + item.id + '")');
+  toast(ok ? t('copiedMcp') : t('copyFail'), ok ? 'success' : 'warn');
 });
 
 $('active-filters').addEventListener('click', function (e) {

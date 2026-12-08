@@ -2,6 +2,26 @@
 
 All notable changes to this project.
 
+## [2.4.0] — 2026-12-08
+
+From an external review of the homepage:
+
+- **Hero copy** names the product in the first line again: “995 个动效页面，附完整复刻提示词。” /
+  “995 motion pages, prompts included.” The previous line said “做法”, which left both *motion* and
+  *prompt* out of the headline. The lede now mentions MCP, and the trust line is “免费开放 · 无需登录 ·
+  支持 MCP 直连” — the old “全部离线可用” was wrong: there is no service worker, the catalogue is
+  fetched as JSON on load.
+- **MCP strip title** takes the card count from the data instead of a hardcoded number.
+- **Screening room**: the top bar is now an opaque bar with a hairline instead of a gradient over the
+  preview; the metadata shows the card `ID` and the footer has a “复制 MCP 引用” button that copies
+  `get_card("<id>")`; section-anchor labels are stripped of Markdown punctuation.
+- **View switching** from the hero scrolls to the catalogue, so the switch is visible.
+- **Catalogue bar**: a “仅看视频” toggle, and the chapter chips fade at the right edge when they
+  scroll sideways.
+- **Titles** stored all lowercase are displayed in Title Case; titles that already carry intentional
+  casing are left alone.
+- Stronger vignette behind the hero copy. Fonts move to `?v=5`.
+
 ## [2.3.0] — 2026-12-08
 
 - Catalogue grows to **995 cards** (515 MotionSites · 480 Community) by adding 27 complete

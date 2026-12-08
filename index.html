@@ -16,7 +16,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-400-n.woff2?v=2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-600-n.woff2?v=2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-600-n.woff2?v=2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=4">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=5">
 <script>
 // Paint the stored theme before first paint so a paper-mode reader never sees a dark flash.
 (function () {
@@ -155,7 +155,8 @@ a{color:inherit;text-decoration:none}
 @keyframes wallRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .hero-scrim{position:absolute;inset:0;background:
   linear-gradient(to top,rgba(4,4,5,.97) 0%,rgba(4,4,5,.82) 28%,rgba(4,4,5,.56) 62%,rgba(4,4,5,.8) 100%),
-  radial-gradient(120% 95% at 28% 62%,rgba(4,4,5,.8),transparent 62%)}
+  radial-gradient(120% 95% at 28% 62%,rgba(4,4,5,.8),transparent 62%),
+  radial-gradient(85% 70% at 10% 100%,rgba(4,4,5,.92),transparent 72%)}
 .hero-copy{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
 .hero-main{min-width:0}
 .hero .eyebrow{color:var(--stage-dim);margin-bottom:18px}
@@ -238,7 +239,11 @@ html[lang="zh-CN"] .display em{font-style:normal;font-weight:400}
 }
 .cat-count{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);flex:none}
 .cat-count b{color:var(--ink);font-weight:500}
-.cat-chips{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.cat-chips-wrap{position:relative;flex:1;min-width:0}
+.cat-chips-wrap::after{content:"";position:absolute;top:0;right:0;bottom:0;width:56px;pointer-events:none;
+  background:linear-gradient(to right,transparent,var(--bg));opacity:0;transition:opacity .2s var(--ease)}
+.cat-chips-wrap[data-overflow="1"][data-end="0"]::after{opacity:1}
+.cat-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
 .cat-chips::-webkit-scrollbar{display:none}
 .cat-chips .fchip{flex:none;white-space:nowrap}
 .cat-filters{display:flex;gap:6px;flex-wrap:wrap;flex:none}
@@ -326,7 +331,7 @@ html[lang="zh-CN"] .display em{font-style:normal;font-weight:400}
 .room-media img,.room-media video{max-width:100%;max-height:100%;object-fit:contain;display:block;box-shadow:0 30px 120px rgba(0,0,0,.65)}
 .room-top{
   position:absolute;top:0;left:0;right:0;z-index:3;height:var(--top);display:flex;align-items:center;gap:14px;
-  padding:0 clamp(12px,2vw,24px);background:linear-gradient(to bottom,rgba(0,0,0,.78),rgba(0,0,0,0));
+  padding:0 clamp(12px,2vw,24px);background:#000;border-bottom:1px solid var(--stage-hair);
 }
 .room-id{font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--stage-faint);flex:none}
 .room-id b{color:var(--stage-ink);font-weight:500}
@@ -384,6 +389,11 @@ html[lang="zh-CN"] .display em{font-style:normal;font-weight:400}
   font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--stage-faint)}
 .rs-foot a{color:var(--stage-dim)}
 .rs-foot a:hover{color:var(--accent)}
+.rs-foot-actions{display:flex;align-items:center;gap:16px;min-width:0}
+.rs-mcp{appearance:none;cursor:pointer;background:none;border:0;padding:0;color:var(--stage-dim);
+  font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+  transition:color .2s var(--ease)}
+.rs-mcp:hover{color:var(--accent)}
 .meta-note{font-size:12.5px;line-height:1.6;color:var(--stage-dim);border:1px solid var(--stage-hair);border-radius:3px;padding:10px 12px;margin:0 22px 14px}
 .meta-section-title{font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--stage-faint);margin:16px 22px 8px}
 .meta-grid{display:grid;grid-template-columns:minmax(110px,max-content) minmax(0,1fr);gap:5px 14px;margin:0 22px;padding:12px 14px;border:1px solid var(--stage-hair);border-radius:3px}
@@ -476,6 +486,9 @@ body.room-open .app{visibility:hidden}
   .cmd-trigger{padding:0 10px}
   .top-link{display:none}
   .crumbs{display:none}
+  /* Give the chapter chips a full row of their own instead of squeezing them beside the toggle. */
+  .cat-chips-wrap{order:3;flex:1 0 100%}
+  .cat-filters{order:4}
   .sheet{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
   .row{grid-template-columns:44px minmax(0,1fr) 84px;padding:0 4px;gap:10px}
   .row .kind{display:none}
@@ -571,7 +584,7 @@ body.room-open .app{visibility:hidden}
     <div class="mcp-inner">
       <div class="mcp-main">
         <p class="eyebrow">Model Context Protocol</p>
-        <h2 id="mcp-h" data-i18n="mcpTitle">把这 995 条接入你的 AI</h2>
+        <h2 id="mcp-h" data-i18n="mcpTitle">把这整个目录接入你的 AI</h2>
         <p class="mcp-sub" data-i18n="mcpSub"></p>
       </div>
       <div class="mcp-side">
@@ -584,7 +597,10 @@ body.room-open .app{visibility:hidden}
   <section class="catalogue" id="catalogue" data-view="sheet">
     <div class="cat-bar">
       <div class="cat-count" id="count"></div>
-      <div class="cat-chips" id="cat-chips"></div>
+      <div class="cat-chips-wrap" id="cat-chips-wrap">
+        <div class="cat-chips" id="cat-chips"></div>
+      </div>
+      <button type="button" class="fchip" id="video-only" aria-pressed="false"></button>
       <div class="cat-filters" id="active-filters"></div>
     </div>
     <div class="sheet" id="grid" data-view="sheet" data-state="loading"></div>
@@ -622,7 +638,10 @@ body.room-open .app{visibility:hidden}
     </div>
     <footer class="rs-foot">
       <span id="prompt-stat"></span>
-      <a id="room-src" target="_blank" rel="noopener" hidden></a>
+      <span class="rs-foot-actions">
+        <button type="button" class="rs-mcp" id="copy-mcp" data-i18n="copyMcp">复制 MCP 引用</button>
+        <a id="room-src" target="_blank" rel="noopener" hidden></a>
+      </span>
     </footer>
   </aside>
 </div>
