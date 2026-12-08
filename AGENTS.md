@@ -30,7 +30,9 @@ cd mcp && PORT=3100 npm start                # host port 3000 is already taken b
   `fetch()` is blocked.
 - Optional Python helpers are not part of the core workflow: `convert_preview.py` and
   `repair_blank_previews.py` need Pillow; `render_previews.py`, `verify_previews.py` and
-  `verify_live_sample.py` need Playwright.
+  `verify_live_sample.py` need Playwright. `build_thumbs.py` (Pillow) writes the 240×150 tiles in
+  `assets/thumbs/` that the hero wall uses; they are committed assets, so rerun it after the
+  catalogue changes.
 
 ## Data: edit sources, never generated files
 
@@ -82,10 +84,15 @@ cd mcp && PORT=3100 npm start                # host port 3000 is already taken b
   `data/catalog-text-index.json` → `data/catalog-text/<sanitized-id>.txt`; previews come from
   `assets/previews/` and `assets/community/`. `data/catalog-details.json` is fetched on demand.
 - The UI is a hero reel, a numbered table of contents and a catalogue with three views (`reel`,
-  `sheet`, `index`). Search and every filter live in the `⌘K` command palette. A scene opens in the
-  full-screen "screening room", which is addressable: `#p/<id>` opens a scene, `#c/<category>` filters
-  by category, and `hashchange` drives both. View and theme are persisted in `localStorage`
-  (`ms.view`, `ms.theme`); the language is `ms.lang`.
+  `sheet`, `index`). Search and every filter live in the `⌘K` command palette; the eight biggest
+  chapters are also one-click chips above the grid. A scene opens in the full-screen "screening
+  room", which is addressable: `#p/<id>` opens a scene, `#c/<category>` filters by category, and
+  `hashchange` drives both. View and theme are persisted in `localStorage` (`ms.view`, `ms.theme`);
+  the language is `ms.lang`.
+- The hero backdrop is a wall of real catalogue tiles (`assets/thumbs/`, 240×150) drifting in
+  alternating directions, with the current scene's preview in a frame beside the headline. Full
+  previews are 640–1280px wide and 124 of them are ~480p videos, so nothing is ever shown
+  full-bleed; `HERO_PICKS` in `ms_script.js` chooses the six scenes in the reel.
 - Media kind is derived from the preview file extension, not `local_kind`: 54 published records have
   no `local_kind` and 50 of those are `.mp4`. `kindOf()` in `ms_script.js` is the single source of
   truth for the media filter and the card badges.

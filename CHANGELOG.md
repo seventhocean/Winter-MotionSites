@@ -2,6 +2,18 @@
 
 All notable changes to this project.
 
+## [2.1.0] — 2026-12-08
+
+- **Hero backdrop** is now a wall of real catalogue tiles drifting in alternating directions, with
+  the current scene's preview in a sharp frame beside the headline. Previews are 640–1280px wide
+  (videos are ~480p), so nothing is shown full-bleed any more. Adds `assets/thumbs/` (868 tiles,
+  240×150, 2.4 MB) and `scripts/build_thumbs.py`.
+- **Sheet captions** are always visible: number + category on one line, title below. Titles used to
+  be hidden until hover, which made the contact sheet hard to scan.
+- **Chapter chips** — the eight biggest categories sit above the grid for one-click filtering.
+- **MCP** is a bordered button in the top bar plus a full-width strip between the contents and the
+  catalogue.
+
 ## [2.0.0] — 2026-12-07
 
 Frontend rebuilt as a gallery instead of a filter panel:

@@ -48,6 +48,7 @@ const I18N = {
     exportDone: '已导出',
     close: '关闭 (Esc)',
     catLabel: '分类',
+    allCatsChip: '全部',
     typeLabel: '类型',
     mediaLabel: '媒体',
     sourceLabel: '来源',
@@ -140,6 +141,7 @@ const I18N = {
     exportDone: 'Exported',
     close: 'Close (Esc)',
     catLabel: 'Cat',
+    allCatsChip: 'All',
     typeLabel: 'Type',
     mediaLabel: 'Media',
     sourceLabel: 'Source',
@@ -651,6 +653,7 @@ function render() {
   $('count').innerHTML = t('countLine', { n: LIST.length.toLocaleString(), total: DATA.length.toLocaleString() }) + (STATE.cat ? ' · ' + esc(STATE.cat) : '');
   $('crumbs').textContent = LIST.length.toLocaleString() + ' / ' + DATA.length.toLocaleString() + (STATE.cat ? ' · ' + STATE.cat : '');
   renderActiveFilters();
+  renderCatChips();
   syncTocCurrent();
   renderProgressive(LIST);
   if (CMD.open) renderCmdResults();
@@ -714,7 +717,7 @@ function renderBatch(list, start, end) {
 function frameHTML(x) {
   return '<article class="frame" tabindex="0" role="button" data-id="' + esc(x.id) + '" data-kind="' + x._kind + '" aria-label="' + esc(pad3(x._n) + ' ' + x.title) + '">'
     + lazyMediaOf(x)
-    + '<div class="cap"><span class="num">' + pad3(x._n) + '</span><span class="ttl">' + esc(x.title) + '</span><span class="cat">' + esc(x.category || '') + '</span></div>'
+    + '<div class="cap"><span class="row1"><span class="num">' + pad3(x._n) + '</span><span class="cat">' + esc(x.category || '') + '</span></span><span class="ttl">' + esc(x.title) + '</span></div>'
     + '<i class="dot"></i>'
     + '</article>';
 }
@@ -802,7 +805,6 @@ function flipPlay(before) {
 function renderActiveFilters() {
   const box = $('active-filters');
   const chips = [];
-  if (STATE.cat) chips.push(['cat', STATE.cat]);
   if (STATE.type) chips.push(['type', typeLabel(STATE.type)]);
   if (STATE.media) chips.push(['media', kindLabel(STATE.media)]);
   if (STATE.source) chips.push(['source', STATE.source === 'community' ? t('sourceCommunity') : t('sourceMotionsites')]);
@@ -812,6 +814,17 @@ function renderActiveFilters() {
   }).join('');
   if (chips.length > 1) html += '<button type="button" class="fchip" data-clear="all">' + esc(t('clearFilters')) + '</button>';
   box.innerHTML = html;
+}
+
+// The eight biggest chapters as one-click chips, right above the grid.
+function renderCatChips() {
+  const box = $('cat-chips');
+  if (!box) return;
+  const top = categoryCounts().slice(0, 8);
+  const chip = function (value, label, n) {
+    return '<button type="button" class="fchip" data-cat="' + esc(value) + '" aria-pressed="' + String(STATE.cat === value) + '">' + esc(label) + ' <span class="x">' + n + '</span></button>';
+  };
+  box.innerHTML = chip('', t('allCatsChip'), DATA.length) + top.map(function (c) { return chip(c[0], c[0], c[1]); }).join('');
 }
 
 function setFilter(key, value, opts) {
@@ -841,9 +854,40 @@ function clearFilters() {
 // imagery the catalogue has (videos are ~480p), so the full-bleed layer is a blurred extension of
 // the same frame and the sharp preview sits in a frame that is never upscaled.
 const HERO_PICKS = ['cosmic', 'guardnet-landing', 'automation-machines-hero', 'framelix-3d-studios', 'lifeline-sun-hero', 'ashley'];
-const HERO = { items: [], i: 0, slot: 0, timer: null, visible: true, ready: false };
+const HERO = { items: [], i: 0, timer: null, visible: true, ready: false };
+
+// Contact-sheet tile for a card: 240x150, so it is always downscaled and always sharp.
+function thumbOf(x) {
+  return 'assets/thumbs/' + String(x.id).replace(/[^a-zA-Z0-9._-]/g, '_') + '.webp';
+}
+
+// The hero backdrop is a wall of real catalogue tiles drifting in alternating directions.
+// Full previews are 640-1280px wide and would smear at this size; a tile never does.
+function heroWallInit() {
+  const pool = DATA.filter(function (x) { return x._kind === 'image' || !!x.poster_rel; });
+  if (!pool.length) return;
+  // Deterministic shuffle so neighbouring tiles are not all from one category.
+  pool.sort(function (a, b) { return fnv(a.id) - fnv(b.id); });
+  const ROWS = 8;
+  const perRow = Math.max(8, Math.ceil(window.innerWidth / 190) + 2);
+  const need = ROWS * perRow;
+  const tiles = [];
+  for (let i = 0; i < need; i++) tiles.push(pool[i % pool.length]);
+  let html = '';
+  for (let r = 0; r < ROWS; r++) {
+    let cells = '';
+    for (let i = 0; i < perRow; i++) {
+      const x = tiles[r * perRow + i];
+      cells += '<img src="' + esc(thumbOf(x)) + '" alt="" loading="lazy" decoding="async" fetchpriority="low">';
+    }
+    // Each track holds its tiles twice so translating by -50% loops seamlessly.
+    html += '<div class="wall-row' + (r % 2 ? ' rev' : '') + '"><div class="wall-track">' + cells + cells + '</div></div>';
+  }
+  $('hero-wall').innerHTML = html;
+}
 
 function heroInit() {
+  heroWallInit();
   const picks = HERO_PICKS.map(function (id) { return DATA.find(function (x) { return x.id === id; }); }).filter(Boolean);
   // Top up from stills if a pick ever disappears from the catalogue.
   if (picks.length < 6) {
@@ -873,12 +917,6 @@ function heroInit() {
   }
 }
 
-function heroBackdropHTML(x) {
-  const src = x._kind === 'image' ? x.local_rel : (x.poster_rel || '');
-  if (!src) return '';
-  return '<img src="' + esc(src) + '" alt="" decoding="async">';
-}
-
 function heroFrameHTML(x) {
   if (x._kind === 'video') {
     return '<video src="' + esc(x.local_rel) + '" autoplay loop muted playsinline preload="auto"></video>';
@@ -891,17 +929,6 @@ function heroShow(i) {
   if (!items.length) return;
   HERO.i = (i + items.length) % items.length;
   const item = items[HERO.i];
-  const layers = $('hero-stage').querySelectorAll('.hero-layer');
-  if (layers.length < 2) return;
-  const next = layers[HERO.slot ^ 1];
-  const cur = layers[HERO.slot];
-  HERO.slot ^= 1;
-  next.innerHTML = heroBackdropHTML(item);
-  next.classList.add('on');
-  cur.classList.remove('on');
-  setTimeout(function () {
-    if (!cur.classList.contains('on')) cur.innerHTML = '';
-  }, 1300);
 
   const frame = $('hero-frame-media');
   const prev = frame.querySelector('video');
@@ -1487,6 +1514,13 @@ $('grid').addEventListener('keydown', function (e) {
   goRoom(el.dataset.id);
 });
 $('grid').addEventListener('error', onImgError, true);
+
+$('cat-chips').addEventListener('click', function (e) {
+  const b = e.target.closest('button[data-cat]');
+  if (!b) return;
+  const value = b.dataset.cat;
+  setFilter('cat', STATE.cat === value && value ? '' : value);
+});
 
 $('active-filters').addEventListener('click', function (e) {
   const b = e.target.closest('button[data-clear]');
