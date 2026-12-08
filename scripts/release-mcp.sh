@@ -15,6 +15,19 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+# A file can be present locally but absent from git: mcp/src/server.js was once
+# hidden by a bare "server.js" ignore rule, so a fresh clone could not start.
+# Refuse to deploy from a tree that is missing required tracked files.
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  for required in mcp/src/server.js mcp/src/catalog.js mcp/src/server-factory.js \
+    mcp/package.json mcp/package-lock.json mcp/Dockerfile; do
+    if ! git ls-files --error-unmatch "$required" >/dev/null 2>&1; then
+      echo "error: $required is not tracked by git; a fresh clone would fail" >&2
+      exit 1
+    fi
+  done
+fi
+
 HEALTH_URL="${MCP_HEALTH_URL:-http://127.0.0.1:13000/healthz}"
 HEALTH_TIMEOUT="${MCP_HEALTH_TIMEOUT:-60}"
 SKIP_BUILD=0

@@ -139,7 +139,7 @@ Cloudflare（代理）
 | 检索 nDCG@10 | 0.884 |
 | 检索 precision@10 | 0.687 |
 | 检索 p95 | 83 ms（进程内，186 次采样） |
-| 测试 | MCP 27，根仓库 41 |
+| 测试 | MCP 27，根仓库 43 |
 | 媒体体积 | `assets/` 约 153 MB，`data/` 约 22 MB |
 
 ### 5.3 未完成
@@ -257,6 +257,7 @@ cd /home/Winter-MotionSites
 - 卡片 = 两条同 `id` 的记录（元数据 + 正文）+ `assets/` 里的一张预览。
 - 新增卡片：加预览 → 加元数据 → 加正文 → `build.js` → `audit-catalog.js` → `verify-assets.js` → 根测试 → 提交生成物。
 - `BUILD_STAMP` 三处同步：`scripts/build.js`、`ms_script.js` 的 `fetchJSON` 与 `loadPromptText`；改前端后必须一起 bump，否则浏览器缓存旧 JS/数据。
+- `.gitignore` 里的本地静态服务器规则必须写成 `/server.js`。裸 `server.js` 会匹配 `mcp/src/server.js`，把它挡在 Git 之外，导致新克隆执行 `npm start` 或 Docker 构建时直接失败。`scripts/tests/repo-integrity.test.js` 和 `release-mcp.sh` 会拦截这个回归。
 - `data/catalog-details.json` 不由 `build.js` 生成，由 `scripts/cleanup-cards.js` 维护，客户端按需读取。
 - 缩略图由 `scripts/build_thumbs.py`（Pillow）生成，是提交资产；加卡后需要重跑并提交。
 - `assets/` 约 153 MB，Pages 上限约 1 GB / 100 GB 月流量；视频是主要流量。
@@ -347,7 +348,7 @@ git status                              # 应为 clean
 node scripts/build.js                  # 应输出 Records=995 ... OK invariants
 node scripts/audit-catalog.js           # missingBodies=0
 node scripts/verify-assets.js           # ASSETS OK
-node --test scripts/tests/*.test.js     # 41 pass / 0 fail
+node --test scripts/tests/*.test.js     # 43 pass / 0 fail
 
 cd mcp
 npm test                                # 27 pass / 0 fail
@@ -363,6 +364,7 @@ curl -s http://127.0.0.1:13000/healthz  # cards=995, version=当前 HEAD
 还需要人工确认：
 
 - [ ] 拥有 GitHub 仓库、VPS SSH、Cloudflare、域名管理权限；
+- [ ] `git ls-files mcp/src` 包含 `catalog.js`、`server-factory.js`、`server.js` 三个文件；
 - [ ] 知道视觉模型 endpoint/model/密钥的存放位置（不在仓库里）；
 - [ ] 明确 `wintertool.bond` / `mcp.wintertool.bond` 的续费与证书到期时间（2029-03-08）；
 - [ ] 确认谁负责下架请求与社区内容投诉；
@@ -382,6 +384,9 @@ curl -s http://127.0.0.1:13000/healthz  # cards=995, version=当前 HEAD
 | `0cd592a` | 发布脚本 + 不变量测试 |
 | `5ca487f` | 首页文案/放映室/目录条改版 |
 | `79c7556` | 补 27 张 MotionSites 卡（968 → 995） |
+
+> 交接前修复：`.gitignore` 曾用裸 `server.js` 隐藏 `mcp/src/server.js`；现已改为 `/server.js`，
+> 并把入口文件纳入 Git，同时加入 `repo-integrity` 测试与发布脚本的 tracked-file 检查。
 
 ---
 

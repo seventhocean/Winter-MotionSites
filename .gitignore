@@ -41,8 +41,8 @@ server.out
 # Local source research caches
 /sources/
 
-# Local static server scratch
-server.js
+# Local static server scratch (root only; mcp/src/server.js must stay tracked)
+/server.js
 
 # Scratch helpers under scripts/
 scripts/_*.js
