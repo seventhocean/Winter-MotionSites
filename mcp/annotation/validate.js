@@ -86,6 +86,12 @@ export function validateReference(value) {
   }
   if (typeof value.summary !== 'string' || value.summary.trim().length < 10) errors.push('summary: expected at least 10 characters');
   else if (value.summary.length > 280) errors.push('summary: longer than 280 characters');
+  else if (/^(?:unused\s+|x\s+nope\s+)?placeholder\b/i.test(value.summary.trim())) errors.push('summary: must not be placeholder text');
+
+  if (typeof value.summary_zh !== 'string' || value.summary_zh.trim().length < 4) errors.push('summary_zh: expected at least 4 characters');
+  else if (value.summary_zh.length > 140) errors.push('summary_zh: longer than 140 characters');
+  else if ((value.summary_zh.match(/[\u3400-\u4DBF\u4E00-\u9FFF]/g) || []).length < 2) errors.push('summary_zh: must contain Chinese text');
+  else if (/^(?:unused\s+|x\s+nope\s+)?placeholder\b/i.test(value.summary_zh.trim())) errors.push('summary_zh: must not be placeholder text');
 
   checkStringArray(errors, value.mood, 'mood', { min: 1, max: 6, maxLength: 32 });
   checkStringArray(errors, value.style, 'style', { min: 0, max: 6, maxLength: 40 });

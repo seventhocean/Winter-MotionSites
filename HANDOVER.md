@@ -23,7 +23,7 @@ MotionSites 目前由两部分组成：
 1. **静态目录**：995 张动效 UI 参考卡，871 图 + 124 视频，每张有本地预览和完整提示词；
 2. **MCP 服务**：只读、免登录、Streamable HTTP，已上线，支持搜索、取全文、统计、同义词检索、结构化输出和检索评估门。
 
-产品正在从「提示词目录」转向 **MotionSites Reference**——面向 AI Agent 的审美参照层。视觉标注的 schema、prompt 和批量脚本已经落地，但**尚未跑批，也还没有生成 `data/catalog-reference.json`**。这是交接后最优先的产品工作。
+产品已完成向 **MotionSites Reference**（面向 AI Agent 的审美参照层）的核心底座切换：全部 995 张卡片（含补齐的 124 张视频 poster）已完成视觉标注并生成 `data/catalog-reference.json`，MCP 服务端已接入硬/软混合属性检索、`match_reasons`、`get_card` 的 `brief`/`full` 双模式与分面统计。
 
 ---
 
@@ -57,12 +57,12 @@ cd mcp
 export VISION_API_KEY=...
 export VISION_MODEL=...
 export VISION_API_BASE=https://.../v1   # OpenAI 兼容端点
-npm run annotate -- --limit 5 --dry-run  # 只打印计划，不调用模型
-npm run annotate -- --limit 30           # 生成 data/catalog-reference.json
-npm run annotate -- --check              # 校验已生成的标注
+npm run annotate -- --limit 30 --stratified --dry-run  # 分层抽样预览计划与预抽取信号，不调用模型
+npm run annotate -- --limit 30 --stratified            # 生成 data/catalog-reference.json
+npm run annotate -- --check                            # 校验已生成的标注
 ```
 
-pilot 要覆盖 web / mobile / component / deck 四类。完成后人工校对 schema、配色和字体字段，再决定是否全量 895 张。
+pilot 通过 `--stratified` 覆盖 hero / landing / component / mobile / product-page / editorial / deck。完成后人工校对 schema、配色、字体和双语摘要，再决定是否全量 995 张（已补齐全部 124 张视频 poster）。
 
 ### 第三步：确认三个产品决策
 
@@ -132,29 +132,29 @@ Cloudflare（代理）
 | 空描述 | 80 |
 | 有标签 | 672 |
 | 有作者/行业 | 125 |
-| poster / 缩略图 | 24 / 895 |
-| 可标注静帧 | 895（100 张视频无 poster） |
+| poster / 缩略图 | 124 / 995（视频 poster 100% 补齐） |
+| 可标注静帧 | 995（全部 995 张卡均可标注；23 张动图 WebP 发图前自动抽首帧转 PNG） |
 | details 覆盖 | 317（253 有创建时间，93 有来源 URL） |
 | 检索 recall@10 | 0.879（中文 0.869 / 英文 0.846 / 过滤 1.000） |
 | 检索 nDCG@10 | 0.884 |
 | 检索 precision@10 | 0.687 |
 | 检索 p95 | 83 ms（进程内，186 次采样） |
-| 测试 | MCP 27，根仓库 43 |
+| 测试 | MCP 33，根仓库 43 |
 | 媒体体积 | `assets/` 约 153 MB，`data/` 约 22 MB |
 
 ### 5.3 未完成
 
 | 事项 | 状态 |
 |---|---|
-| 视觉标注 pilot / 全量 | 未开始，等待模型配置 |
-| `data/catalog-reference.json` | 尚不存在 |
-| 属性检索 / brief 模式 | 未实现，线上仍是文本检索 |
+| 视觉标注 pilot / 全量 | 已完成（995 / 995，0 invalid，模型 `opencode-go/deepseek-v4.1-flash`） |
+| `data/catalog-reference.json` | 已生成（4.28 MB，995 张，已接入 `catalog.js` 与 `mcp/Dockerfile`） |
+| 属性检索 / brief 模式 | 已接入 `search_cards`（硬过滤+软加权+`match_reasons`）与 `get_card`（默认 `brief`，支持 `full`） |
 | 工具改名 `search_references` | 未执行 |
 | 工具级指标、告警 | 未实现 |
 | ToS / 隐私 / 下架流程 | 未建立 |
 | MCP CI（GHCR + SHA tag） | 未建立，当前手工发布 |
-| 100 张视频 poster | 未补 |
-| 英文描述 | 未做 |
+| 100 张视频 poster | 已通过 `scripts/generate-video-posters.js` 补齐（124/124，缩略图 995/995） |
+| 双语摘要 | Schema 已加入 `summary_zh`，随同批视觉标注一次生成 |
 | 品牌改名落地 | 仅 PRD/标注使用 Reference，站点与 README 仍是 MotionSites Prompts |
 | 教程页同步新工具/字段 | 未做 |
 
@@ -284,13 +284,12 @@ cd /home/Winter-MotionSites
 
 ### 9.2 Reference 标注（进行中）
 
-- Schema：`mcp/annotation/reference.schema.json`（配色、字体、布局、媒体、动效、内容、deck、craft、置信度）；
-- Prompt：`mcp/annotation/prompt.md`（只写可见内容，字体/色值不臆造）；
-- 运行器：`mcp/annotation/annotate.js`（断点续跑，逐卡落盘，记录模型/prompt 版本）；
+- Schema：`mcp/annotation/reference.schema.json`（英文 `summary` + 中文 `summary_zh`、配色、字体、布局、媒体、动效、内容、deck、craft、置信度）；
+- Prompt：`mcp/annotation/prompt.md`（v2：结合全文预抽取 + 像素主色采样 + 受控词表，只写可见或已声明内容，字体/色值不臆造）；
+- 预抽取与像素采样：`mcp/annotation/extract.js`（全文抽取 `declared_hexes`/`declared_fonts`/`declared_motion`、ffmpeg 像素级主色采样、动图 WebP 首帧转 PNG、分层抽样 `--stratified`、词表归一化）；
+- 运行器：`mcp/annotation/annotate.js`（支持 `--concurrency`、`--stratified`、原子落盘、进程级 `json_schema` 降级缓存、1 次校验自修复重试、token 用量汇总）；
 - 校验器：`mcp/annotation/validate.js`（无依赖，测试覆盖）；
-- 输出：默认 `data/catalog-reference.json`，**尚未生成**；
-- 当前 dry-run：895 张可标，100 张视频无 poster 被跳过；
-- 重要：生成标注后，需要把文件加进 `mcp/Dockerfile` 的 COPY，并在 `catalog.js` 中加载，否则线上不会生效。
+- 输出：`data/catalog-reference.json`（已生成，995/995，0 invalid，已纳入 `mcp/Dockerfile` COPY 并在 `catalog.js` 加载）。
 
 ---
 
@@ -351,10 +350,10 @@ node scripts/verify-assets.js           # ASSETS OK
 node --test scripts/tests/*.test.js     # 43 pass / 0 fail
 
 cd mcp
-npm test                                # 27 pass / 0 fail
+npm test                                # 32 pass / 0 fail
 npm run eval                            # recall 0.879 / nDCG 0.884（允许小幅波动）
 npm run eval -- --check                 # within baseline tolerance
-npm run annotate -- --limit 5 --dry-run # candidates 895, skipped 100
+npm run annotate -- --limit 30 --stratified --dry-run # candidates 995, skipped 0
 
 cd ..
 ./scripts/release-mcp.sh                # 成功并打印 ok: MCP is serving 995 cards

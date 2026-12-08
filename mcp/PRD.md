@@ -9,7 +9,7 @@
 | MCP Endpoint | `https://mcp.wintertool.bond/mcp` |
 | 代码位置 | `mcp/`（服务端、评估、标注管线） |
 | 部署 | 静态站 GitHub Pages + VPS Docker Compose + nginx（MCP） |
-| 数据 | 995 张卡片；895 张可标注静帧；标注产物 `data/catalog-reference.json` |
+| 数据 | 995 张卡片；995 张可标注静帧（124 视频 poster 100% 覆盖）；标注产物 `data/catalog-reference.json` |
 
 ---
 
@@ -101,11 +101,11 @@ v1 只有第一层和第三层；v0.3 的核心工作是补齐第二层。
 | 指标 | 数值 |
 |---|---|
 | 卡片 | 995（871 图 / 124 视频；515 MotionSites / 480 社区） |
-| 可标注静帧 | 895（100 张视频无 poster） |
+| 可标注静帧 | 995（124 张视频 poster 与 995 张缩略图已 100% 补齐；23 张动图 WebP 标注前自动抽首帧转 PNG） |
 | 空描述 | 80 |
 | 有标签 | 672 |
 | 有作者/行业 | 125 |
-| 缩略图 | 895 |
+| 缩略图 | 995 |
 | details 覆盖 | 317（253 有创建时间，93 有来源 URL） |
 
 ### 3.3 实测基线
@@ -141,7 +141,7 @@ v1 只有第一层和第三层；v0.3 的核心工作是补齐第二层。
 | 维度 | 字段 | 来源 |
 |---|---|---|
 | 分类 | kind, surface, era | 视觉模型 + 元数据 |
-| 概述 | summary, mood[], style[] | 视觉模型 |
+| 概述 | summary, summary_zh, mood[], style[] | 视觉模型（英文 canonical + 中文摘要同批生成，优先受控词表） |
 | 配色 | mode, colors[{hex, role}], contrast, temperature, saturation, accent_usage | 视觉采样；hex 仅观察所得 |
 | 字体 | heading_style, body_style, families[], scale_contrast, casing | 视觉分类；families 仅当声明或清晰可辨 |
 | 布局 | structure[], grid, whitespace, sections, navigation, hierarchy | 视觉模型 |
@@ -261,11 +261,11 @@ npm run annotate -- --check                                     # 校验已有�
 
 ### 8.1 P0-A：Reference 层成立（产品）
 
-1. **Schema + 视觉标注 pilot（30–50 张）**：覆盖 web/mobile/component/deck；人工校对，校准 prompt 与置信度。
-2. **全量标注 895 张静帧**：断点续跑；产出 `data/catalog-reference.json`；补 100 张视频 poster 后继续。
-3. **属性检索 + brief 模式**：`search_references` 支持属性过滤；`get_reference` 默认 brief。
-4. **审美评估集**：40 条 brief（含 10 条 slide/deck），人工标注期望参考；建立 recall@10、相关度、diversity 基线。
-5. **MCP 工具迁移**：新工具名上线，旧名保留一个版本。
+1. **Schema + 视觉标注 pilot（30–50 张分层抽样 `--stratified`）**：聚焦现有高存量形态（web / hero / landing / component / mobile，deck 仅在 schema 预留，待后续补采专项卡片后再作主卖点）；人工校对并做 5–10 个真实页面任务的 grounding lift 盲测。
+2. **全量标注 995 张静帧**：断点续跑 + 并发 + 原子写 + 校验自修复；产出 `data/catalog-reference.json`。
+3. **属性检索 + brief 模式（先原地增强现有工具）**：给 `search_cards` 增加硬过滤（`surface`/`kind`/`palette.mode`）+ 软加权（`mood`/`style`/`typography`/`layout`/`motion`）和 `match_reasons`；给 `get_card` 增加 `mode=brief|full`（默认 `brief`）。
+4. **审美评估集**：30–40 条基于现有库存形态的 brief，人工标注期望参考；建立 recall@10、相关度、diversity 基线。
+5. **MCP 工具改名切换**：待属性检索与评估集稳定后，一次性切换为 `search_references` / `get_reference`，避免过渡期 6 个近义工具并存干扰客户端。
 
 **退出标准：** 标注覆盖率 100%（静帧）；brief 评估相关性 ≥4/5；至少 3 个真实 brief 能在 2 轮内找到可用参考。
 

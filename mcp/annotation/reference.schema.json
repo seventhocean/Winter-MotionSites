@@ -6,7 +6,7 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "schema_version", "id", "kind", "surface", "summary", "mood", "style",
+    "schema_version", "id", "kind", "surface", "summary", "summary_zh", "mood", "style",
     "era", "palette", "typography", "layout", "media", "motion", "content",
     "deck", "craft", "confidence"
   ],
@@ -19,7 +19,13 @@
       "type": "string",
       "minLength": 10,
       "maxLength": 280,
-      "description": "One-sentence visual thesis: what makes this look the way it does."
+      "description": "One-sentence English visual thesis: what makes this look the way it does."
+    },
+    "summary_zh": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 140,
+      "description": "One-sentence Chinese visual thesis mirroring summary for bilingual browsing and retrieval."
     },
     "mood": {
       "type": "array",

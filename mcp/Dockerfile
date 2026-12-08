@@ -10,7 +10,7 @@ COPY mcp/package*.json ./
 RUN npm ci --omit=dev --no-audit --no-fund
 
 COPY mcp/src ./src
-COPY data/catalog-meta.json data/catalog-lite.json data/catalog-text-index.json data/catalog_sources.json data/catalog-media.json data/catalog-details.json ./data/
+COPY data/catalog-meta.json data/catalog-lite.json data/catalog-text-index.json data/catalog_sources.json data/catalog-media.json data/catalog-details.json data/catalog-reference.json ./data/
 COPY data/catalog-text ./data/catalog-text
 
 USER node

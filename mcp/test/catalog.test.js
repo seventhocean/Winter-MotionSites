@@ -92,7 +92,8 @@ test('cards expose preview dimensions, animation and a thumbnail URL', () => {
   const video = catalog.getCard('financial-suite').card;
   assert.equal(video.media_kind, 'video');
   assert.ok(video.width > 0 && video.height > 0);
-  assert.equal(video.thumb_url, null);
+  assert.match(video.poster_url, /^https:\/\/wintertool\.bond\/assets\/previews\/financial-suite\.webp$/);
+  assert.match(video.thumb_url, /^https:\/\/wintertool\.bond\/assets\/thumbs\/financial-suite\.webp$/);
 });
 
 test('unknown ids suggest near matches, gibberish suggests nothing', () => {
@@ -207,5 +208,43 @@ test('ASCII-only queries keep token AND semantics', () => {
   assert.ok(narrow.total <= broad.total, 'AND semantics must not widen the result set');
   assert.ok(broad.total < catalog.size);
   assert.ok(catalog.searchCards({ query: '3D', limit: 1 }).total > 0);
+});
+
+test('Reference annotations power attribute hard filters, soft boosts, brief mode and stats facets', () => {
+  const stats = catalog.getStats();
+  assert.ok(stats.annotated >= 30, 'expected annotated cards from data/catalog-reference.json');
+  assert.ok(stats.surfaces.web > 0);
+  assert.ok(stats.palette_modes.dark > 0);
+  assert.ok(Object.keys(stats.moods).length > 0);
+
+  // Hard filter + soft boost returns match_reasons and ranks matching cards first
+  const res = catalog.searchCards({
+    surface: 'web',
+    palette_mode: 'dark',
+    mood: ['cinematic', 'minimal'],
+    style: 'dark-ui',
+    limit: 5,
+  });
+  assert.ok(res.total > 0);
+  assert.ok(res.items.every((item) => item.reference?.surface === 'web'));
+  assert.ok(res.items.every((item) => item.reference?.palette_mode === 'dark'));
+  assert.ok(Array.isArray(res.items[0].match_reasons) && res.items[0].match_reasons.length >= 2);
+
+  // Soft filter that matches no card relaxes gracefully instead of returning zero results
+  const relaxed = catalog.searchCards({
+    surface: 'web',
+    mood: 'nonexistent-vibe-xyz',
+    limit: 3,
+  });
+  assert.ok(relaxed.total > 0);
+  assert.deepEqual(relaxed.relaxed_filters, ['mood']);
+
+  // Brief mode omits prompt_text while preserving full Reference judgment + prompt_chars
+  const brief = catalog.getCard('coffee-rewards', { mode: 'brief' });
+  assert.equal(brief.mode, 'brief');
+  assert.equal(brief.card.prompt_text, undefined);
+  assert.ok(brief.card.prompt_chars > 500);
+  assert.ok(brief.card.reference && brief.card.reference.craft.why_it_works.length > 0);
+  assert.ok(Array.isArray(brief.card.reference.color_families));
 });
 

@@ -51,16 +51,36 @@ test('search_cards and get_card are callable over MCP', async () => {
     assert.equal(search.structuredContent.items[0].id, payload.items[0].id);
     assert.ok(search.content.some((block) => block.type === 'resource_link'));
 
-    const card = await client.callTool({
+    const cardBrief = await client.callTool({
       name: 'get_card',
       arguments: { id: payload.items[0].id },
     });
-    assert.notEqual(card.isError, true);
-    const cardPayload = JSON.parse(card.content[0].text);
-    assert.equal(cardPayload.card.id, payload.items[0].id);
-    assert.ok(cardPayload.card.prompt_text.length > 0);
-    assert.equal(card.structuredContent.card.id, payload.items[0].id);
-    assert.ok(card.content.filter((block) => block.type === 'resource_link').length >= 1);
+    assert.notEqual(cardBrief.isError, true);
+    const briefPayload = JSON.parse(cardBrief.content[0].text);
+    assert.equal(briefPayload.mode, 'brief');
+    assert.equal(briefPayload.card.id, payload.items[0].id);
+    assert.equal(briefPayload.card.prompt_text, undefined);
+    assert.ok(briefPayload.card.prompt_chars > 0);
+    assert.equal(cardBrief.structuredContent.card.id, payload.items[0].id);
+    assert.ok(cardBrief.content.filter((block) => block.type === 'resource_link').length >= 1);
+
+    const cardFull = await client.callTool({
+      name: 'get_card',
+      arguments: { id: payload.items[0].id, mode: 'full' },
+    });
+    assert.notEqual(cardFull.isError, true);
+    const fullPayload = JSON.parse(cardFull.content[0].text);
+    assert.equal(fullPayload.mode, 'full');
+    assert.ok(fullPayload.card.prompt_text.length > 0);
+
+    const attrSearch = await client.callTool({
+      name: 'search_cards',
+      arguments: { surface: 'web', palette_mode: 'dark', mood: 'cinematic', limit: 3 },
+    });
+    assert.notEqual(attrSearch.isError, true);
+    assert.ok(attrSearch.structuredContent.total > 0);
+    assert.ok(attrSearch.structuredContent.items[0].reference?.summary_zh);
+    assert.ok(Array.isArray(attrSearch.structuredContent.items[0].match_reasons));
   });
 });
 

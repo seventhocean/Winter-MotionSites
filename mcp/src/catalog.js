@@ -333,6 +333,125 @@ const CONCEPT_FIELDS = [
   ['prompt', 5],
 ];
 
+function rgbToHsl(r, g, b) {
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const l = (max + min) / 2;
+  if (max === min) return { h: 0, s: 0, l };
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h;
+  if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) / 6;
+  else if (max === gn) h = ((bn - rn) / d + 2) / 6;
+  else h = ((rn - gn) / d + 4) / 6;
+  return { h: h * 360, s, l };
+}
+
+function classifyColorFamily(hex) {
+  const m = /^#([0-9A-Fa-f]{2})([0-9A-Fa-f]{2})([0-9A-Fa-f]{2})$/.exec(String(hex || ''));
+  if (!m) return 'neutral';
+  const r = Number.parseInt(m[1], 16);
+  const g = Number.parseInt(m[2], 16);
+  const b = Number.parseInt(m[3], 16);
+  const { h, s, l } = rgbToHsl(r, g, b);
+  if (s < 0.12 || l < 0.08 || l > 0.94) return 'neutral';
+  if (h < 15 || h >= 345) return 'red';
+  if (h < 42) return 'orange';
+  if (h < 68) return 'yellow';
+  if (h < 168) return 'green';
+  if (h < 200) return 'cyan';
+  if (h < 255) return 'blue';
+  if (h < 305) return 'purple';
+  return 'pink';
+}
+
+function colorFamiliesFor(ref) {
+  if (!ref || !ref.palette || !Array.isArray(ref.palette.colors)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const item of ref.palette.colors) {
+    const fam = classifyColorFamily(item && item.hex);
+    if (!seen.has(fam)) {
+      seen.add(fam);
+      out.push(fam);
+    }
+  }
+  return out;
+}
+
+const ATTR_SYNONYMS = new Map([
+  ['minimalist', 'minimal'],
+  ['极简', 'minimal'],
+  ['简约', 'minimal'],
+  ['克制', 'restrained'],
+  ['温暖', 'warm'],
+  ['冷静', 'calm'],
+  ['电影感', 'cinematic'],
+  ['编辑感', 'editorial'],
+  ['奢华', 'luxurious'],
+  ['暗黑奢华', 'dark-luxury'],
+  ['科技感', 'technical'],
+  ['未来感', 'futuristic'],
+  ['粗野主义', 'brutalist'],
+  ['活泼', 'playful'],
+  ['玻璃拟态', 'glassmorphism'],
+  ['毛玻璃', 'glassmorphism'],
+  ['单色', 'monochrome'],
+  ['黑白', 'monochrome'],
+  ['暗色', 'dark'],
+  ['深色', 'dark'],
+  ['浅色', 'light'],
+  ['衬线', 'serif'],
+  ['无衬线', 'sans'],
+  ['等宽', 'mono'],
+  ['展示体', 'display'],
+  ['金融科技', 'fintech'],
+  ['电商', 'ecommerce'],
+  ['作品集', 'portfolio'],
+  ['设计机构', 'design-agency'],
+  ['航天', 'aerospace'],
+  ['餐饮', 'food-beverage'],
+  ['咖啡', 'food-beverage'],
+]);
+
+function normalizeAttrList(value) {
+  const list = Array.isArray(value) ? value : (typeof value === 'string' ? value.split(',') : []);
+  const out = [];
+  const seen = new Set();
+  for (const item of list) {
+    const raw = normalize(item).replace(/\s+/g, '-');
+    if (!raw) continue;
+    const mapped = ATTR_SYNONYMS.get(raw) || raw;
+    if (!seen.has(mapped)) {
+      seen.add(mapped);
+      out.push(mapped);
+    }
+  }
+  return out;
+}
+
+function compactReference(ref, colorFamilies) {
+  if (!ref) return null;
+  return {
+    kind: ref.kind,
+    surface: ref.surface,
+    summary: ref.summary,
+    summary_zh: ref.summary_zh || null,
+    mood: asArray(ref.mood),
+    style: asArray(ref.style),
+    palette_mode: ref.palette?.mode || null,
+    color_families: colorFamilies,
+    heading_style: ref.typography?.heading_style || null,
+    body_style: ref.typography?.body_style || null,
+    industry: ref.content?.industry || null,
+    page_type: ref.content?.page_type || null,
+    quality: Number.isInteger(ref.craft?.quality) ? ref.craft.quality : null,
+  };
+}
+
 function scoreMatched(entry, matched, normalizedQuery) {
   let score = 0;
   for (const { weight } of matched) score += weight;
@@ -366,7 +485,7 @@ function snippetFor(entry, tokens) {
   return snippet;
 }
 
-function publicRecord(entry, { baseUrl, includePrompt = false } = {}) {
+function publicRecord(entry, { baseUrl, includePrompt = false, includeFullReference = false } = {}) {
   const record = entry.record;
   const media = entry.media || {};
   const details = entry.details || {};
@@ -391,15 +510,20 @@ function publicRecord(entry, { baseUrl, includePrompt = false } = {}) {
     has_text: entry.prompt.trim().length > 0,
     tags,
     author: record.author || details.author || null,
-    industry: record.industry || details.industry || null,
+    industry: record.industry || details.industry || entry.reference?.content?.industry || null,
     tech_stack: asArray(record.tech_stack).length ? asArray(record.tech_stack) : null,
     recommended_ai: asArray(record.recommended_ai).length ? asArray(record.recommended_ai) : null,
+    reference: includeFullReference
+      ? (entry.reference ? { ...entry.reference, color_families: entry.colorFamilies } : null)
+      : compactReference(entry.reference, entry.colorFamilies),
   };
 
-  if (includePrompt) {
-    card.prompt_text = entry.prompt;
+  if (includeFullReference || includePrompt) {
     card.prompt_chars = entry.prompt.length;
     card.attribution = sourceAttribution(record, details, entry.sources);
+  }
+  if (includePrompt) {
+    card.prompt_text = entry.prompt;
   }
 
   return card;
@@ -420,6 +544,8 @@ export function createCatalog(options = {}) {
   const textIndex = readJson(path.join(dataDir, 'catalog-text-index.json'));
   const mediaIndex = readJsonIfExists(path.join(dataDir, 'catalog-media.json')) || {};
   const detailsIndex = readJsonIfExists(path.join(dataDir, 'catalog-details.json')) || {};
+  const referenceFile = readJsonIfExists(path.join(dataDir, 'catalog-reference.json'));
+  const referenceIndex = (referenceFile && referenceFile.cards) || {};
   const sourcesRaw = readJson(path.join(dataDir, 'catalog_sources.json'));
   const sources = new Map(
     (Array.isArray(sourcesRaw) ? sourcesRaw : [])
@@ -436,6 +562,7 @@ export function createCatalog(options = {}) {
   hash.update(JSON.stringify(textIndex));
   hash.update(JSON.stringify(mediaIndex));
   hash.update(JSON.stringify(detailsIndex));
+  hash.update(JSON.stringify(referenceIndex));
 
   const entries = [];
   const byId = new Map();
@@ -454,15 +581,18 @@ export function createCatalog(options = {}) {
     hash.update(prompt);
 
     const details = detailsIndex[record.id] || null;
+    const reference = referenceIndex[record.id] || null;
+    const colorFamilies = colorFamiliesFor(reference);
     const tags = [...new Set([...asArray(record.tags), ...asArray(details && details.tags)])];
+    const baseDescription = record.description || (details && details.description) || '';
     const search = {
       title: normalize(record.title),
-      description: normalize(record.description || (details && details.description)),
+      description: normalize(baseDescription || reference?.summary_zh || reference?.summary || ''),
       tags: normalize(tags.join(' ')),
       category: normalize(record.category),
       type: normalize(record.type),
       author: normalize(record.author || (details && details.author)),
-      industry: normalize(record.industry || (details && details.industry)),
+      industry: normalize(record.industry || (details && details.industry) || reference?.content?.industry),
       tech: normalize(asArray(record.tech_stack).join(' ')),
       prompt: normalize(prompt),
     };
@@ -474,6 +604,8 @@ export function createCatalog(options = {}) {
       mediaKind: mediaKind(record),
       media: mediaIndex[record.id] || null,
       details,
+      reference,
+      colorFamilies,
       sources,
       search,
       allText: [
@@ -496,6 +628,83 @@ export function createCatalog(options = {}) {
   const computedVersion = 'dev-' + hash.digest('hex').slice(0, 12);
   const catalogVersion = options.version || process.env.CATALOG_VERSION || computedVersion;
 
+  function evaluateSoftAttributes(entry, soft) {
+    const ref = entry.reference;
+    const reasons = [];
+    let boost = 0;
+
+    if (!ref) {
+      // Industry can still match unannotated cards via metadata/details.
+      if (soft.industry && entry.search.industry && entry.search.industry.includes(soft.industry)) {
+        boost += 20;
+        reasons.push(`industry:${soft.industry}`);
+      }
+      return { boost, reasons };
+    }
+
+    if (soft.moods.length) {
+      const cardMoods = new Set(asArray(ref.mood).map((m) => normalize(m).replace(/\s+/g, '-')));
+      for (const m of soft.moods) {
+        if (cardMoods.has(m)) {
+          boost += 35;
+          reasons.push(`mood:${m}`);
+        }
+      }
+    }
+    if (soft.styles.length) {
+      const cardStyles = new Set(asArray(ref.style).map((s) => normalize(s).replace(/\s+/g, '-')));
+      for (const s of soft.styles) {
+        if (cardStyles.has(s)) {
+          boost += 35;
+          reasons.push(`style:${s}`);
+        }
+      }
+    }
+    if (soft.industry) {
+      const refInd = normalize(ref.content?.industry).replace(/\s+/g, '-');
+      if (refInd === soft.industry || (entry.search.industry && entry.search.industry.includes(soft.industry))) {
+        boost += 40;
+        reasons.push(`industry:${soft.industry}`);
+      }
+    }
+    if (soft.typography) {
+      const head = normalize(ref.typography?.heading_style);
+      const body = normalize(ref.typography?.body_style);
+      if (head === soft.typography || body === soft.typography) {
+        boost += 30;
+        reasons.push(`typography:${soft.typography}`);
+      }
+    }
+    if (soft.layout) {
+      const grid = normalize(ref.layout?.grid);
+      const structs = asArray(ref.layout?.structure).map((v) => normalize(v));
+      if (grid === soft.layout || structs.includes(soft.layout)) {
+        boost += 30;
+        reasons.push(`layout:${soft.layout}`);
+      }
+    }
+    if (soft.motion) {
+      const presence = normalize(ref.motion?.presence);
+      const types = asArray(ref.motion?.types).map((v) => normalize(v));
+      if (presence === soft.motion || types.includes(soft.motion)) {
+        boost += 25;
+        reasons.push(`motion:${soft.motion}`);
+      }
+    }
+    if (soft.colorFamily) {
+      if (entry.colorFamilies.includes(soft.colorFamily)) {
+        boost += 30;
+        reasons.push(`color_family:${soft.colorFamily}`);
+      }
+    }
+    if (boost > 0 && Number.isInteger(ref.craft?.quality)) {
+      // Gentle tie-break favoring higher craft quality among matching references.
+      boost += ref.craft.quality;
+    }
+
+    return { boost, reasons };
+  }
+
   function searchCards(input = {}) {
     const query = String(input.query ?? '').trim();
     if (query.length > 200) throw new Error('query must be 200 characters or fewer');
@@ -509,6 +718,44 @@ export function createCatalog(options = {}) {
     const requestedMedia = normalize(input.media_kind);
     const sort = input.sort === 'curated' ? 'curated' : 'relevance';
 
+    // Reference hard filters (strong structural intent)
+    const surface = normalize(input.surface);
+    const kind = normalize(input.kind);
+    const paletteMode = normalize(ATTR_SYNONYMS.get(normalize(input.palette_mode)) || input.palette_mode);
+    const slideType = normalize(input.slide_type);
+    const minQuality = Number.isFinite(Number(input.min_quality)) && Number(input.min_quality) > 0
+      ? Number(input.min_quality)
+      : 0;
+
+    // Reference soft-boost filters (scored and explained to avoid zero-result cliffs)
+    const soft = {
+      moods: normalizeAttrList(input.mood),
+      styles: normalizeAttrList(input.style),
+      industry: normalizeAttrList(input.industry)[0] || '',
+      typography: normalizeAttrList(input.typography)[0] || '',
+      layout: normalize(input.layout).replace(/\s+/g, '-'),
+      motion: normalize(input.motion).replace(/\s+/g, '-'),
+      colorFamily: normalize(input.color_family),
+    };
+    const requestedSoftKeys = [
+      soft.moods.length && 'mood',
+      soft.styles.length && 'style',
+      soft.industry && 'industry',
+      soft.typography && 'typography',
+      soft.layout && 'layout',
+      soft.motion && 'motion',
+      soft.colorFamily && 'color_family',
+    ].filter(Boolean);
+    const hasSoft = requestedSoftKeys.length > 0;
+
+    const hardReasons = [
+      surface && `surface:${surface}`,
+      kind && `kind:${kind}`,
+      paletteMode && `palette_mode:${paletteMode}`,
+      slideType && `slide_type:${slideType}`,
+      minQuality && `quality>=${minQuality}`,
+    ].filter(Boolean);
+
     const filtered = entries.filter((entry) => {
       if (category && entry.search.category !== category) return false;
       if (type && entry.search.type !== type) return false;
@@ -516,12 +763,20 @@ export function createCatalog(options = {}) {
       if (requestedMedia && entry.mediaKind !== requestedMedia) return false;
       if (input.is_free === true && entry.record.is_free !== true) return false;
       if (input.is_free === false && entry.record.is_free === true) return false;
+      if (surface && normalize(entry.reference?.surface) !== surface) return false;
+      if (kind && normalize(entry.reference?.kind) !== kind) return false;
+      if (paletteMode && normalize(entry.reference?.palette?.mode) !== paletteMode) return false;
+      if (slideType && normalize(entry.reference?.deck?.slide_type) !== slideType) return false;
+      if (minQuality && (entry.reference?.craft?.quality || 0) < minQuality) return false;
       return true;
     });
 
     let scored;
     if (!normalizedQuery) {
-      scored = filtered.map((entry) => ({ entry, score: 0, tokens: [] }));
+      scored = filtered.map((entry) => {
+        const { boost, reasons } = hasSoft ? evaluateSoftAttributes(entry, soft) : { boost: 0, reasons: [] };
+        return { entry, score: boost, softBoost: boost, tokens: [], reasons: [...hardReasons, ...reasons] };
+      });
     } else {
       const concepts = analyzeQuery(normalizedQuery);
       scored = [];
@@ -529,29 +784,54 @@ export function createCatalog(options = {}) {
         const matches = matchConcepts(entry, concepts);
         if (!matches) continue;
         const tokens = matches.map((match) => match.alternative);
-        scored.push({ entry, score: scoreMatched(entry, matches, normalizedQuery), tokens });
+        const textScore = scoreMatched(entry, matches, normalizedQuery);
+        const { boost, reasons } = hasSoft ? evaluateSoftAttributes(entry, soft) : { boost: 0, reasons: [] };
+        scored.push({
+          entry,
+          score: textScore + boost,
+          softBoost: boost,
+          tokens,
+          reasons: [...hardReasons, ...reasons],
+        });
       }
     }
 
+    // When soft filters are requested without a text query, prefer candidates that
+    // hit at least one soft attribute; fall back gracefully (with relaxed_filters)
+    // only if none matched, preventing zero-result dead ends.
+    let relaxedFilters = [];
+    if (hasSoft && !normalizedQuery) {
+      const matchedSoft = scored.filter((item) => item.softBoost > 0);
+      if (matchedSoft.length > 0) {
+        scored = matchedSoft;
+      } else if (scored.length > 0) {
+        relaxedFilters = requestedSoftKeys;
+      }
+    } else if (hasSoft && scored.length > 0 && scored.every((item) => item.softBoost === 0)) {
+      relaxedFilters = requestedSoftKeys;
+    }
+
+    const useScoreSort = (normalizedQuery || hasSoft) && sort === 'relevance';
     scored.sort((a, b) => {
-      if (normalizedQuery && sort === 'relevance' && a.score !== b.score) return b.score - a.score;
+      if (useScoreSort && a.score !== b.score) return b.score - a.score;
       const ao = typeof a.entry.record.sort_order === 'number' ? a.entry.record.sort_order : Number.POSITIVE_INFINITY;
       const bo = typeof b.entry.record.sort_order === 'number' ? b.entry.record.sort_order : Number.POSITIVE_INFINITY;
       if (ao !== bo) return ao - bo;
       return a.entry.order - b.entry.order;
     });
 
-    const items = scored.slice(offset, offset + limit).map(({ entry, tokens }) => {
+    const items = scored.slice(offset, offset + limit).map(({ entry, tokens, reasons }) => {
       const card = publicRecord(entry, { baseUrl });
       if (normalizedQuery) {
         const snippet = snippetFor(entry, tokens);
         if (snippet) card.match_snippet = snippet;
       }
+      if (reasons.length) card.match_reasons = reasons;
       return card;
     });
 
     const total = scored.length;
-    return {
+    const result = {
       catalog_version: catalogVersion,
       total,
       limit,
@@ -559,14 +839,22 @@ export function createCatalog(options = {}) {
       next_offset: offset + items.length < total ? offset + items.length : null,
       items,
     };
+    if (relaxedFilters.length) result.relaxed_filters = relaxedFilters;
+    return result;
   }
 
-  function getCard(id) {
+  function getCard(id, { mode = 'full' } = {}) {
     const entry = byId.get(String(id || ''));
     if (!entry) return null;
+    const isBrief = mode === 'brief';
     return {
       catalog_version: catalogVersion,
-      card: publicRecord(entry, { baseUrl, includePrompt: true }),
+      mode: isBrief ? 'brief' : 'full',
+      card: publicRecord(entry, {
+        baseUrl,
+        includePrompt: !isBrief,
+        includeFullReference: true,
+      }),
     };
   }
 
@@ -595,7 +883,14 @@ export function createCatalog(options = {}) {
   function getStats() {
     const categories = {};
     const types = {};
+    const surfaces = {};
+    const kinds = {};
+    const palette_modes = {};
+    const moods = {};
+    const styles = {};
+    const industries = {};
     let complete = 0;
+    let annotated = 0;
     let images = 0;
     let videos = 0;
     let concepts = 0;
@@ -612,12 +907,23 @@ export function createCatalog(options = {}) {
       else concepts += 1;
       if ((record.source_kind || 'motionsites') === 'community') community += 1;
       else motionsites += 1;
+      const ref = entry.reference;
+      if (ref) {
+        annotated += 1;
+        if (ref.surface) surfaces[ref.surface] = (surfaces[ref.surface] || 0) + 1;
+        if (ref.kind) kinds[ref.kind] = (kinds[ref.kind] || 0) + 1;
+        if (ref.palette?.mode) palette_modes[ref.palette.mode] = (palette_modes[ref.palette.mode] || 0) + 1;
+        for (const m of asArray(ref.mood)) moods[m] = (moods[m] || 0) + 1;
+        for (const s of asArray(ref.style)) styles[s] = (styles[s] || 0) + 1;
+        if (ref.content?.industry) industries[ref.content.industry] = (industries[ref.content.industry] || 0) + 1;
+      }
     }
 
     return {
       catalog_version: catalogVersion,
       total: entries.length,
       complete,
+      annotated,
       images,
       videos,
       concepts,
@@ -625,6 +931,12 @@ export function createCatalog(options = {}) {
       community,
       categories,
       types,
+      surfaces,
+      kinds,
+      palette_modes,
+      moods,
+      styles,
+      industries,
     };
   }
 
