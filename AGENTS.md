@@ -20,6 +20,7 @@ node scripts/stage-public.js                 # assemble the Pages artifact in pu
 cd mcp && npm ci && npm test                 # MCP data layer + in-process SDK tests
 cd mcp && PORT=3100 npm start                # host port 3000 is already taken by flec_blog
 cd mcp && npm run eval                       # retrieval quality (recall@10 / nDCG@10)
+cd mcp && npm run annotate -- --limit 5 --dry-run  # reference annotation plan (needs VISION_* to run)
 ./scripts/release-mcp.sh                     # build data, test, redeploy + verify the MCP container
 ```
 
@@ -44,8 +45,8 @@ cd mcp && npm run eval                       # retrieval quality (recall@10 / nD
   (prompt bodies), and `data/catalog_sources.json` (allowed community `source_id` values). A card is
   two records sharing the same `id`, plus a preview in `assets/previews/` or `assets/community/`.
 - Generated and committed — **never hand-edit**: `index.html`, `data/catalog-lite.json`,
-  `data/catalog-meta.json`, `data/catalog-media.json`, `data/catalog-text-index.json`,
-  `data/*.json.gz`, `data/catalog-text/*.txt`.
+  `data/catalog-meta.json`, `data/catalog-media.json`, `data/catalog-reference.json`,
+  `data/catalog-text-index.json`, `data/*.json.gz`, `data/catalog-text/*.txt`.
 - `ms_template.html` is the HTML/CSS shell; `ms_script.js` is hand-written client JS. After changing
   either or any source record, run `build.js` and commit the regenerated `index.html`/data files.
 - `BUILD_STAMP` is duplicated in three places: `scripts/build.js` and two literals in
@@ -106,6 +107,9 @@ cd mcp && npm run eval                       # retrieval quality (recall@10 / nD
   `src/catalog.js` loads all 995 cards, media metadata, per-record details and prompt bodies at startup; `src/server-factory.js`
   registers the three read-only tools/resources; `src/server.js` is the Streamable HTTP entrypoint.
   It reads `data/` directly (locally from the repo root, in Docker via `CATALOG_ROOT=/app`).
+- `mcp/annotation/` holds the Reference annotation schema, the multimodal prompt and the batch
+  annotator. It is a research/CI-side tool: it writes `data/catalog-reference.json` (generated,
+  committed) and never runs inside the MCP container.
 - `archive/` and `sources/` are gitignored research/scratch directories, not build inputs.
 
 ## Deploy

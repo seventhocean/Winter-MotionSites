@@ -1,475 +1,426 @@
-# MotionSites MCP Server — PRD
+# MotionSites Reference — PRD
 
 | 项目 | 内容 |
 |---|---|
-| 文档状态 | v0.2 现行方案（重排优先级），P0 待执行 |
+| 产品名 | **MotionSites Reference** |
+| 文档状态 | v0.3 现行方案（定位重写：从提示词目录到 Agent 的审美参照层） |
 | 更新日期 | 2026-12-08 |
-| 上一版本 | v0.1 Draft，2026-12-04 |
-| 服务域名 | `mcp.wintertool.bond` |
+| 服务域名 | `mcp.wintertool.bond`（不变） |
 | MCP Endpoint | `https://mcp.wintertool.bond/mcp` |
-| 代码位置 | `mcp/`（服务端源码与 PRD 不进 Pages 产物） |
+| 代码位置 | `mcp/`（服务端、评估、标注管线） |
 | 部署 | 静态站 GitHub Pages + VPS Docker Compose + nginx（MCP） |
-| 数据 | 995 张卡片，构建产物 `data/` 随镜像发布 |
+| 数据 | 995 张卡片；895 张可标注静帧；标注产物 `data/catalog-reference.json` |
 
 ---
 
-## 0. 为什么重排
+## 0. 定位转变
 
-v0.1 的核心假设是「把三个工具做出来就是 P0」。这个假设在 v1 已经成立：工具、Resources、HTTP 服务、部署、限流、健康检查都已上线。继续按「功能数量」排优先级，会出现一个能跑但不可运营、不可证明、也不够好用的服务。
+v0.2 把产品描述为「动效 UI 提示词目录」。这个描述低估了它，也误导了路线：
 
-上线后暴露了四个事实，它们比「再加一个工具」更重要：
+- 995 张卡里 **871 张是静态图、只有 124 个视频**，「动效」描述的是网站气质，不是卡片形态；
+- Agent 写页面时缺的不是「一段提示词」，而是**审美判断**：配色、字体、布局、密度、动效强度、适用场景；
+- 只给截图和长正文，模型仍要靠自己的品味猜设计意图，参考没有真正「落地」。
 
-1. **检索质量是主矛盾。** 修复前的评估集（72 条中文/英文/过滤用例）总体 recall@10 只有 0.409，中文只有 0.164。用户说「暗黑系落地页」，卡片写的是「深色」，直接零结果。
-2. **Agent 的上下文装不下正文。** 995 条提示词中位数约 7,000 字符，最长 78,000 字符。`get_card` 全量返回会挤掉调用方自己的上下文。
-3. **没有指标就无法证明「可用」。** v0.1 写了 99.5% 可用性，但日志里没有工具名、结果数、客户端维度，也没有指标或告警，这个目标目前不可测量。
-4. **公开分发需要治理。** 480 条社区提示词来自第三方仓库，服务没有 ToS、隐私说明、下架流程；归属信息已有数据基础，但没有在产品里完整表达。
+**MotionSites Reference 的定位：给 AI Agent 用的审美参照层。** 把「好看」拆成可检索、可比较、可引用的设计决策，让 Agent 在写网页、移动端界面、组件和 HTML 演示页之前，先拿到有依据的参照。
 
-因此 v0.2 把优先级改为按风险和价值排序：
+它不会让弱模型变强，但会把瓶颈从**模型品味**转移到**参考质量 + 检索质量**——这两件事是产品能控制、能积累的。
 
-- **P0 = 不修就会伤害用户信任、或让团队无法运营**
-- **P1 = 直接影响「找得到、拿得走、用得上」的体验**
-- **P2 = 规模化、商业化、多端扩展**
+### 0.1 三层价值
 
-每条 P0/P1 都必须有可验证的退出标准；没有退出标准的需求不进入 P0。
+| 层 | 内容 | 作用 |
+|---|---|---|
+| 视觉参考 | 截图/视频/缩略图 | 让 Agent 和用户看到目标 |
+| 设计判断 | 配色、字体、布局、密度、动效、气质、取舍 | 让「好看」可检索、可解释 |
+| 可执行产物 | design brief + 完整提示词 | 让参考直接进入生成流程 |
+
+v1 只有第一层和第三层；v0.3 的核心工作是补齐第二层。
 
 ---
 
 ## 1. 产品定义
 
-**一句话：** 让 AI 客户端用自然语言找到动效 UI 参考，并直接拿到可以使用的完整提示词。
+**一句话：** MotionSites Reference 是 AI Agent 的审美参照库——用自然语言或设计属性检索真实页面、组件和演示页，返回可解释的设计判断与可执行提示词。
 
-**核心价值：**
+**覆盖范围（全部）**
 
-- 995 张真实页面截图/视频，而不是抽象灵感图；
-- 每张卡都有可检索的中文/英文描述和完整提示词；
-- 只读、免登录、标准 MCP，Claude Code、Cursor、Claude Desktop 等可直接接入。
+| surface | kind | 示例 |
+|---|---|---|
+| web | page / section | 落地页、Hero、定价、页脚 |
+| mobile | page / flow | App 首页、引导流程、登录 |
+| component | component | 按钮、导航、卡片、表单、图表 |
+| deck | slide / deck | HTML 版 PPT：封面、议程、内容页、数据页、结尾 |
 
-**它不是什么：**
+**HTML 演示页是重点场景。** 越来越多人不再用 `.pptx`，而是用 HTML 做演示；这类页面对「版式、组件、排版层级」的要求比普通落地页更高。Reference 要把 slide 当作一等公民：识别 `slide_type`、比例、信息密度、模板一致性，并支持按「封面/数据页/结尾」检索。
 
-- 不是提示词生成器，不调用图片/视频模型；
+**不是：**
+
+- 不是提示词生成器，不生成图片/视频；
 - 不是设计托管平台，不代理媒体二进制；
-- 不是写入型 CMS，不提供收藏、评论、投稿后台（v0.2 范围内）。
+- 不是写入型 CMS，不做收藏、评论、投稿后台（v0.3 范围内）。
 
 ---
 
-## 2. 现状盘点（2026-12-08）
+## 2. 用户与场景
 
-### 2.1 已上线能力
+### 2.1 用户
 
-| 能力 | 状态 | 证据 |
+- **设计师**：找参考、看设计判断、复制提示词；
+- **开发者**：在 Cursor / Claude Code 里让 Agent 选参考并改造页面；
+- **做 HTML 演示的人**：需要高质量 slide 版式，而不是套模板；
+- **Agent 开发者**：把 Reference 作为设计 grounding 数据源接入产品。
+
+### 2.2 核心场景
+
+1. 「做一个深色、克制的金融科技落地页」→ 按气质 + 行业检索 → 拿到 3 个方向。
+2. 「咖啡品牌移动端会员页」→ 跨语言检索 → `coffee-rewards` + 配色/字体/布局判断。
+3. 「HTML 路演的封面页，要像咨询公司但不要无聊」→ 检索 `kind=slide, slide_type=title, mood=editorial, surface=deck`。
+4. 「这张卡为什么好看？哪些地方不能改？」→ `get_reference` brief 模式。
+5. 「给我 3 个风格不同但都适合 SaaS 定价页的方向」→ `compose_moodboard`。
+6. 「这张卡的具体视觉要求是什么」→ `get_reference mode=full` 取完整提示词。
+7. 「目录里有哪些气质/行业/版式」→ 统计与 facets。
+
+---
+
+## 3. 现状盘点（2026-12-08）
+
+### 3.1 已上线
+
+| 能力 | 状态 |
+|---|---|
+| Streamable HTTP MCP、3 个工具、Resources | 已上线 |
+| `outputSchema` + `structuredContent` | 已上线 |
+| 缩略图、尺寸、动画标志、`resource_link` | 已上线 |
+| 错误码 + did-you-mean、限流 | 已上线 |
+| 分类/类型归一化、details 合并 | 已上线 |
+| 同义词/概念检索 | 已上线 |
+| 检索评估（72 用例）+ 发布校验 | 已上线 |
+| Reference Schema、视觉标注 prompt、批量标注脚本 | 本轮新增，未跑批 |
+
+### 3.2 数据现状
+
+| 指标 | 数值 |
+|---|---|
+| 卡片 | 995（871 图 / 124 视频；515 MotionSites / 480 社区） |
+| 可标注静帧 | 895（100 张视频无 poster） |
+| 空描述 | 80 |
+| 有标签 | 672 |
+| 有作者/行业 | 125 |
+| 缩略图 | 895 |
+| details 覆盖 | 317（253 有创建时间，93 有来源 URL） |
+
+### 3.3 实测基线
+
+| 指标 | 当前 |
+|---|---|
+| 文本检索 recall@10 | 0.879 |
+| 文本检索 nDCG@10 | 0.884 |
+| precision@10 | 0.687 |
+| 检索 p95 | 83 ms（进程内） |
+| MCP 测试 / 根测试 | 27 / 41 |
+
+属性检索与审美相关性尚未测量；这是 v0.3 要建立的新基线。
+
+### 3.4 核心缺口
+
+| 缺口 | 影响 |
+|---|---|
+| 没有结构化审美字段 | Agent 只能拿长正文，仍靠猜 |
+| 没有 slide 语义 | HTML PPT 场景无法检索封面/数据页/结尾 |
+| 没有「为什么成立」 | 参考无法解释，生成时容易照抄表面 |
+| 没有属性检索 | 「高级但温暖」这类 brief 搜不准 |
+| 正文过长 | 7k 中位、78k 最大，挤占上下文 |
+| 80 条空描述 | 文本检索与标注都缺线索 |
+| 100 张视频无封面 | 无法进入视觉参考 |
+
+---
+
+## 4. Reference Schema（v1）
+
+完整字段与枚举见 `mcp/annotation/reference.schema.json`，标注规则见 `mcp/annotation/prompt.md`。核心维度：
+
+| 维度 | 字段 | 来源 |
 |---|---|---|
-| Streamable HTTP MCP | 已上线 | `https://mcp.wintertool.bond/mcp`，`/healthz` |
-| `search_cards` | 已上线 | 关键词 + 分类/类型/来源/媒体/免费过滤 + 分页 |
-| `get_card` | 已上线 | 完整正文、字符数、归属、绝对预览 URL |
-| `get_catalog_stats` | 已上线 | 总数、媒体、来源、分类、类型分布 |
-| Resources | 已上线 | `motionsites://catalog/summary`、`motionsites://cards/{id}` |
-| 类型化输出 | 已上线 | 三个工具都有 `outputSchema` + `structuredContent` |
-| 媒体链接 | 已上线 | 结果内 `resource_link`；`thumb_url`、宽高、动画标志 |
-| 可恢复错误 | 已上线 | `CARD_NOT_FOUND` + `_meta` did-you-mean；`RATE_LIMITED` |
-| 同义词检索 | 已上线 | 概念内 OR、概念间 AND；中英双向 |
-| 数据治理 | 已上线 | 分类/类型归一化；合并 317 条 details |
-| 发布校验 | 已上线 | `scripts/release-mcp.sh` 对比 `/healthz` 与 `data/` |
-| 检索回归门 | 已上线 | 72 条评估用例，`npm run eval -- --check` |
+| 分类 | kind, surface, era | 视觉模型 + 元数据 |
+| 概述 | summary, mood[], style[] | 视觉模型 |
+| 配色 | mode, colors[{hex, role}], contrast, temperature, saturation, accent_usage | 视觉采样；hex 仅观察所得 |
+| 字体 | heading_style, body_style, families[], scale_contrast, casing | 视觉分类；families 仅当声明或清晰可辨 |
+| 布局 | structure[], grid, whitespace, sections, navigation, hierarchy | 视觉模型 |
+| 媒体 | hero_media, treatment[], imagery | 视觉模型 |
+| 动效 | presence, types[], timing | 静帧推断（视频看 poster） |
+| 内容 | page_type, industry, tone, cta_style | 视觉 + 元数据 |
+| 演示页 | deck: slide_type, aspect, density, template_consistency | 仅 slide/deck |
+| 判断 | why_it_works[], avoid[], pairs_with[], quality | 视觉模型 |
+| 置信度 | palette, typography, layout, mood, content | 模型自评 |
 
-### 2.2 数据现状
+**原则：**
 
-| 指标 | 数值 | 说明 |
-|---|---|---|
-| 卡片总数 | 995 | 871 图片 + 124 视频 |
-| 来源 | 515 MotionSites + 480 社区 | 社区内容全部有 source_id 或来源链接 |
-| 空描述 | 80 | 搜索依赖正文兜底 |
-| 有标签 | 672（合并 details 后） | 部分社区卡仍无标签 |
-| 有作者/行业 | 125 | 主要来自 superdesign 与 details |
-| 有 poster | 24 | 100 张视频卡没有静态封面 |
-| 有缩略图 | 895 | 240×150，用于列表和资源链接 |
-| details 覆盖 | 317 | 253 条有创建时间，93 条有来源 URL |
-| 社区 license | 480/480 可归属 | 通过 `catalog_sources.json` 或单卡 license |
-
-### 2.3 实测指标
-
-**检索质量**（`cd mcp && npm run eval`，72 用例）：
-
-| 套件 | 用例 | recall@10 | precision@10 | nDCG@10 |
-|---|---|---|---|---|
-| 中文 | 35 | 0.869 | 0.651 | 0.887 |
-| 英文 | 27 | 0.846 | 0.618 | 0.837 |
-| 结构化过滤 | 10 | 1.000 | 1.000 | 1.000 |
-| **总体** | **72** | **0.879** | **0.687** | **0.884** |
-
-改造前总体为 recall 0.409 / nDCG 0.458；中文为 0.164 / 0.225。
-
-**性能与工程：**
-
-- 单进程检索 p95 ≈ 83 ms（995 条线性扫描 + 概念匹配）；
-- 线上首次请求约 150–250 ms（含网络与冷启动），目标 300 ms；
-- MCP 测试 22 条，根仓库测试 41 条；
-- 构建确定性：同一棵树二次构建字节一致；
-- 容器：只读根文件系统、非 root、512 MB / 1 CPU、`cap_drop: ALL`。
-
-### 2.4 已知短板
-
-| 问题 | 影响 | 现状 |
-|---|---|---|
-| 没有工具级指标/告警 | 无法证明可用性，无法定位客户端问题 | 日志只有方法/状态/耗时 |
-| 没有 MCP CI | 镜像靠手工发布，曾出现线上 968 与仓库 995 漂移 | 发布脚本可防，但未自动化 |
-| ToS/隐私/下架流程缺失 | 公开分发社区内容存在治理风险 | 数据归属已有，流程未建 |
-| 长正文直接返回 | Agent 上下文被挤占 | 最长 78k 字符，无预算参数 |
-| 中文描述为主 | 英文用户可搜不可读 | 描述未翻译 |
-| 100 张视频卡无封面 | 列表与资源链接缺图 | poster 仅 24 条 |
-| precision@10 0.687 | 宽泛风格词仍带弱相关结果 | 召回已够，排序可再打磨 |
-| 无账号/配额/用量分析 | 不知道谁在用、用得好不好 | 匿名 + 60 次/分钟/IP |
-| 不支持 MCP Prompts | 缺少「拿来即用」的工作流入口 | 工具可用，但没有预设提示 |
+1. 只描述可见内容；提示词里的事实算 `declared`，不能把推测写成事实；
+2. 字体名只在提示词声明或清晰可辨时填写，否则只给 serif/sans/display/mono；
+3. 每个字段带置信度；`deck` 仅 slide/deck 非空；
+4. 标注是**派生数据**，不修改原始卡片，不覆盖提示词。
 
 ---
 
-## 3. 用户与场景
+## 5. 视觉标注流水线
 
-### 3.1 用户
-
-- **设计师**：用自然语言找参考，复制提示词给编码工具；
-- **开发者**：在 Cursor/Claude Code 里让 Agent 直接选取并改造页面；
-- **Agent 开发者**：把目录作为设计参考的数据源接入自己的产品。
-
-### 3.2 核心场景
-
-1. 「找一个深色、带 3D 的 SaaS Hero」→ 搜索 → 看缩略图 → 取正文。
-2. 「我要做咖啡品牌的移动端会员页」→ 同义词检索（咖啡/coffee、移动端/app）→ `coffee-rewards`。
-3. 「这张卡的具体视觉要求是什么」→ `get_card` 取完整提示词与尺寸。
-4. 「只要社区来源、免费、视频」→ 结构化过滤。
-5. 「这个目录有多大、有哪些分类」→ `get_catalog_stats`。
-6. 「给我 5 张和这张风格接近的」→（P1）`similar_cards`。
-7. 「帮我把这张卡改成适合 React + Tailwind 的版本」→（P1）MCP Prompt `use_card`。
-
----
-
-## 4. 目标与非目标
-
-### 4.1 目标
-
-1. 成为 Agent 找动效 UI 参考时的默认入口之一；
-2. 让「检索 → 选取 → 取用」在一个会话里完成，不需要打开网页；
-3. 公开、稳定、可归属、可运营；
-4. 检索质量有数据、有回归门，能持续变好。
-
-### 4.2 非目标（v0.2）
-
-- 不提供写入、审核、收藏、评论、账号后台；
-- 不生成新提示词或图片/视频；
-- 不通过 MCP 传输媒体二进制，媒体仍由 Pages/CDN 提供；
-- 不做多租户、团队空间、实时协作；
-- 不做运行时向量数据库（语义重排如引入，必须在构建期算好、随镜像发布）；
-- 不把 MCP Prompts 与目录卡片混为一谈。
-
----
-
-## 5. 指标
-
-### 5.1 北极星指标
-
-**每周有效取用数**：`get_card` 成功返回后，客户端在会话内继续使用该卡片的次数。
-在接入遥测前，用「`get_card` 成功调用数 / 搜索会话数」作为代理指标。
-
-### 5.2 指标表
-
-| 指标 | 当前 | 目标 | 测量方式 |
-|---|---|---|---|
-| 月度可用性 | 未测量 | 99.5% | 外部探活 + 错误预算 |
-| 检索 recall@10 | 0.879 | ≥ 0.90 | `npm run eval` |
-| 检索 nDCG@10 | 0.884 | ≥ 0.92 | `npm run eval` |
-| 检索 precision@10 | 0.687 | ≥ 0.75 | `npm run eval` |
-| 零结果率 | 未测量 | < 5% | 工具遥测 |
-| `search_cards` p95 | 83 ms（进程内） | < 300 ms | 指标 |
-| `get_card` p95 | 未测量 | < 200 ms | 指标 |
-| 工具错误率 | 未测量 | < 1% | 指标 |
-| 数据新鲜度 | 手动发布 | 合并后 30 分钟内上线 | CI + `/healthz` |
-| 文档漂移 | 手工维护 | 0 处 | 契约测试 |
-| 社区卡归属覆盖 | 480/480 | 100% 且可见 | 数据审计 |
-
-**护栏指标：** 429 比例不因检索变慢而上升；单次响应体不超过 256 KB；日志不记录提示词正文。
-
----
-
-## 6. 优先级重排
-
-### 6.1 P0 — 上线可信（Now，1–2 周）
-
-P0 的判定标准只有两条：**不做会伤害用户信任，或团队无法判断服务是否正常。** 这四项都不是新功能。
-
-检索质量曾是最大的 P0 风险：修复前中文 recall@10 只有 0.164。本轮已用评估集 + 同义词把它拉到 0.879，剩余差距属于排序打磨（P1-3），因此不再占用 P0。
-
-#### P0-1 可观测性
-
-- **为什么现在做：** 99.5% 可用性目前无法测量；线上问题只能靠用户反馈。
-- **范围：** 结构化日志补 `tool`、`result_count`、`client_ip_hash`、`catalog_version`；按工具统计调用量/错误/延迟直方图；`/metrics` 或等价的日志聚合；外部 60 秒探活；连续 2 次失败告警。
-- **退出标准：** 不看容器也能回答「昨天调用了多少次、p95 多少、哪个工具错误最多、哪个 IP 被限流最多」。
-
-#### P0-2 合规与信任
-
-- **为什么现在做：** 480 条社区提示词是公开再分发，必须有使用条款、隐私说明和下架通道。
-- **范围：** ToS、隐私说明（无账号、日志保留 7 天、IP 哈希）、内容归属展示（搜索/详情都能看到 license 与来源）、下架流程与联系方式、来源与许可清单。
-- **退出标准：** 每张社区卡都能展示 license + 来源或明确标注 unknown；`/mcp` 与仓库都有条款链接；下架请求有 72 小时响应承诺。
-
-#### P0-3 发布与回滚
-
-- **为什么现在做：** 镜像仍靠手工构建，已经出现过「线上 968 / 仓库 995」的漂移。
-- **范围：** `mcp/` 或 `data/` 变化时自动构建 GHCR 镜像并打 SHA tag；VPS 按 tag 发布；预发布环境（独立端口或 staging 子域）；回滚演练。
-- **退出标准：** 从发现问题到回滚到上一个 SHA < 5 分钟；VPS 不再手工 `build`；`catalog_version` 永远等于已部署提交。
-
-#### P0-4 文档与契约同步
-
-- **为什么现在做：** 教程页只列了部分过滤参数；PRD、AGENTS、实际 schema 已经漂移。
-- **范围：** 以 `tools/list` 的 schema 为唯一事实来源；教程页工具表覆盖全部参数、错误码、限流和新增字段；加一个契约测试，文档与 schema 不一致就失败。
-- **退出标准：** 文档中的工具名、参数、输出字段与线上 `tools/list` 完全一致，且有自动检查。
-
-### 6.2 P1 — 使用体验（Next，3–6 周）
-
-#### P1-1 上下文预算化的 `get_card`
-
-- 新增 `mode: full | summary | sections` 与 `max_chars`（默认 `full`，保持兼容）；
-- `summary` 输出结构化摘要（页面类型、布局、配色、动效、技术栈）；
-- `sections` 按标题切分，返回段落清单与字符数；
-- **退出标准：** 95% 的预算请求不超过上限；`full` 仍可取全文；至少 2 个真实客户端验证。
-
-#### P1-2 发现与组合
-
-- `similar_cards(id, limit=6)`：构建期向量 + 标签/分类，返回相似理由；
-- 精选集合/配方（hero + pricing + footer 等），可被工具和 Resource 读取；
-- MCP Prompts：`use_card`（按技术栈/品牌改写）、`compose_page`（组合多张卡）；
-- **退出标准：** 相似推荐人工抽查 top-6 相关率 ≥ 80%；至少 2 个客户端能直接调用 Prompt。
-
-#### P1-3 排序打磨
-
-- 用现有评估集调字段权重（标题/类型/分类优先），必要时加构建期向量重排；
-- **退出标准：** nDCG@10 ≥ 0.92、precision@10 ≥ 0.75，p95 不退化超过 20%。
-
-#### P1-4 语言与媒体
-
-- 英文描述（可与中文并存，按 `lang` 返回）；
-- 为 100 张无封面视频生成 poster，补齐缩略图回退；
-- **退出标准：** 英文查询的 top-10 描述可读；缩略图覆盖率 100%。
-
-#### P1-5 过滤面（facets）
-
-- `search_cards` 返回可用过滤器及计数，避免 Agent 猜分类名；
-- **退出标准：** 任一结果的 facets 数量与 stats 一致。
-
-### 6.3 P2 — 规模与商业化（Later）
-
-- 账号、API Key、配额、用量看板；
-- REST/JSON API 与 SDK/CLI（同一数据层，多端暴露）；
-- 网页 playground（自然语言 → 结果 → 预览 → 复制）；
-- 使用反馈回流排序（哪些卡被取用、被采用）；
-- 多实例/HA、SLA、状态页；
-- 企业向 OAuth 2.1、审计与私有部署；
-- 付费主题包/精选集与投稿审核流程。
-
-### 6.4 本版明确不做
-
-- `get_random_card`：随机不解决发现，已被 `similar_cards` + 集合取代；
-- 写入、收藏、评论、账号体系（P2 再评估）；
-- 图片/视频生成、提示词自动生成；
-- MCP 代理媒体二进制；
-- 实时热更新与推送；
-- 多租户。
-
-### 6.5 被移出 P0 的候选及理由
-
-| 候选 | 原优先级 | 新位置 | 理由 |
-|---|---|---|---|
-| `get_random_card` | P2 | 不做 | 解决不了发现，`similar_cards` 更直接 |
-| Resources | P1 | 保持现状 | 客户端支持有限，工具已覆盖主路径，不再追加投入 |
-| REST/JSON API | 非目标 | P2 | 当前赌注是 MCP；多端需求出现后再做 |
-| 账号/配额 | 非目标 | P2 | 未出现滥用或收费前，加账号只会增加摩擦 |
-| 语义/向量检索 | 非目标 | P1（有条件） | 必须先在评估集上证明 nDCG 提升且 p95 达标 |
-| 更多工具（compare 等） | 未列 | 不做 | 工具数量不是瓶颈，内容是 |
-
----
-
-## 7. 关键能力设计
-
-### 7.1 搜索契约
-
-- 输入：`query`、`category`、`type`、`source_kind`、`media_kind`、`is_free`、`limit`、`offset`、`sort`；
-- 查询被拆成概念：同义词组内 OR、概念间 AND；品牌/页面/设计等通用修饰词只参与排序；
-- 未知中文词退化为二元组覆盖，英文按词边界匹配；
-- 空查询按 `sort_order` 精选排序；结果按相关度或精选排序，确定性输出；
-- 未来 facets 作为附加字段，不改变现有调用方式。
-
-### 7.2 `get_card` 的上下文策略（P1）
-
-```json
-{
-  "id": "dreamcore-landing",
-  "mode": "summary",
-  "max_chars": 1200
-}
-```
-
-- 无参数时行为与现在一致（`full`），避免破坏现有客户端；
-- `summary` 由构建期生成或运行时抽取，必须基于正文而不是编造；
-- `sections` 返回 `[{title, chars, preview}]`，需要全文再调 `full`；
-- 超预算时明确截断并返回 `truncated: true`，而不是静默丢失。
-
-### 7.3 `similar_cards`（P1）
-
-- 构建期对「标题 + 描述 + 标签 + 正文前 2,000 字符」算向量，随镜像发布；
-- 运行时做余弦相似度 + 同分类/同类型加权，返回 6 条与理由（`shared_tags`、`same_category`）；
-- 不引入运行时向量数据库；995 条规模直接内存计算。
-
-### 7.4 MCP Prompts（P1）
-
-- `use_card(id, stack?, brand?)`：把卡片正文包装成「按我的技术栈改造」的指令；
-- `compose_page(kind, n?)`：按页面类型组合多张参考；
-- Prompt 是工作流入口，不替代工具；客户端不支持 Prompts 时不阻塞主流程。
-
-### 7.5 认证与配额（P2）
-
-- 默认匿名只读，保留 60 次/分钟/IP；
-- 需要配额或企业接入时再加 API Key/OAuth，不在 P0 阶段引入账号体系。
-
----
-
-## 8. 架构与数据
+### 5.1 流程
 
 ```text
-Agent (Claude Code / Cursor / ...)
-   │  Streamable HTTP
-   ▼
-Cloudflare → 宿主机 nginx (443) → 127.0.0.1:13000
-                                      │
-                                      ▼
-                          MCP 容器（Node 22, 只读根文件系统）
-                            ├── data/catalog-meta.json
-                            ├── data/catalog-lite.json
-                            ├── data/catalog-text-index.json + catalog-text/
-                            ├── data/catalog-media.json
-                            ├── data/catalog-details.json
-                            └── data/catalog_sources.json
-
-卡片预览 / 缩略图 → GitHub Pages CDN（wintertool.bond/assets/...）
-检索评估 → 研发侧 mcp/eval（不进镜像）
+data/catalog-meta.json + catalog-media.json + catalog-text/
+        │
+        ▼
+annotation/annotate.js  ── 取静帧（图片或视频 poster）+ 元数据 + 正文摘录
+        │                    │
+        │                    └─ 视觉模型（多模态，JSON Schema 输出）
+        ▼
+validate.js 校验 ── 不合法 → 记录并重试/跳过
+        │
+        ▼
+data/catalog-reference.json（按 id 排序，随镜像发布）
 ```
 
-- 启动时加载全部卡片与正文，校验计数、正文存在、重复 ID；失败快速退出；
-- 检索为内存线性扫描，995 条不需要数据库；
-- `catalog_version` 开发态为数据哈希，生产为 git SHA；
-- `scripts/release-mcp.sh` 构建数据 → 审计 → 测试 → 评估门 → 重建镜像 → 校验 `/healthz`；
-- Pages 只上传 `public/`，不暴露 MCP 源码和 PRD。
-
----
-
-## 9. 安全、隐私、合规
-
-- 只读；无写入工具；ID 仅允许安全字符，禁止路径拼接；
-- 参数由 zod 校验；错误响应不含堆栈、路径、环境变量；
-- 限流 60 次/分钟/IP，超限 429 + `Retry-After`；请求体上限 64 KB；
-- CORS 默认 `*`（公开只读、无 Cookie），需要时用 `MCP_ALLOWED_ORIGINS` 收紧；
-- 日志不记录提示词正文；IP 只存哈希/截断；日志保留 7 天；
-- 社区内容展示 license 与来源；提供下架通道；
-- 依赖锁定，镜像固定 tag/digest，定期更新基础镜像；
-- 协议层当前不启用 OAuth；企业场景在 P2 评估。
-
----
-
-## 10. 部署与运维
-
-### 10.1 发布
+### 5.2 运行方式
 
 ```bash
-./scripts/release-mcp.sh          # 数据构建 + 审计 + 测试 + 评估 + 部署 + 校验
+cd mcp
+VISION_API_KEY=... VISION_MODEL=... npm run annotate -- --limit 30 --dry-run
+VISION_API_KEY=... VISION_MODEL=... npm run annotate -- --limit 30
+VISION_API_KEY=... VISION_MODEL=... npm run annotate            # 全量，断点续跑
+npm run annotate -- --check                                     # 校验已有产物
 ```
 
-当前为手工执行；P0-3 改为 CI 构建 GHCR 镜像、VPS 按 SHA tag 拉取。
+- 输出每成功一张就落盘，可断点续跑；已存在的卡默认跳过，`--force` 重标；
+- 模型与 prompt 版本写入 `meta`，便于审计和定向重标；
+- 视频只标有 poster 的卡片；100 张无封面卡在 P1 补图后再标；
+- 供应商无关：`VISION_API_BASE` 兼容 OpenAI 风格接口，`json_schema` 不支持时自动降级为 `json_object`。
 
-### 10.2 环境变量
+### 5.3 质量与成本
 
-| 变量 | 默认 | 说明 |
+**Pilot（30–50 张，覆盖 web/mobile/component/deck）→ 人工校对 → 再全量。** 质量门槛：
+
+| 检查 | 方法 | 目标 |
 |---|---|---|
-| `PORT` | `3000` | 容器内端口，宿主映射 `127.0.0.1:13000` |
-| `PUBLIC_CATALOG_BASE_URL` | `https://wintertool.bond` | 预览/缩略图 URL 前缀 |
-| `CATALOG_VERSION` | git SHA 或数据哈希 | 所有响应返回 |
-| `RATE_LIMIT_PER_MIN` | `60` | 每 IP 每分钟 |
-| `MCP_ALLOWED_HOSTS` | `mcp.wintertool.bond,localhost,127.0.0.1,mcp` | Host 校验 |
-| `MCP_ALLOWED_ORIGINS` | `*` | CORS，可收紧 |
-| `TRUST_PROXY` | `1` | 读取 Cloudflare/nginx 转发头 |
-| `MAX_BODY_BYTES` | `65536` | 请求体上限 |
+| Schema 合法率 | `--check` | 100% |
+| 配色保真 | 抽样对比图片主色 | ≥ 95% |
+| 字体不臆造 | families 必须可溯源 | 100% |
+| 人工相关度 | 30 张金标，按 brief 打分 | ≥ 4/5 |
+| 置信度校准 | 低置信度字段抽查 | 误差可解释 |
+| 重复标注一致性 | 10% 重标，比较字段 | 关键字段一致率 ≥ 85% |
 
-### 10.3 可用性与回滚
+**成本：** 单卡约 1–2k 输入 token + ~1k 输出 token；895 张整批在小模型价格档通常是个位数到十几美元，以 pilot 的 usage 实测为准。标注是一次性离线成本，不需要每次请求调用模型。
 
-- 单实例、单 VPS，目标 99.5%，容器异常自动重启；
-- 数据损坏快速失败，不返回部分数据；
-- 回滚：切回上一个镜像 tag，`docker compose up -d`，校验 `/healthz` 的 `cards` 与 `catalog_version`；
-- TLS：`mcp.wintertool.bond` 当前自签证书 + Cloudflare Full，证书 2029-03-08 到期；可换 Origin Certificate 升级 Full (strict)。
+**数据安全：** 预览是公开内容；仍建议选择不保留训练数据的 API 配置，并在 PRD 的开放决策中确认供应商数据政策。
 
 ---
 
-## 11. 验收标准
+## 6. 工具面（目标）
 
-### 11.1 已通过（v1 + 本轮）
+现有 3 个工具保留兼容，新增审美参照语义；**工具总数不超过 4 个**。
 
-- [x] `initialize` / `tools/list` / `tools/call` / `resources/read` 可用；
-- [x] 3 个工具都有 `outputSchema` 与 `structuredContent`；
-- [x] `search_cards` 支持全部过滤参数、分页与确定性排序；
-- [x] `get_card` 返回完整正文、尺寸、缩略图、归属；未知 ID 有建议；
-- [x] 统计与 `catalog-lite.json` 一致；
-- [x] 分类/类型归一化，`Mobile` 与 `mobile` 不再分裂；
-- [x] 317 条 details 字段合并后，作者/标签/创建时间可见；
-- [x] 检索评估 72 条，`--check` 可防回退；
-- [x] 发布脚本校验线上卡片数与版本；
-- [x] 根测试 41、MCP 测试 22 通过。
+| 工具 | 状态 | 说明 |
+|---|---|---|
+| `search_references` | 新增，替代 `search_cards` 的语义 | brief + 属性过滤（kind/surface/mood/palette/typography/layout/motion/section/industry），返回缩略图、风格摘要、匹配理由 |
+| `get_reference` | 新增，替代 `get_card` 的语义 | 默认 `brief`：配色/字体/布局/动效/why/avoid/置信度；`mode=full` 返回完整提示词 |
+| `compose_moodboard` | 新增 | 一个 brief 返回 3 个有差异的方向，可指定 `diversity` |
+| `get_catalog_stats` | 保留 | 增加 kind/surface/mood 分布 |
 
-### 11.2 P0 退出标准
+**兼容策略：** 旧工具名保留一个版本作为别名，文档标注 deprecated；服务名从 `motionsites-prompts` 改为 `motionsites-reference`（仅影响展示与日志）。
 
-- [ ] 有工具级调用量、错误率、p50/p95 指标与告警；
-- [ ] 有 ToS、隐私说明、下架流程，且搜索结果展示归属；
-- [ ] MCP 镜像由 CI 构建并按 SHA 发布，回滚演练通过；
-- [ ] 文档工具表与 `tools/list` 自动一致；
-- [ ] 线上 `/healthz` 可被外部监控，连续失败有通知。
-
-### 11.3 P1 退出标准
-
-- [ ] `get_card` 支持 `summary` / `sections` / `max_chars`，且不破坏旧调用；
-- [ ] `similar_cards` 与精选集合可用，top-6 相关率 ≥ 80%；
-- [ ] 至少 2 个真实客户端可调用 MCP Prompts；
-- [ ] nDCG@10 ≥ 0.92、precision@10 ≥ 0.75，p95 无明显退化；
-- [ ] 英文描述可读，缩略图覆盖 100%。
+**返回形态：** 继续使用 `outputSchema` + `structuredContent` + `resource_link`；`brief` 模式必须返回 `tokens`（颜色/字体类别/间距建议仅在可溯源时给出）与 `why_it_works`。
 
 ---
 
-## 12. 里程碑
+## 7. 指标
+
+### 7.1 北极星
+
+**每周有效参照数**：`get_reference` / `compose_moodboard` 返回后，客户端在会话内继续使用该参考的次数（引用 token、改写提示词或生成页面）。在遥测前用「取用 / 搜索会话」作代理。
+
+### 7.2 指标表
+
+| 指标 | 当前 | 目标 | 测量 |
+|---|---|---|---|
+| Reference 覆盖率 | 0/995 | 100%（静帧先到 895） | 数据审计 |
+| 属性保真度 | 未测 | 配色 ≥95%，字体 100% 不臆造 | 抽样 + 金标 |
+| brief→shortlist 相关性 | 未测 | ≥ 4/5 | 人工评分 |
+| diversity@10 | 未测 | ≥ 4 个风格簇 | 聚类/人工 |
+| grounding lift | 未测 | 有参照胜率 ≥65% | 盲评实验 |
+| 文本检索 recall@10 | 0.879 | ≥ 0.90 | `npm run eval` |
+| 零结果率 | 未测 | < 5% | 遥测 |
+| p95 `search_references` | 未测 | < 300 ms | 指标 |
+| 数据新鲜度 | 手动 | 合并后 30 分钟 | CI + `/healthz` |
+| 可用性 | 未测 | 99.5% | 外部探活 |
+
+护栏：429 不上升；单响应 ≤256 KB；日志不记录提示词正文；标注不引入不可溯源字体/色值。
+
+---
+
+## 8. 优先级
+
+排序原则不变：**P0 不做会伤害信任或无法运营；P1 决定体验；P2 才谈规模。**
+
+### 8.1 P0-A：Reference 层成立（产品）
+
+1. **Schema + 视觉标注 pilot（30–50 张）**：覆盖 web/mobile/component/deck；人工校对，校准 prompt 与置信度。
+2. **全量标注 895 张静帧**：断点续跑；产出 `data/catalog-reference.json`；补 100 张视频 poster 后继续。
+3. **属性检索 + brief 模式**：`search_references` 支持属性过滤；`get_reference` 默认 brief。
+4. **审美评估集**：40 条 brief（含 10 条 slide/deck），人工标注期望参考；建立 recall@10、相关度、diversity 基线。
+5. **MCP 工具迁移**：新工具名上线，旧名保留一个版本。
+
+**退出标准：** 标注覆盖率 100%（静帧）；brief 评估相关性 ≥4/5；至少 3 个真实 brief 能在 2 轮内找到可用参考。
+
+### 8.2 P0-B：可运营（工程/治理，可与 P0-A 并行）
+
+1. **可观测性**：工具级日志、延迟/错误指标、外部探活、告警；
+2. **合规与归属**：ToS、隐私、下架流程；搜索结果展示 license/来源；
+3. **CI 与回滚**：GHCR 按 SHA 构建，VPS 只拉取，5 分钟内可回滚；
+4. **文档契约**：教程页与 `tools/list` 自动一致。
+
+### 8.3 P1：体验差异化
+
+1. **段落/组件索引**：从整页预览切出 section/component，支持 sub-page 检索；deck 支持逐页索引；
+2. **`compose_moodboard`**：3 个差异化方向 + 取舍；
+3. **MCP Prompts**：`use_reference`、`compose_deck`；
+4. **中文/英文双语**：属性英文 canonical，描述与摘要有中英；
+5. **排序打磨**：属性加权 + 构建期向量重排，nDCG ≥0.92；
+6. **媒体补全**：100 张视频 poster、缩略图 100%。
+
+### 8.4 P2：规模化
+
+- 账号、API Key、配额、用量看板；
+- REST/JSON API 与 SDK；
+- 网页 playground（brief → 参考 → 预览 → 复制）；
+- 参照采用反馈回流排序；
+- 多实例/HA、SLA、状态页；
+- 企业 OAuth、私有部署；
+- 精选包/订阅与投稿审核。
+
+### 8.5 不做
+
+- 写入、收藏、评论、账号后台（P2 再评估）；
+- 生成图片/视频/提示词；
+- MCP 代理媒体二进制；
+- 运行时向量数据库（语义重排必须构建期完成）；
+- 多租户；
+- `get_random_card`（由 moodboard/similar 取代）。
+
+---
+
+## 9. 架构
+
+```text
+离线（研发/CI，不进镜像）
+  预览 + 元数据 + 正文 ── 视觉模型 ── 标注校验 ── data/catalog-reference.json
+                                                        │
+在线（MCP 容器）                                         ▼
+  Agent ── Cloudflare ── nginx ── MCP ── 内存索引（文本 + 属性 + 可选向量）
+                                   ├── data/catalog-meta/lite/text/media/details
+                                   └── data/catalog-reference.json
+  预览/缩略图 ── GitHub Pages CDN
+```
+
+- 标注是一次性离线过程，运行时只做检索，不调用模型；
+- 995 条规模继续用内存索引，不需要数据库；
+- `catalog-reference.json` 随镜像发布，和 `catalog-media.json` 一样进入数据版本哈希；
+- 构建校验：标注 id 必须存在于 meta；schema 合法；覆盖率低于阈值时只警告不阻断（逐步补齐）。
+
+---
+
+## 10. 安全、隐私、合规
+
+- 只读；无写入工具；ID 只允许安全字符；参数 zod 校验；
+- 限流 60 次/分钟/IP；请求体 64 KB；错误不含堆栈/路径；
+- 日志不记录提示词正文；IP 哈希或截断，保留 7 天；
+- 标注是派生数据，版权仍归原卡片来源；搜索结果展示 license/来源；提供下架通道；
+- 视觉模型供应商需确认：不将图片用于训练、数据保留周期、区域；
+- 标注中的字体/色值必须可溯源，不能由模型编造品牌规范。
+
+---
+
+## 11. 部署与运维
+
+- 现有 `scripts/release-mcp.sh` 继续作为发布入口：构建数据 → 审计 → 测试 → 文本评估门 → 重建 → 校验 `/healthz`；
+- 标注产物提交进仓库，随数据版本发布；标注批次由研发侧运行，不放进容器；
+- 环境变量沿用现有表（PORT、PUBLIC_CATALOG_BASE_URL、CATALOG_VERSION、RATE_LIMIT_PER_MIN、MCP_ALLOWED_HOSTS/ORIGINS、TRUST_PROXY、MAX_BODY_BYTES）；
+- 标注额外变量：`VISION_API_BASE`、`VISION_API_KEY`、`VISION_MODEL`（仅研发环境）；
+- 回滚：镜像 SHA 回退，`/healthz` 同时校验卡片数与 `catalog_version`；
+- TLS：`mcp.wintertool.bond` 自签证书 + Cloudflare Full，证书 2029-03-08 到期。
+
+---
+
+## 12. 验收标准
+
+### 12.1 P0-A
+
+- [ ] 30–50 张 pilot 标注完成，人工校对通过；
+- [ ] 895 张静帧标注覆盖率 100%，`--check` 全部合法；
+- [ ] 字体名 100% 可溯源，配色抽样保真 ≥95%；
+- [ ] `search_references` 支持 kind/surface/mood/palette/typography/layout/motion/section/industry；
+- [ ] `get_reference` 默认 brief，`full` 可取完整提示词；
+- [ ] 40 条 brief 评估集，相关性 ≥4/5，diversity@10 ≥4；
+- [ ] 旧工具名保留别名，现有客户端不报错；
+- [ ] 至少 3 个真实 brief 在 2 轮内找到可用参考。
+
+### 12.2 P0-B
+
+- [ ] 工具级指标与告警可用；
+- [ ] ToS/隐私/下架流程上线，归属可见；
+- [ ] CI 构建 SHA 镜像，回滚演练 <5 分钟；
+- [ ] 文档与 `tools/list` 自动一致。
+
+### 12.3 P1
+
+- [ ] section/component 与 slide 级索引可用；
+- [ ] moodboard 返回 3 个差异化方向；
+- [ ] MCP Prompts 在 2 个客户端可用；
+- [ ] 属性检索 nDCG ≥0.92，p95 <300 ms；
+- [ ] 中英双语 description；
+- [ ] 缩略图/poster 覆盖率 100%。
+
+---
+
+## 13. 里程碑
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
-| M0 | 数据层、3 个工具、HTTP 服务、部署 | 已完成 |
-| M1 | 类型化输出、媒体元数据、分类归一、details 合并、同义词检索、评估门、发布脚本 | 已完成 |
-| M2 | P0：可观测性、合规、CI/回滚、文档契约 | 待执行 |
-| M3 | P1：上下文预算、相似/集合、Prompts、排序打磨、i18n | 待排期 |
-| M4 | P2：账号/配额/REST/playground/反馈闭环 | 后续 |
+| M0 | 数据层、3 工具、部署 | 已完成 |
+| M1 | 类型化输出、媒体、分类归一、details、同义词检索、评估门 | 已完成 |
+| M2 | Reference schema、标注管线、pilot | 本轮启动 |
+| M3 | 全量标注、属性检索、brief、审美评估 | 待执行 |
+| M4 | 可观测性/合规/CI/文档契约（可并行） | 待执行 |
+| M5 | 段落/组件/slide 索引、moodboard、Prompts、i18n | 待排期 |
+| M6 | 账号/配额/REST/playground/反馈 | 后续 |
 
 ---
 
-## 13. 开放决策
+## 14. 开放决策
 
-1. **商业路径**：永久免费，还是精选包/订阅？决定 P2 是否投入账号与配额。
-2. **是否提供 REST/JSON API**：如果主要用户是 Agent 平台，REST 优先级可提前；目前仍以 MCP 为主。
-3. **英文优先级**：是否把英文描述列入 P1 必做，取决于英文用户占比。
-4. **认证策略**：继续匿名只读，还是尽快加 API Key 以支持配额与滥用控制。
-5. **语义检索**：只有在评估集 nDCG 提升且 p95 < 300 ms 时才上线；否则保持概念检索。
-6. **合规主体**：ToS/隐私的适用法域、联系邮箱与下架 SLA 需要确认。
-7. **预发布环境**：是否需要 `mcp-staging.wintertool.bond`。
+1. **视觉模型供应商**：优先选不保留训练数据的配置；需要确认数据政策、区域、价格。
+2. **标注语言**：属性英文 canonical + 中文摘要，还是双语字段都存？影响成本与站点展示。
+3. **deck 数据来源**：只标注现有卡片中偏 slide 的内容，还是新增 HTML deck 卡片与多页预览？
+4. **工具改名时机**：pilot 后立即改，还是等属性检索稳定再改？旧名保留多久？
+5. **人工校对预算**：pilot 全量校对，正式批次抽 10%，是否足够？
+6. **section 切图方式**：视觉模型给边界、启发式等分，还是人工标注一小批训练规则？
+7. **是否引入向量重排**：只有属性检索达标后，用评估集证明收益再上。
 
 ---
 
-## 14. 变更记录
+## 15. 变更记录
+
+### v0.3（2026-12-08）
+
+- 品牌与定位：MotionSites Prompts → **MotionSites Reference**，从提示词目录改为 Agent 的审美参照层；
+- 范围扩展：web / mobile / component / **HTML slide deck**；
+- 新增 Reference Schema、视觉标注 prompt、批量标注脚本与校验器；
+- 工具面改为 `search_references` / `get_reference` / `compose_moodboard`，旧名兼容；
+- 指标新增属性保真度、brief 相关性、diversity、grounding lift；
+- P0 拆为产品（Reference 层）与运营（可观测/合规/CI/文档）；
+- 保留 v0.2 的部署、安全、运维基线。
 
 ### v0.2（2026-12-08）
 
-- 重排优先级：P0 从「工具数量」改为「可观测性、合规、发布回滚、文档契约」；
-- 补充现状盘点与实测指标（72 条评估、p95、数据覆盖）；
-- 新增 P1：上下文预算、相似卡片/集合、MCP Prompts、排序打磨、i18n/facets；
-- 明确 P2 与「不做」清单，删除 `get_random_card`；
-- 更新数据规模、工具输出、部署命令与验收标准；
-- 增加「开放决策」，把商业化、认证、语义检索留待产品确认。
+- 重排 v0.1 的 P0：从工具数量转向可观测性、合规、发布回滚、文档契约；
+- 补充实测指标与开放决策。
 
 ### v0.1（2026-12-04）
 
