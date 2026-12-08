@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { createCatalog } from '../src/catalog.js';
+import { analyzeQuery, createCatalog } from '../src/catalog.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const lite = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'catalog-lite.json'), 'utf8'));
@@ -166,10 +166,38 @@ test('CJK bigrams keep words that contain function characters', () => {
   assert.ok(result.items.length > 0);
 });
 
-test('Chinese exact terms keep their precision', () => {
-  const result = catalog.searchCards({ query: '玻璃拟态', limit: 10 });
-  assert.ok(result.total >= 1);
-  assert.ok(result.total <= 10);
+test('Chinese synonym queries reach the catalogue vocabulary', () => {
+  const glass = catalog.searchCards({ query: '玻璃拟态', limit: 10 });
+  assert.ok(glass.total > 0);
+  assert.ok(glass.items.some((card) => /玻璃|glass/i.test(`${card.title} ${card.description}`)));
+
+  const english = catalog.searchCards({ query: 'glassmorphism', limit: 10 });
+  assert.ok(english.total > 0);
+  assert.ok(english.items.some((card) => /玻璃|glass/i.test(`${card.title} ${card.description}`)));
+
+  // 暗黑 is not in the data (it says 深色); 页脚 is not in the data (it says footer).
+  const darkLanding = catalog.searchCards({ query: '暗黑系落地页', limit: 10 });
+  assert.ok(darkLanding.items.some((card) => card.id === 'dreamcore-landing'));
+
+  const footer = catalog.searchCards({ query: '页脚', limit: 10 });
+  assert.ok(footer.items.some((card) => card.id === 'vize-footer'));
+});
+
+test('generic modifiers are optional instead of excluding results', () => {
+  const coffee = catalog.searchCards({ query: '咖啡品牌移动端', limit: 10 });
+  assert.ok(coffee.total > 0);
+  assert.ok(coffee.items.some((card) => card.id === 'coffee-rewards'));
+
+  const plain = catalog.searchCards({ query: '咖啡', limit: 10 });
+  assert.ok(coffee.total <= plain.total, 'adding a brand modifier must not widen the result set');
+});
+
+test('analyzeQuery marks filler words optional', () => {
+  const concepts = analyzeQuery('咖啡品牌移动端');
+  const required = concepts.filter((concept) => concept.required);
+  const optional = concepts.filter((concept) => !concept.required);
+  assert.equal(required.length, 2);
+  assert.ok(optional.some((concept) => concept.alternatives.includes('品牌')));
 });
 
 test('ASCII-only queries keep token AND semantics', () => {

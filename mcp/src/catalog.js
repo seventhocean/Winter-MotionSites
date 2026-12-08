@@ -58,43 +58,221 @@ function commonPrefixLength(a, b) {
 }
 
 const CJK_CHAR = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/;
-const CJK_STOP_RE = /[的了和与及或在是有个款种带让把从到对也就都很超又而并等为以于之被将着过吗呢吧啊]/;
+const CJK_STOP_RE = /[的了和与及或在是有个款种带让把从到对也就都很超又而并等为以于之被将着过吗呢吧啊系风式版型]/;
 
-// Chinese has no spaces, so treating a whole phrase as one token only matches
-// cards that contain that exact phrase. Segment CJK runs into overlapping
-// character bigrams instead: "深色背景的落地页" also finds cards that contain
-// 深色 and 落地页. A card must cover at least half of the bigrams to be
-// considered relevant; short queries still behave like exact terms.
+// Query analysis
+//
+// Users do not speak the catalogue's vocabulary: they ask for 暗黑, 页脚 or
+// fitness while the cards say 深色, footer or 健身. A query is split into
+// concepts; each concept is a set of synonyms (OR) and every required concept
+// must match (AND). Groups are bidirectional, so English queries also reach
+// Chinese descriptions and vice versa. Unknown Chinese words fall back to
+// character-bigram coverage, which keeps partial phrases working.
+const QUERY_SYNONYM_GROUPS = Object.freeze([
+  Object.freeze(['深色', '暗色', '暗黑', '黑色', 'dark', 'black', 'midnight', 'night', '黑']),
+  Object.freeze(['浅色', '白色', '亮色', '明亮', 'light', 'white']),
+  Object.freeze(['极简', '简约', '简洁', 'minimal', 'minimalist']),
+  Object.freeze(['科技', '科技感', '未来', 'futuristic', 'tech', 'digital']),
+  Object.freeze(['玻璃', '毛玻璃', '玻璃拟态', 'glassmorphism', 'glassmorphic', 'glass']),
+  Object.freeze(['赛博', '赛博朋克', '霓虹', 'cyberpunk', 'neon', 'cyber']),
+  Object.freeze(['太空', '宇宙', '星球', '星际', '科幻', '探索', 'exploration', 'explore', 'space', 'cosmic', 'galaxy', 'orbit']),
+  Object.freeze(['音乐', '音乐播放器', '播放器', 'music', 'player', 'audio']),
+  Object.freeze(['咖啡', 'coffee', 'cafe']),
+  Object.freeze(['健身', '运动', 'fitness', 'workout', 'gym']),
+  Object.freeze(['金融', '金融科技', '银行', 'fintech', 'bank', 'banking', 'finance']),
+  Object.freeze(['电商', '电子商务', '购物', '商城', 'ecommerce', 'e-commerce', 'shop', 'shopping']),
+  Object.freeze(['作品集', 'portfolio']),
+  Object.freeze(['定价', '价格', '套餐', 'pricing', 'price', 'plans']),
+  Object.freeze(['登录', '注册', 'login', 'signin', 'sign in', 'auth', 'authentication']),
+  Object.freeze(['页脚', 'footer']),
+  Object.freeze(['首屏', 'hero', 'banner', '主视觉']),
+  Object.freeze(['导航', '菜单', 'nav', 'navigation', 'menu']),
+  Object.freeze(['仪表盘', '后台', '面板', 'dashboard', 'admin']),
+  Object.freeze(['博客', '文章', '编辑', 'blog', 'editorial', 'article']),
+  Object.freeze(['医疗', '健康', 'healthcare', 'health', 'clinic', 'medical']),
+  Object.freeze(['教育', '学习', '课程', 'education', 'learning', 'course']),
+  Object.freeze(['旅行', '旅游', '出行', 'travel', 'booking', 'tour']),
+  Object.freeze(['预订', '预定', 'booking', 'reserve', 'reservation']),
+  Object.freeze(['房地产', '房产', '地产', 'real estate', 'property', 'housing']),
+  Object.freeze(['汽车', 'automotive', 'car', 'vehicle']),
+  Object.freeze(['游戏', '电竞', 'game', 'gaming']),
+  Object.freeze(['渐变', '渐变色', 'gradient']),
+  Object.freeze(['动画', '动效', '动态', 'animation', 'animated', 'motion']),
+  Object.freeze(['卡片', 'card', 'cards']),
+  Object.freeze(['表单', 'form']),
+  Object.freeze(['弹窗', '模态', 'modal', 'popup', 'dialog']),
+  Object.freeze(['评价', '口碑', 'testimonial', 'review']),
+  Object.freeze(['常见问题', 'faq', 'help']),
+  Object.freeze(['等待列表', 'waitlist', 'coming soon']),
+  Object.freeze(['复古', '怀旧', 'retro', 'vintage']),
+  Object.freeze(['插画', '手绘', 'drawing', 'hand-drawn', 'illustration', 'illustrated']),
+  Object.freeze(['引导', '引导页', 'onboarding', 'setup', 'walkthrough']),
+  Object.freeze(['粗野', '粗野主义', 'brutalist']),
+  Object.freeze(['单色', 'monochrome']),
+  Object.freeze(['移动端', '移动应用', '手机', '应用', 'mobile', 'app']),
+  Object.freeze(['组件', 'component', 'components']),
+  Object.freeze(['布局', 'layout', 'section', '区块']),
+  Object.freeze(['排版', 'typography']),
+  Object.freeze(['落地页', '着陆页', 'landing page', 'landing', 'landing-page']),
+  Object.freeze(['3d', '三维']),
+]);
+
+// Generic modifiers that should rank but not filter: "咖啡品牌" must still find
+// the coffee card whose description never says 品牌.
+const OPTIONAL_TERMS = new Set([
+  '页面', '官网', '网站', '主页', '首页', '设计', '风格', '界面', '品牌', '主题',
+  '感觉', '氛围', '一个', '一款', '用户', '企业', '公司', '产品', '平台', '服务',
+  '内容', '功能', '排版', '布局', '方案', '交互',
+  'page', 'website', 'site', 'web', 'design', 'style', 'ui', 'interface', 'homepage',
+  'shop', 'shopping', 'store', 'booking', 'reservation', 'exploration', 'interaction', 'interactive',
+]);
+
+const GROUP_BY_TERM = new Map();
+const KNOWN_CJK_TERMS = [];
+for (const group of QUERY_SYNONYM_GROUPS) {
+  for (const term of group) {
+    if (!GROUP_BY_TERM.has(term)) GROUP_BY_TERM.set(term, group);
+    if (CJK_CHAR.test(term)) KNOWN_CJK_TERMS.push(term);
+  }
+}
+for (const term of OPTIONAL_TERMS) {
+  if (CJK_CHAR.test(term)) KNOWN_CJK_TERMS.push(term);
+}
+KNOWN_CJK_TERMS.sort((a, b) => b.length - a.length);
+const KNOWN_CJK_SET = new Set(KNOWN_CJK_TERMS);
+
+const ASCII_ALTERNATIVE = /^[\x00-\x7F]+$/;
+const ASCII_PATTERN_CACHE = new Map();
+const BIGRAM_CACHE = new Map();
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function asciiPattern(term) {
+  let pattern = ASCII_PATTERN_CACHE.get(term);
+  if (!pattern) {
+    pattern = new RegExp(`(^|[^a-z0-9])${escapeRegExp(term)}(?=$|[^a-z0-9])`);
+    ASCII_PATTERN_CACHE.set(term, pattern);
+  }
+  return pattern;
+}
+
+function bigramsFor(value) {
+  let bigrams = BIGRAM_CACHE.get(value);
+  if (!bigrams) {
+    bigrams = [];
+    for (let i = 0; i < value.length - 1; i += 1) bigrams.push(value.slice(i, i + 2));
+    BIGRAM_CACHE.set(value, bigrams);
+  }
+  return bigrams;
+}
+
+function knownCjkTermAt(text, index) {
+  for (const term of KNOWN_CJK_TERMS) {
+    if (text.startsWith(term, index)) return term;
+  }
+  return null;
+}
+
 function analyzeQuery(normalizedQuery) {
-  const ascii = [];
-  const terms = [];
+  const concepts = [];
+  const push = (alternatives, required, group) => {
+    const previous = concepts[concepts.length - 1];
+    if (previous && group && previous.group === group) {
+      previous.required = previous.required || required;
+      return;
+    }
+    concepts.push({ alternatives, required, group: group || null });
+  };
+
   for (const part of normalizedQuery.split(/[^\p{L}\p{N}]+/u).filter(Boolean)) {
     const runs = part.match(/[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]+|[^\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]+/g) || [part];
     for (const run of runs) {
       if (!CJK_CHAR.test(run)) {
-        ascii.push(run);
+        const group = GROUP_BY_TERM.get(run);
+        if (group) push(group, !OPTIONAL_TERMS.has(run), group);
+        else push([run], !OPTIONAL_TERMS.has(run), null);
         continue;
       }
-      for (const segment of run.split(CJK_STOP_RE)) {
-        if (!segment) continue;
-        if (segment.length === 1) {
-          terms.push(segment);
+
+      let index = 0;
+      let unknown = '';
+      const flushUnknown = () => {
+        if (!unknown) return;
+        push([unknown], !(KNOWN_CJK_SET.has(unknown) && OPTIONAL_TERMS.has(unknown)), null);
+        unknown = '';
+      };
+      while (index < run.length) {
+        const term = knownCjkTermAt(run, index);
+        if (term) {
+          flushUnknown();
+          const group = GROUP_BY_TERM.get(term);
+          if (group) push(group, !OPTIONAL_TERMS.has(term), group);
+          else push([term], !OPTIONAL_TERMS.has(term), null);
+          index += term.length;
           continue;
         }
-        for (let i = 0; i < segment.length - 1; i += 1) terms.push(segment.slice(i, i + 2));
+        if (CJK_STOP_RE.test(run[index])) {
+          flushUnknown();
+          index += 1;
+          continue;
+        }
+        unknown += run[index];
+        index += 1;
       }
+      flushUnknown();
     }
   }
+
   // A query made only of function words would otherwise match everything.
-  if (!terms.length && !ascii.length && CJK_CHAR.test(normalizedQuery)) terms.push(normalizedQuery);
-  const need = terms.length <= 2 ? terms.length : Math.max(2, Math.ceil(terms.length * 0.5));
-  return { ascii, terms, need };
+  if (!concepts.length && CJK_CHAR.test(normalizedQuery)) {
+    concepts.push({ alternatives: [normalizedQuery], required: true, group: null });
+  }
+  return concepts;
 }
 
-function cjkCoverage(entry, terms) {
-  let matched = 0;
-  for (const term of terms) {
-    if (entry.allText.includes(term)) matched += 1;
+function fieldHas(text, alternative) {
+  return CJK_CHAR.test(alternative) ? text.includes(alternative) : asciiPattern(alternative).test(text);
+}
+
+function matchAlternative(entry, alternative) {
+  if (!alternative) return null;
+  if (!CJK_CHAR.test(alternative)) return asciiPattern(alternative).test(entry.allText) ? alternative : null;
+  if (alternative.length <= 2) return entry.allText.includes(alternative) ? alternative : null;
+  const bigrams = bigramsFor(alternative);
+  const need = Math.max(1, Math.ceil(bigrams.length / 2));
+  let hits = 0;
+  for (const bigram of bigrams) if (entry.allText.includes(bigram)) hits += 1;
+  return hits >= need ? alternative : null;
+}
+
+function alternativeWeight(entry, alternative) {
+  let weight = 0;
+  for (const [field, fieldWeight] of CONCEPT_FIELDS) {
+    if (fieldHas(entry.search[field], alternative)) weight = Math.max(weight, fieldWeight);
+  }
+  return weight;
+}
+
+function matchConcepts(entry, concepts) {
+  const matched = [];
+  for (const concept of concepts) {
+    let best = null;
+    let bestWeight = -1;
+    for (const alternative of concept.alternatives) {
+      if (!matchAlternative(entry, alternative)) continue;
+      const weight = alternativeWeight(entry, alternative);
+      if (weight > bestWeight) {
+        bestWeight = weight;
+        best = alternative;
+      }
+    }
+    if (best) {
+      matched.push({ alternative: best, weight: bestWeight });
+      continue;
+    }
+    if (concept.required) return null;
   }
   return matched;
 }
@@ -144,30 +322,25 @@ function sourceAttribution(record, details, sources) {
   };
 }
 
-function scoreRecord(entry, normalizedQuery, tokens) {
-  if (!normalizedQuery) return 0;
+const CONCEPT_FIELDS = [
+  ['title', 30],
+  ['tags', 20],
+  ['type', 15],
+  ['category', 15],
+  ['description', 10],
+  ['author', 8],
+  ['industry', 8],
+  ['prompt', 5],
+];
+
+function scoreMatched(entry, matched, normalizedQuery) {
+  let score = 0;
+  for (const { weight } of matched) score += weight;
 
   const title = entry.search.title;
-  const tags = entry.search.tags;
-  const type = entry.search.type;
-  const category = entry.search.category;
-  const description = entry.search.description;
-  const prompt = entry.search.prompt;
-
-  let score = 0;
   if (title === normalizedQuery) score += 200;
   else if (title.startsWith(normalizedQuery)) score += 120;
   else if (title.includes(normalizedQuery)) score += 80;
-
-  for (const token of tokens) {
-    if (title.includes(token)) score += 30;
-    if (tags.includes(token)) score += 20;
-    if (type.includes(token) || category.includes(token)) score += 15;
-    if (description.includes(token)) score += 10;
-    if (prompt.includes(token)) score += 5;
-  }
-
-  if (tokens.every((token) => entry.allText.includes(token))) score += 20;
   return score;
 }
 
@@ -328,8 +501,6 @@ export function createCatalog(options = {}) {
     if (query.length > 200) throw new Error('query must be 200 characters or fewer');
 
     const normalizedQuery = normalize(query);
-    const { ascii: asciiTokens, terms: cjkTerms, need: cjkNeed } = analyzeQuery(normalizedQuery);
-    const matchTokens = asciiTokens.concat(cjkTerms);
     const limit = Math.min(Math.max(Number(input.limit) || 10, 1), 50);
     const offset = Math.max(Number(input.offset) || 0, 0);
     const category = normalize(input.category);
@@ -345,21 +516,22 @@ export function createCatalog(options = {}) {
       if (requestedMedia && entry.mediaKind !== requestedMedia) return false;
       if (input.is_free === true && entry.record.is_free !== true) return false;
       if (input.is_free === false && entry.record.is_free === true) return false;
-      if (!normalizedQuery) return true;
-      if (!asciiTokens.every((token) => entry.allText.includes(token))) return false;
-      if (!cjkTerms.length) return true;
-      return cjkCoverage(entry, cjkTerms) >= cjkNeed;
+      return true;
     });
 
-    const scored = filtered.map((entry) => {
-      if (!normalizedQuery) return { entry, score: 0 };
-      let score = scoreRecord(entry, normalizedQuery, matchTokens);
-      if (cjkTerms.length) {
-        const matched = cjkCoverage(entry, cjkTerms);
-        score += Math.round(60 * (matched / cjkTerms.length)) + matched * 4;
+    let scored;
+    if (!normalizedQuery) {
+      scored = filtered.map((entry) => ({ entry, score: 0, tokens: [] }));
+    } else {
+      const concepts = analyzeQuery(normalizedQuery);
+      scored = [];
+      for (const entry of filtered) {
+        const matches = matchConcepts(entry, concepts);
+        if (!matches) continue;
+        const tokens = matches.map((match) => match.alternative);
+        scored.push({ entry, score: scoreMatched(entry, matches, normalizedQuery), tokens });
       }
-      return { entry, score };
-    });
+    }
 
     scored.sort((a, b) => {
       if (normalizedQuery && sort === 'relevance' && a.score !== b.score) return b.score - a.score;
@@ -369,10 +541,10 @@ export function createCatalog(options = {}) {
       return a.entry.order - b.entry.order;
     });
 
-    const items = scored.slice(offset, offset + limit).map(({ entry }) => {
+    const items = scored.slice(offset, offset + limit).map(({ entry, tokens }) => {
       const card = publicRecord(entry, { baseUrl });
       if (normalizedQuery) {
-        const snippet = snippetFor(entry, matchTokens);
+        const snippet = snippetFor(entry, tokens);
         if (snippet) card.match_snippet = snippet;
       }
       return card;
@@ -468,4 +640,4 @@ export function createCatalog(options = {}) {
   };
 }
 
-export { mediaKind, normalize };
+export { mediaKind, normalize, analyzeQuery };

@@ -9,7 +9,8 @@
   },
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "eval": "node eval/search-eval.js"
   },
   "dependencies": {
     "@modelcontextprotocol/node": "^2.1.2",

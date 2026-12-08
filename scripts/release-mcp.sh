@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Rebuild the catalogue data, run the MCP tests and redeploy the MCP container,
-# then verify that the running service serves exactly the catalogue in data/.
+# Rebuild the catalogue data, run the MCP tests and retrieval eval, redeploy
+# the MCP container, then verify that the running service serves exactly the
+# catalogue in data/.
 #
 # Usage:
 #   scripts/release-mcp.sh [--skip-build] [--skip-tests]
@@ -60,6 +61,8 @@ fi
 if [[ "$SKIP_TESTS" -eq 0 ]]; then
   echo "==> run MCP tests"
   (cd mcp && npm test --silent)
+  echo "==> check retrieval metrics"
+  (cd mcp && npm run eval --silent -- --check >/dev/null)
 fi
 
 echo "==> build and restart the MCP container"

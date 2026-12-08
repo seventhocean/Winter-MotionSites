@@ -19,6 +19,7 @@ node --test scripts/tests/*.test.js
 node scripts/stage-public.js                 # assemble the Pages artifact in public/
 cd mcp && npm ci && npm test                 # MCP data layer + in-process SDK tests
 cd mcp && PORT=3100 npm start                # host port 3000 is already taken by flec_blog
+cd mcp && npm run eval                       # retrieval quality (recall@10 / nDCG@10)
 ./scripts/release-mcp.sh                     # build data, test, redeploy + verify the MCP container
 ```
 
