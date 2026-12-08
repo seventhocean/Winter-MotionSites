@@ -41,6 +41,7 @@ const cardFields = {
   width: z.number().int().nullable(),
   height: z.number().int().nullable(),
   animated: z.boolean().nullable(),
+  created_at: z.string().nullable(),
   has_text: z.boolean(),
   tags: z.array(z.string()),
   author: z.string().nullable(),
@@ -60,9 +61,10 @@ const fullCardSchema = z.object({
   prompt_chars: z.number().int(),
   attribution: z
     .object({
-      source_id: z.string(),
+      source_id: z.string().nullable(),
       license: z.string().nullable(),
       usage: z.string().nullable(),
+      url: z.string().nullable(),
     })
     .nullable(),
 });

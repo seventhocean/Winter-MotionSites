@@ -52,7 +52,7 @@
     "Agency": 12,
     "Features Section": 17,
     "Components": 118,
-    "Footer Section": 11,
+    "Footer Section": 12,
     "Pricing Page": 23,
     "Mobile App": 13,
     "Transportation": 4,
@@ -68,7 +68,7 @@
     "Fintech": 5,
     "Education": 2,
     "Real Estate": 2,
-    "3D Website": 4,
+    "3D Website": 5,
     "404 Pages": 3,
     "Services": 2,
     "Forms & Contact": 13,
@@ -104,9 +104,7 @@
     "Onboarding": 7,
     "Auth & Login": 11,
     "Analytics": 1,
-    "Cybersecurity": 1,
-    "3D": 1,
-    "Footers": 1
+    "Cybersecurity": 1
   },
   "version": 2
 }

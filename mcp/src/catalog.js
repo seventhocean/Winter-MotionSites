@@ -123,14 +123,24 @@ function joinUrl(baseUrl, rel) {
   return base + '/' + String(rel).replace(/^\/+/, '');
 }
 
-function sourceAttribution(sourceId, sources) {
-  if (!sourceId) return null;
-  const source = sources.get(sourceId);
-  if (!source) return null;
+function sourceAttribution(record, details, sources) {
+  const sourceId = record.source_id || (details && details.source_id) || null;
+  const source = sourceId ? sources.get(sourceId) : null;
+  // data/catalog_sources.json is the curated, per-source licence; per-record
+  // values are a fallback only, because some of them say "NOASSERTION" or
+  // "byScrapedFromMotionsites" instead of naming a licence.
+  const recordLicense = details && details.source_license;
+  const cleanRecordLicense =
+    recordLicense && !['NOASSERTION', 'byScrapedFromMotionsites'].includes(recordLicense) ? recordLicense : null;
+  const license = (source && source.license) || cleanRecordLicense || recordLicense || null;
+  const usage = (source && source.usage) || null;
+  const url = (details && details.source_url) || null;
+  if (!sourceId && !license && !url) return null;
   return {
     source_id: sourceId,
-    license: source.license || null,
-    usage: source.usage || null,
+    license,
+    usage,
+    url,
   };
 }
 
@@ -186,14 +196,16 @@ function snippetFor(entry, tokens) {
 function publicRecord(entry, { baseUrl, includePrompt = false } = {}) {
   const record = entry.record;
   const media = entry.media || {};
+  const details = entry.details || {};
+  const tags = [...new Set([...asArray(record.tags), ...asArray(details.tags)])];
   const card = {
     id: record.id,
     title: record.title || record.id,
-    description: record.description || '',
+    description: record.description || details.description || '',
     category: record.category || '',
     type: record.type || '',
     source_kind: record.source_kind || 'motionsites',
-    source_id: record.source_id || null,
+    source_id: record.source_id || details.source_id || null,
     is_free: record.is_free === true,
     media_kind: entry.mediaKind,
     preview_url: joinUrl(baseUrl, record.local_rel),
@@ -202,10 +214,11 @@ function publicRecord(entry, { baseUrl, includePrompt = false } = {}) {
     width: Number.isFinite(media.width) ? media.width : null,
     height: Number.isFinite(media.height) ? media.height : null,
     animated: typeof media.animated === 'boolean' ? media.animated : null,
+    created_at: details.created_at || null,
     has_text: entry.prompt.trim().length > 0,
-    tags: asArray(record.tags),
-    author: record.author || null,
-    industry: record.industry || null,
+    tags,
+    author: record.author || details.author || null,
+    industry: record.industry || details.industry || null,
     tech_stack: asArray(record.tech_stack).length ? asArray(record.tech_stack) : null,
     recommended_ai: asArray(record.recommended_ai).length ? asArray(record.recommended_ai) : null,
   };
@@ -213,7 +226,7 @@ function publicRecord(entry, { baseUrl, includePrompt = false } = {}) {
   if (includePrompt) {
     card.prompt_text = entry.prompt;
     card.prompt_chars = entry.prompt.length;
-    card.attribution = sourceAttribution(record.source_id, entry.sources);
+    card.attribution = sourceAttribution(record, details, entry.sources);
   }
 
   return card;
@@ -233,6 +246,7 @@ export function createCatalog(options = {}) {
   const lite = readJson(path.join(dataDir, 'catalog-lite.json'));
   const textIndex = readJson(path.join(dataDir, 'catalog-text-index.json'));
   const mediaIndex = readJsonIfExists(path.join(dataDir, 'catalog-media.json')) || {};
+  const detailsIndex = readJsonIfExists(path.join(dataDir, 'catalog-details.json')) || {};
   const sourcesRaw = readJson(path.join(dataDir, 'catalog_sources.json'));
   const sources = new Map(
     (Array.isArray(sourcesRaw) ? sourcesRaw : [])
@@ -247,6 +261,8 @@ export function createCatalog(options = {}) {
   const hash = crypto.createHash('sha256');
   hash.update(JSON.stringify(meta));
   hash.update(JSON.stringify(textIndex));
+  hash.update(JSON.stringify(mediaIndex));
+  hash.update(JSON.stringify(detailsIndex));
 
   const entries = [];
   const byId = new Map();
@@ -264,15 +280,16 @@ export function createCatalog(options = {}) {
 
     hash.update(prompt);
 
-    const tags = asArray(record.tags);
+    const details = detailsIndex[record.id] || null;
+    const tags = [...new Set([...asArray(record.tags), ...asArray(details && details.tags)])];
     const search = {
       title: normalize(record.title),
-      description: normalize(record.description),
+      description: normalize(record.description || (details && details.description)),
       tags: normalize(tags.join(' ')),
       category: normalize(record.category),
       type: normalize(record.type),
-      author: normalize(record.author),
-      industry: normalize(record.industry),
+      author: normalize(record.author || (details && details.author)),
+      industry: normalize(record.industry || (details && details.industry)),
       tech: normalize(asArray(record.tech_stack).join(' ')),
       prompt: normalize(prompt),
     };
@@ -283,6 +300,7 @@ export function createCatalog(options = {}) {
       order,
       mediaKind: mediaKind(record),
       media: mediaIndex[record.id] || null,
+      details,
       sources,
       search,
       allText: [

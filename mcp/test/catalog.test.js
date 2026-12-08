@@ -100,6 +100,44 @@ test('unknown ids suggest near matches, gibberish suggests nothing', () => {
   assert.deepEqual(catalog.suggestCardIds('zzzzzz'), []);
 });
 
+test('taxonomy is canonical in stats and card output', () => {
+  const stats = catalog.getStats();
+  assert.equal(stats.types.Mobile, undefined);
+  assert.equal(stats.types.Blog, undefined);
+  assert.equal(stats.types.components, undefined);
+  assert.equal(stats.types.landing, undefined);
+  assert.ok(stats.types.mobile >= 20);
+  assert.ok(stats.types.component >= 90);
+  assert.equal(stats.categories.Footers, undefined);
+  assert.equal(stats.categories['3D'], undefined);
+  assert.ok(stats.categories['Footer Section'] >= 11);
+  assert.ok(stats.categories['3D Website'] >= 4);
+
+  assert.equal(catalog.getCard('innovation-summit').card.type, 'mobile');
+  assert.equal(catalog.getCard('blog-showcase').card.type, 'blog');
+  assert.equal(catalog.getCard('space-planet').card.category, '3D Website');
+  assert.equal(catalog.getCard('3d-collectible-hero').card.type, '3d-website');
+  assert.equal(catalog.getCard('zenith-footer').card.category, 'Footer Section');
+});
+
+test('details metadata enriches tags, authors and attribution', () => {
+  const synapse = catalog.getCard('community-superdesign-synapse').card;
+  assert.equal(synapse.author, 'Jason Zhou');
+  assert.equal(synapse.industry, 'General');
+  assert.ok(synapse.tags.includes('landing page'));
+  assert.equal(synapse.created_at, null);
+  assert.equal(synapse.attribution.source_id, 'superdesign-prompts');
+  assert.equal(synapse.attribution.license, 'MIT');
+  assert.match(synapse.attribution.url, /^https:\/\/github\.com\//);
+
+  const glass = catalog.getCard('liquid-glass-agency').card;
+  assert.match(glass.created_at, /^\d{4}-\d{2}-\d{2}T/);
+  assert.ok(glass.attribution.license);
+  assert.match(glass.attribution.url, /github\.com/);
+
+  assert.ok(catalog.searchCards({ query: 'Jason Zhou', limit: 1 }).total > 0);
+});
+
 test('unknown cards return null', () => {
   assert.equal(catalog.getCard('no-such-card'), null);
 });

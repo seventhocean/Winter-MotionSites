@@ -22,6 +22,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
 
+const { normalizeCategory, normalizeType } = require('./lib/category-utils');
+
 const ROOT = path.resolve(__dirname, '..');
 const DATA = path.join(ROOT, 'data');
 const BUILD_STAMP = '20261208v2';
@@ -86,6 +88,15 @@ for (const record of merged) {
 }
 if (dropped.length) {
   console.warn('[build] dropping ' + dropped.length + ' card(s) without preview or prompt body');
+}
+
+// ---- 2b. Canonical taxonomy ----
+// Both the site and the MCP server read catalog-meta.json, so the source spellings
+// are normalised once here: "Mobile"/"mobile" collapse, "Footers" becomes
+// "Footer Section", "3D" becomes "3D Website".
+for (const record of kept) {
+  record.category = normalizeCategory(record.category);
+  record.type = normalizeType(record.type);
 }
 
 // ---- 3. Sort ----

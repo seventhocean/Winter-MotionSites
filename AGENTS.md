@@ -102,7 +102,7 @@ cd mcp && PORT=3100 npm start                # host port 3000 is already taken b
 - `scripts/lib/catalog-utils.js` holds prompt extraction, hashing, asset detection, audit rules, and
   import helpers. `scripts/import-community.js` is exercised only by tests/fixtures.
 - `mcp/` is a separate ESM Node 20+ service using the v2 `@modelcontextprotocol/server` SDK.
-  `src/catalog.js` loads all 995 cards and prompt bodies at startup; `src/server-factory.js`
+  `src/catalog.js` loads all 995 cards, media metadata, per-record details and prompt bodies at startup; `src/server-factory.js`
   registers the three read-only tools/resources; `src/server.js` is the Streamable HTTP entrypoint.
   It reads `data/` directly (locally from the repo root, in Docker via `CATALOG_ROOT=/app`).
 - `archive/` and `sources/` are gitignored research/scratch directories, not build inputs.

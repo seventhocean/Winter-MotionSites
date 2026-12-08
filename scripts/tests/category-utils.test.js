@@ -2,8 +2,10 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
   NORMALIZE_MAP,
+  TYPE_ALIASES,
   normalizeCategory,
   normalizeRecordCategories,
+  normalizeType,
 } = require('../lib/category-utils');
 
 test('normalizeCategory collapses equivalent forms to a canonical label', () => {
@@ -106,6 +108,34 @@ test('normalizeRecordCategories preserves unrelated fields', () => {
   assert.equal(out[0].title, 'Foo');
   assert.equal(out[0].source_kind, 'motionsites');
   assert.equal(out[0].category, 'E-commerce');
+});
+
+test('normalizeCategory merges the footer and 3D aliases', () => {
+  assert.equal(normalizeCategory('Footers'), 'Footer Section');
+  assert.equal(normalizeCategory('footer'), 'Footer Section');
+  assert.equal(normalizeCategory('3D'), '3D Website');
+  assert.equal(normalizeCategory('3d website'), '3D Website');
+});
+
+test('normalizeType lowercases, slugs and merges known aliases', () => {
+  assert.equal(normalizeType('Mobile'), 'mobile');
+  assert.equal(normalizeType('mobile'), 'mobile');
+  assert.equal(normalizeType('Blog'), 'blog');
+  assert.equal(normalizeType('components'), 'component');
+  assert.equal(normalizeType('landing'), 'landing-page');
+  assert.equal(normalizeType('3D Website'), '3d-website');
+  assert.equal(normalizeType('  HERO  '), 'hero');
+  assert.equal(normalizeType('Some New Type'), 'some-new-type');
+  assert.equal(normalizeType(''), '');
+  assert.equal(normalizeType(null), '');
+  assert.equal(normalizeType(undefined), '');
+});
+
+test('TYPE_ALIASES is frozen and maps to itself idempotently', () => {
+  assert.equal(Object.isFrozen(TYPE_ALIASES), true);
+  for (const value of Object.values(TYPE_ALIASES)) {
+    assert.equal(normalizeType(value), value);
+  }
 });
 
 test('normalizeCategory handles non-string inputs without crashing', () => {

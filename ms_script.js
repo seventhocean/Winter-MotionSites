@@ -300,7 +300,8 @@ const TYPE_LABELS = {
   'stats': ['Stats', '数据'],
   'calendar': ['Calendar', '日历'],
   'ai-chat': ['AI Chat', 'AI 对话'],
-  '3d website': ['3D', '3D']
+  '3d website': ['3D', '3D'],
+  '3d-website': ['3D', '3D']
 };
 const normType = (v) => String(v || '').trim().toLowerCase();
 const typeLabel = (key) => {

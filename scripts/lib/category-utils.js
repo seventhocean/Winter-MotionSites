@@ -1,4 +1,4 @@
-// Category normalization for the MotionSites catalog.
+// Category and type normalization for the MotionSites catalog.
 const fs2 = require('node:fs');
 const path2 = require('node:path');
 
@@ -115,6 +115,8 @@ const NORMALIZE_MAP = Object.freeze({
   'app': 'Mobile App',
   'statistics app': 'Mobile App',
   '3d website': '3D Website',
+  '3d': '3D Website',
+  'footers': 'Footer Section',
   'dashboard': 'Dashboards',
   'dashboards': 'Dashboards',
   'dashboard demo': 'Dashboards',
@@ -190,6 +192,23 @@ function normalizeRecordCategories(records) {
   });
 }
 
+// Types are slugs, but the sources mix casing ("Mobile"/"mobile") and a few
+// synonyms. Canonicalising them keeps filters, stats and badges aligned.
+const TYPE_ALIASES = Object.freeze({
+  'mobile': 'mobile',
+  'blog': 'blog',
+  'components': 'component',
+  'landing': 'landing-page',
+  '3d website': '3d-website'
+});
+
+function normalizeType(input) {
+  if (input == null) return '';
+  const key = String(input).trim().toLowerCase().replace(/\s+/g, ' ');
+  if (!key) return '';
+  return TYPE_ALIASES[key] || key.replace(/\s+/g, '-');
+}
+
 function applyCategoryNormalization(opts) {
   const root = opts && opts.root;
   if (!root) throw new Error('applyCategoryNormalization: root required');
@@ -211,7 +230,9 @@ function applyCategoryNormalization(opts) {
 
 module.exports = {
   NORMALIZE_MAP: NORMALIZE_MAP,
+  TYPE_ALIASES: TYPE_ALIASES,
   applyCategoryNormalization: applyCategoryNormalization,
   normalizeCategory: normalizeCategory,
-  normalizeRecordCategories: normalizeRecordCategories
+  normalizeRecordCategories: normalizeRecordCategories,
+  normalizeType: normalizeType
 };
