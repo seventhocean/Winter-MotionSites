@@ -26,7 +26,7 @@ async function withClient(run) {
   }
 }
 
-test('tools/list exposes the three read-only tools', async () => {
+test('tools/list exposes the three read-only tools with output schemas', async () => {
   await withClient(async (client) => {
     const { tools } = await client.listTools();
     assert.deepEqual(tools.map((tool) => tool.name).sort(), [
@@ -35,6 +35,7 @@ test('tools/list exposes the three read-only tools', async () => {
       'search_cards',
     ]);
     assert.ok(tools.every((tool) => tool.annotations?.readOnlyHint === true));
+    assert.ok(tools.every((tool) => tool.outputSchema && tool.outputSchema.type === 'object'));
   });
 });
 
@@ -47,6 +48,8 @@ test('search_cards and get_card are callable over MCP', async () => {
     assert.notEqual(search.isError, true);
     const payload = JSON.parse(search.content[0].text);
     assert.equal(payload.items.length, 1);
+    assert.equal(search.structuredContent.items[0].id, payload.items[0].id);
+    assert.ok(search.content.some((block) => block.type === 'resource_link'));
 
     const card = await client.callTool({
       name: 'get_card',
@@ -56,17 +59,22 @@ test('search_cards and get_card are callable over MCP', async () => {
     const cardPayload = JSON.parse(card.content[0].text);
     assert.equal(cardPayload.card.id, payload.items[0].id);
     assert.ok(cardPayload.card.prompt_text.length > 0);
+    assert.equal(card.structuredContent.card.id, payload.items[0].id);
+    assert.ok(card.content.filter((block) => block.type === 'resource_link').length >= 1);
   });
 });
 
-test('unknown card IDs return an MCP tool error', async () => {
+test('unknown card IDs return a structured error with suggestions', async () => {
   await withClient(async (client) => {
     const result = await client.callTool({
       name: 'get_card',
-      arguments: { id: 'no-such-card' },
+      arguments: { id: 'dreamcore-landin' },
     });
     assert.equal(result.isError, true);
     assert.match(result.content[0].text, /CARD_NOT_FOUND/);
+    assert.match(result.content[0].text, /Did you mean: dreamcore-landing/);
+    assert.equal(result._meta?.['motionsites/error']?.code, 'CARD_NOT_FOUND');
+    assert.ok(result._meta['motionsites/error'].suggestions.includes('dreamcore-landing'));
   });
 });
 

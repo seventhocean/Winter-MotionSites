@@ -78,6 +78,28 @@ test('getCard returns the full prompt and an absolute preview URL', () => {
   assert.equal(result.card.has_text, true);
 });
 
+test('cards expose preview dimensions, animation and a thumbnail URL', () => {
+  const animated = catalog.getCard('nova-space-landing').card;
+  assert.equal(animated.media_kind, 'image');
+  assert.ok(animated.width > 0 && animated.height > 0);
+  assert.equal(animated.animated, true);
+  assert.match(animated.thumb_url, /^https:\/\/wintertool\.bond\/assets\/thumbs\/nova-space-landing\.webp$/);
+
+  const still = catalog.getCard('dreamcore-landing').card;
+  assert.equal(still.animated, null);
+  assert.ok(still.width > 0 && still.height > 0);
+
+  const video = catalog.getCard('financial-suite').card;
+  assert.equal(video.media_kind, 'video');
+  assert.ok(video.width > 0 && video.height > 0);
+  assert.equal(video.thumb_url, null);
+});
+
+test('unknown ids suggest near matches, gibberish suggests nothing', () => {
+  assert.equal(catalog.suggestCardIds('dreamcore-landin')[0], 'dreamcore-landing');
+  assert.deepEqual(catalog.suggestCardIds('zzzzzz'), []);
+});
+
 test('unknown cards return null', () => {
   assert.equal(catalog.getCard('no-such-card'), null);
 });

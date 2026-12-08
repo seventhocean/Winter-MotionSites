@@ -13,12 +13,48 @@ function readJson(file) {
   return JSON.parse(text);
 }
 
+// Older checkouts (and the static site) do not have the media index yet, so a
+// missing file must not stop the MCP server from loading the catalogue.
+function readJsonIfExists(file) {
+  return fs.existsSync(file) ? readJson(file) : null;
+}
+
 function normalize(value) {
   return String(value ?? '')
     .normalize('NFKC')
     .toLowerCase()
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+// Bounded Levenshtein: rows that already exceed the cutoff cannot recover, so the
+// scan stops early. Only used for "did you mean" hints on unknown card IDs.
+function editDistance(a, b, cutoff) {
+  if (Math.abs(a.length - b.length) > cutoff) return cutoff + 1;
+  let prev = new Array(b.length + 1);
+  let curr = new Array(b.length + 1);
+  for (let j = 0; j <= b.length; j += 1) prev[j] = j;
+  for (let i = 1; i <= a.length; i += 1) {
+    curr[0] = i;
+    let rowMin = curr[0];
+    for (let j = 1; j <= b.length; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+      if (curr[j] < rowMin) rowMin = curr[j];
+    }
+    if (rowMin > cutoff) return cutoff + 1;
+    const swap = prev;
+    prev = curr;
+    curr = swap;
+  }
+  return prev[b.length];
+}
+
+function commonPrefixLength(a, b) {
+  const max = Math.min(a.length, b.length);
+  let i = 0;
+  while (i < max && a[i] === b[i]) i += 1;
+  return i;
 }
 
 const CJK_CHAR = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/;
@@ -149,6 +185,7 @@ function snippetFor(entry, tokens) {
 
 function publicRecord(entry, { baseUrl, includePrompt = false } = {}) {
   const record = entry.record;
+  const media = entry.media || {};
   const card = {
     id: record.id,
     title: record.title || record.id,
@@ -161,6 +198,10 @@ function publicRecord(entry, { baseUrl, includePrompt = false } = {}) {
     media_kind: entry.mediaKind,
     preview_url: joinUrl(baseUrl, record.local_rel),
     poster_url: joinUrl(baseUrl, record.poster_rel),
+    thumb_url: media.thumb ? joinUrl(baseUrl, media.thumb) : null,
+    width: Number.isFinite(media.width) ? media.width : null,
+    height: Number.isFinite(media.height) ? media.height : null,
+    animated: typeof media.animated === 'boolean' ? media.animated : null,
     has_text: entry.prompt.trim().length > 0,
     tags: asArray(record.tags),
     author: record.author || null,
@@ -191,6 +232,7 @@ export function createCatalog(options = {}) {
 
   const lite = readJson(path.join(dataDir, 'catalog-lite.json'));
   const textIndex = readJson(path.join(dataDir, 'catalog-text-index.json'));
+  const mediaIndex = readJsonIfExists(path.join(dataDir, 'catalog-media.json')) || {};
   const sourcesRaw = readJson(path.join(dataDir, 'catalog_sources.json'));
   const sources = new Map(
     (Array.isArray(sourcesRaw) ? sourcesRaw : [])
@@ -240,6 +282,7 @@ export function createCatalog(options = {}) {
       prompt,
       order,
       mediaKind: mediaKind(record),
+      media: mediaIndex[record.id] || null,
       sources,
       search,
       allText: [
@@ -337,6 +380,28 @@ export function createCatalog(options = {}) {
     };
   }
 
+  // Cheap "did you mean" for CARD_NOT_FOUND: near-miss IDs first, then IDs that
+  // share a long prefix. 995 entries make a linear scan the cheapest option.
+  function suggestCardIds(id, limit = 3) {
+    const target = normalize(id);
+    if (!target) return [];
+    const threshold = Math.max(2, Math.ceil(target.length * 0.4));
+    const scored = [];
+    for (const [cardId, entry] of byId) {
+      const candidate = normalize(cardId);
+      let score = editDistance(target, candidate, threshold + 2);
+      if (score > threshold) {
+        if (commonPrefixLength(target, candidate) < 6) continue;
+        score = threshold;
+      }
+      scored.push({ cardId, score, order: entry.order });
+    }
+    return scored
+      .sort((a, b) => a.score - b.score || a.order - b.order)
+      .slice(0, limit)
+      .map((item) => item.cardId);
+  }
+
   function getStats() {
     const categories = {};
     const types = {};
@@ -381,6 +446,7 @@ export function createCatalog(options = {}) {
     searchCards,
     getCard,
     getStats,
+    suggestCardIds,
   };
 }
 

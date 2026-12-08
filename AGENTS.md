@@ -43,8 +43,8 @@ cd mcp && PORT=3100 npm start                # host port 3000 is already taken b
   (prompt bodies), and `data/catalog_sources.json` (allowed community `source_id` values). A card is
   two records sharing the same `id`, plus a preview in `assets/previews/` or `assets/community/`.
 - Generated and committed — **never hand-edit**: `index.html`, `data/catalog-lite.json`,
-  `data/catalog-meta.json`, `data/catalog-text-index.json`, `data/*.json.gz`,
-  `data/catalog-text/*.txt`.
+  `data/catalog-meta.json`, `data/catalog-media.json`, `data/catalog-text-index.json`,
+  `data/*.json.gz`, `data/catalog-text/*.txt`.
 - `ms_template.html` is the HTML/CSS shell; `ms_script.js` is hand-written client JS. After changing
   either or any source record, run `build.js` and commit the regenerated `index.html`/data files.
 - `BUILD_STAMP` is duplicated in three places: `scripts/build.js` and two literals in

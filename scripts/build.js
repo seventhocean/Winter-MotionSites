@@ -9,6 +9,7 @@
 // Outputs:
 //   data/catalog-lite.json           counters, top categories, per-category counts
 //   data/catalog-meta.json           one record per card
+//   data/catalog-media.json          preview size/animation + thumbnail path, by id
 //   data/catalog-text-index.json     id -> per-card text path
 //   data/catalog-text/<id>.txt       one file per card body
 //   index.html                       template + counters + versioned script tag
@@ -140,7 +141,144 @@ const lite = {
   version: 2,
 };
 
-// ---- 5. Write data ----
+// ---- 5. Media metadata ----
+// The MCP image ships data/ only, never assets/, so preview dimensions, the
+// animated flag and the thumbnail path are resolved here at build time.
+const MAX_HEAD_BYTES = 256 * 1024;
+
+function readHead(abs, bytes) {
+  const fd = fs.openSync(abs, 'r');
+  try {
+    const buf = Buffer.alloc(bytes);
+    return buf.subarray(0, fs.readSync(fd, buf, 0, bytes, 0));
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function webpSize(buf) {
+  if (buf.length < 12 || buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') return null;
+  let p = 12;
+  while (p + 8 <= buf.length) {
+    const fourcc = buf.toString('ascii', p, p + 4);
+    const size = buf.readUInt32LE(p + 4);
+    const data = p + 8;
+    if (fourcc === 'VP8X' && data + 10 <= buf.length) {
+      return {
+        width: 1 + buf.readUIntLE(data + 4, 3),
+        height: 1 + buf.readUIntLE(data + 7, 3),
+        animated: (buf[data] & 0x02) !== 0,
+      };
+    }
+    if (fourcc === 'VP8 ' && data + 10 <= buf.length) {
+      return {
+        width: buf.readUInt16LE(data + 6) & 0x3fff,
+        height: buf.readUInt16LE(data + 8) & 0x3fff,
+        animated: false,
+      };
+    }
+    if (fourcc === 'VP8L' && data + 5 <= buf.length && buf[data] === 0x2f) {
+      const bits = buf.readUInt32LE(data + 1);
+      return {
+        width: (bits & 0x3fff) + 1,
+        height: ((bits >> 14) & 0x3fff) + 1,
+        animated: false,
+      };
+    }
+    p = data + size + (size & 1);
+  }
+  return null;
+}
+
+function imageSize(buf) {
+  if (webpSize(buf)) return webpSize(buf);
+  if (buf.length >= 24 && buf.readUInt32BE(0) === 0x89504e47) {
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), animated: false };
+  }
+  if (buf.length >= 10 && buf.toString('ascii', 0, 3) === 'GIF') {
+    return { width: buf.readUInt16LE(6), height: buf.readUInt16LE(8), animated: false };
+  }
+  if (buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+    let p = 2;
+    while (p + 9 < buf.length) {
+      if (buf[p] !== 0xff) { p += 1; continue; }
+      const marker = buf[p + 1];
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        return { width: buf.readUInt16BE(p + 7), height: buf.readUInt16BE(p + 5), animated: false };
+      }
+      if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) { p += 2; continue; }
+      p += 2 + buf.readUInt16BE(p + 2);
+    }
+  }
+  return null;
+}
+
+function boxList(buf, start, end) {
+  const boxes = [];
+  let p = start;
+  while (p + 8 <= end) {
+    let size = buf.readUInt32BE(p);
+    const type = buf.toString('ascii', p + 4, p + 8);
+    if (size === 1 && p + 16 <= end) size = Number(buf.readBigUInt64BE(p + 8));
+    if (size < 8 || p + size > end) break;
+    boxes.push({ start: p, size, type });
+    p += size;
+  }
+  return boxes;
+}
+
+// Read the visual track's display size from ftyp/moov/trak/tkhd. Audio tracks have
+// a zero width, so the first tkhd with non-zero dimensions wins.
+function mp4Size(buf) {
+  for (const moov of boxList(buf, 0, buf.length).filter((box) => box.type === 'moov')) {
+    for (const trak of boxList(buf, moov.start + 8, moov.start + moov.size).filter((box) => box.type === 'trak')) {
+      for (const tkhd of boxList(buf, trak.start + 8, trak.start + trak.size).filter((box) => box.type === 'tkhd')) {
+        const version = buf[tkhd.start + 8];
+        const offset = tkhd.start + 8 + (version === 0 ? 76 : 88);
+        if (offset + 8 > buf.length) continue;
+        const width = Math.round(buf.readUInt32BE(offset) / 65536);
+        const height = Math.round(buf.readUInt32BE(offset + 4) / 65536);
+        if (width > 0 && height > 0) return { width, height };
+      }
+    }
+  }
+  return null;
+}
+
+function sanitizeId(id) {
+  return id.replace(/[^A-Za-z0-9._-]/g, '_');
+}
+
+const thumbsDir = path.join(ROOT, 'assets', 'thumbs');
+const thumbFiles = new Set(fs.existsSync(thumbsDir) ? fs.readdirSync(thumbsDir) : []);
+const media = {};
+let sized = 0;
+let thumbed = 0;
+for (const record of meta) {
+  const rel = record.local_rel || record.poster_rel;
+  const abs = path.join(ROOT, rel);
+  const kind = previewKind(record);
+  const info = {};
+  try {
+    const size = kind === 'mp4' ? mp4Size(fs.readFileSync(abs)) : imageSize(readHead(abs, MAX_HEAD_BYTES));
+    if (size) {
+      info.width = size.width;
+      info.height = size.height;
+      if (size.animated) info.animated = true;
+      sized += 1;
+    }
+  } catch {
+    // An unreadable header must not fail the build; the card is still publishable.
+  }
+  const thumb = sanitizeId(record.id) + '.webp';
+  if (thumbFiles.has(thumb)) {
+    info.thumb = 'assets/thumbs/' + thumb;
+    thumbed += 1;
+  }
+  if (Object.keys(info).length) media[record.id] = info;
+}
+
+// ---- 6. Write data ----
 const kb = (n) => (n / 1024).toFixed(1);
 console.log(
   'Records=' + meta.length +
@@ -153,6 +291,7 @@ console.log(
 );
 console.log('catalog-lite.json ' + kb(writeJson('catalog-lite', lite)) + ' KB');
 console.log('catalog-meta.json ' + kb(writeJson('catalog-meta', meta)) + ' KB');
+console.log('catalog-media.json ' + kb(writeJson('catalog-media', media)) + ' KB (sized=' + sized + ' thumbs=' + thumbed + ')');
 
 const txtDir = path.join(DATA, 'catalog-text');
 fs.mkdirSync(txtDir, { recursive: true });
@@ -172,7 +311,7 @@ for (const file of fs.readdirSync(txtDir)) {
 }
 console.log('catalog-text/ ' + Object.keys(txtIndex).length + ' files' + (pruned ? ' (pruned ' + pruned + ')' : ''));
 
-// ---- 6. index.html from the template ----
+// ---- 7. index.html from the template ----
 let html = readNoBom(path.join(ROOT, 'ms_template.html'));
 const replacements = {
   '${enriched.length}': String(meta.length),
@@ -187,7 +326,7 @@ for (const [needle, value] of Object.entries(replacements)) html = html.split(ne
 fs.writeFileSync(path.join(ROOT, 'index.html'), html, 'utf8');
 console.log('index.html ' + kb(Buffer.byteLength(html)) + ' KB  (stamp ' + BUILD_STAMP + ')');
 
-// ---- 7. Assertions ----
+// ---- 8. Assertions ----
 const problems = [];
 if (images + videos + concepts !== meta.length) problems.push('media counters do not add up');
 if (topCategories.reduce((sum, c) => sum + c.n, 0) > meta.length) problems.push('category counts overflow');

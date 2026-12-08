@@ -1,0 +1,4900 @@
+{
+  "3": {
+    "width": 640,
+    "height": 454,
+    "animated": true,
+    "thumb": "assets/thumbs/3.webp"
+  },
+  "4": {
+    "width": 640,
+    "height": 447,
+    "animated": true,
+    "thumb": "assets/thumbs/4.webp"
+  },
+  "5": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/5.webp"
+  },
+  "6": {
+    "width": 640,
+    "height": 446,
+    "animated": true,
+    "thumb": "assets/thumbs/6.webp"
+  },
+  "7": {
+    "width": 640,
+    "height": 482,
+    "animated": true,
+    "thumb": "assets/thumbs/7.webp"
+  },
+  "10": {
+    "width": 640,
+    "height": 450,
+    "animated": true,
+    "thumb": "assets/thumbs/10.webp"
+  },
+  "15": {
+    "width": 640,
+    "height": 434,
+    "animated": true,
+    "thumb": "assets/thumbs/15.webp"
+  },
+  "18": {
+    "width": 640,
+    "height": 509,
+    "animated": true,
+    "thumb": "assets/thumbs/18.webp"
+  },
+  "404": {
+    "width": 1986,
+    "height": 1446,
+    "thumb": "assets/thumbs/404.webp"
+  },
+  "dreamcore-landing": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/dreamcore-landing.webp"
+  },
+  "bold-studio": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/bold-studio.webp"
+  },
+  "interactive-discovery": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/interactive-discovery.webp"
+  },
+  "prisma-landing": {
+    "width": 1280,
+    "height": 2288,
+    "thumb": "assets/thumbs/prisma-landing.webp"
+  },
+  "3d-jack-portfolio-hero": {
+    "width": 480,
+    "height": 352
+  },
+  "art-landing": {
+    "width": 480,
+    "height": 354
+  },
+  "aetheris-voyage-hero": {
+    "width": 1280,
+    "height": 964,
+    "thumb": "assets/thumbs/aetheris-voyage-hero.webp"
+  },
+  "codercrest-hero": {
+    "width": 1280,
+    "height": 948,
+    "thumb": "assets/thumbs/codercrest-hero.webp"
+  },
+  "urban-jungle-hero": {
+    "width": 480,
+    "height": 356
+  },
+  "reveal-hero": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/reveal-hero.webp"
+  },
+  "modern-agency": {
+    "width": 364,
+    "height": 640,
+    "thumb": "assets/thumbs/modern-agency.webp"
+  },
+  "liquid-glass-agency": {
+    "width": 480,
+    "height": 358
+  },
+  "luxury-editorial-ecommerce-design": {
+    "width": 366,
+    "height": 640,
+    "thumb": "assets/thumbs/luxury-editorial-ecommerce-design.webp"
+  },
+  "asme-hero": {
+    "width": 480,
+    "height": 268
+  },
+  "portfolio-cosmic-hero": {
+    "width": 640,
+    "height": 450,
+    "animated": true,
+    "thumb": "assets/thumbs/portfolio-cosmic-hero.webp"
+  },
+  "max-reed-portfolio": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/max-reed-portfolio.webp"
+  },
+  "mindloop-landing": {
+    "width": 480,
+    "height": 376
+  },
+  "ember-dsgn-hero": {
+    "width": 640,
+    "height": 464,
+    "thumb": "assets/thumbs/ember-dsgn-hero.webp"
+  },
+  "vortex-studio-hero": {
+    "width": 604,
+    "height": 476,
+    "animated": true,
+    "thumb": "assets/thumbs/vortex-studio-hero.webp"
+  },
+  "codenest-hero": {
+    "width": 640,
+    "height": 461,
+    "animated": true,
+    "thumb": "assets/thumbs/codenest-hero.webp"
+  },
+  "nike-premium-landing": {
+    "width": 640,
+    "height": 470,
+    "animated": true,
+    "thumb": "assets/thumbs/nike-premium-landing.webp"
+  },
+  "solar-energy-hero": {
+    "width": 640,
+    "height": 464,
+    "thumb": "assets/thumbs/solar-energy-hero.webp"
+  },
+  "sentinel-ai-hero": {
+    "width": 640,
+    "height": 475,
+    "animated": true,
+    "thumb": "assets/thumbs/sentinel-ai-hero.webp"
+  },
+  "shamoni-hero": {
+    "width": 640,
+    "height": 473,
+    "animated": true,
+    "thumb": "assets/thumbs/shamoni-hero.webp"
+  },
+  "glow-features": {
+    "width": 1280,
+    "height": 951,
+    "thumb": "assets/thumbs/glow-features.webp"
+  },
+  "halo-usd-landing": {
+    "width": 1280,
+    "height": 2236,
+    "thumb": "assets/thumbs/halo-usd-landing.webp"
+  },
+  "ai-designer-agency": {
+    "width": 480,
+    "height": 480
+  },
+  "convix-software-hero": {
+    "width": 1280,
+    "height": 924,
+    "thumb": "assets/thumbs/convix-software-hero.webp"
+  },
+  "digitwist-hero": {
+    "width": 640,
+    "height": 445,
+    "animated": true,
+    "thumb": "assets/thumbs/digitwist-hero.webp"
+  },
+  "dot-hero": {
+    "width": 1280,
+    "height": 940,
+    "thumb": "assets/thumbs/dot-hero.webp"
+  },
+  "price-calculator": {
+    "width": 640,
+    "height": 518,
+    "animated": true,
+    "thumb": "assets/thumbs/price-calculator.webp"
+  },
+  "yacht-club-hero": {
+    "width": 640,
+    "height": 463,
+    "animated": true,
+    "thumb": "assets/thumbs/yacht-club-hero.webp"
+  },
+  "social-media-posts-hero": {
+    "width": 640,
+    "height": 529,
+    "animated": true,
+    "thumb": "assets/thumbs/social-media-posts-hero.webp"
+  },
+  "orbit-engineers": {
+    "width": 480,
+    "height": 268
+  },
+  "vize-footer": {
+    "width": 1280,
+    "height": 940,
+    "thumb": "assets/thumbs/vize-footer.webp"
+  },
+  "ecovolta-v2-hero": {
+    "width": 640,
+    "height": 482,
+    "animated": true,
+    "thumb": "assets/thumbs/ecovolta-v2-hero.webp"
+  },
+  "3d-studio-pricing": {
+    "width": 480,
+    "height": 352
+  },
+  "adhd-planner": {
+    "width": 480,
+    "height": 356
+  },
+  "ai-driving-assistant": {
+    "width": 480,
+    "height": 354
+  },
+  "ai-interface": {
+    "width": 480,
+    "height": 352
+  },
+  "ai-meeting-notes": {
+    "width": 480,
+    "height": 352
+  },
+  "ai-workflow-agents": {
+    "width": 480,
+    "height": 358
+  },
+  "cargo-group": {
+    "width": 480,
+    "height": 352
+  },
+  "cargox-mobile": {
+    "width": 480,
+    "height": 362
+  },
+  "celestial-renewal": {
+    "width": 480,
+    "height": 354
+  },
+  "church-community": {
+    "width": 480,
+    "height": 358
+  },
+  "cleantech": {
+    "width": 480,
+    "height": 356
+  },
+  "coffee-rewards": {
+    "width": 480,
+    "height": 350
+  },
+  "cosmos-interface": {
+    "width": 480,
+    "height": 346
+  },
+  "cozypaws": {
+    "width": 480,
+    "height": 356
+  },
+  "cross-border": {
+    "width": 480,
+    "height": 360
+  },
+  "f1-racing-hub": {
+    "width": 480,
+    "height": 352
+  },
+  "financial-suite": {
+    "width": 480,
+    "height": 352
+  },
+  "innovation-lab": {
+    "width": 480,
+    "height": 354
+  },
+  "innovation-studio": {
+    "width": 480,
+    "height": 356
+  },
+  "innovation-summit": {
+    "width": 480,
+    "height": 352
+  },
+  "integration-saas": {
+    "width": 480,
+    "height": 352
+  },
+  "lead-funnel": {
+    "width": 480,
+    "height": 354
+  },
+  "luxury-escapes": {
+    "width": 480,
+    "height": 354
+  },
+  "mind-body-healing": {
+    "width": 480,
+    "height": 352
+  },
+  "mood-tracker": {
+    "width": 480,
+    "height": 354
+  },
+  "movie-premiere": {
+    "width": 480,
+    "height": 352
+  },
+  "outdoor-apparel": {
+    "width": 480,
+    "height": 358
+  },
+  "oyla": {
+    "width": 480,
+    "height": 356
+  },
+  "pet-products": {
+    "width": 480,
+    "height": 358
+  },
+  "place-saver": {
+    "width": 480,
+    "height": 352
+  },
+  "product-studio": {
+    "width": 480,
+    "height": 352
+  },
+  "prompt-hero": {
+    "width": 480,
+    "height": 352
+  },
+  "remit-race": {
+    "width": 480,
+    "height": 352
+  },
+  "skills-lea": {
+    "width": 480,
+    "height": 336
+  },
+  "sky-estate": {
+    "width": 480,
+    "height": 352
+  },
+  "stillmind": {
+    "width": 480,
+    "height": 352
+  },
+  "subscription-agency": {
+    "width": 480,
+    "height": 352
+  },
+  "supplement-shop": {
+    "width": 480,
+    "height": 352
+  },
+  "tech-forward": {
+    "width": 480,
+    "height": 354
+  },
+  "travel-explorer": {
+    "width": 480,
+    "height": 352
+  },
+  "travel-journal": {
+    "width": 480,
+    "height": 352
+  },
+  "vision-reveal": {
+    "width": 480,
+    "height": 356
+  },
+  "wellbeing-os": {
+    "width": 480,
+    "height": 356
+  },
+  "wellness-companion": {
+    "width": 480,
+    "height": 360
+  },
+  "wellness-device": {
+    "width": 480,
+    "height": 356
+  },
+  "3d-collectible-hero": {
+    "width": 480,
+    "height": 352,
+    "thumb": "assets/thumbs/3d-collectible-hero.webp"
+  },
+  "3d-story": {
+    "width": 480,
+    "height": 356,
+    "thumb": "assets/thumbs/3d-story.webp"
+  },
+  "404-planet": {
+    "width": 480,
+    "height": 352,
+    "thumb": "assets/thumbs/404-planet.webp"
+  },
+  "aerocore": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/aerocore.webp"
+  },
+  "agency-services": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/agency-services.webp"
+  },
+  "ai-automation": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/ai-automation.webp"
+  },
+  "ai-workflow": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/ai-workflow.webp"
+  },
+  "animated-cards": {
+    "width": 640,
+    "height": 464,
+    "thumb": "assets/thumbs/animated-cards.webp"
+  },
+  "apex-program-accordion": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/apex-program-accordion.webp"
+  },
+  "apex-pulse": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/apex-pulse.webp"
+  },
+  "arceage-contact-us": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/arceage-contact-us.webp"
+  },
+  "arceage-services": {
+    "width": 640,
+    "height": 466,
+    "thumb": "assets/thumbs/arceage-services.webp"
+  },
+  "arceage-stats": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/arceage-stats.webp"
+  },
+  "arceage-testimonial": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/arceage-testimonial.webp"
+  },
+  "audio-showcase": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/audio-showcase.webp"
+  },
+  "auramail": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/auramail.webp"
+  },
+  "aurora-onboard": {
+    "width": 1850,
+    "height": 1352,
+    "thumb": "assets/thumbs/aurora-onboard.webp"
+  },
+  "axion-about": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/axion-about.webp"
+  },
+  "beauty-categories": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/beauty-categories.webp"
+  },
+  "beauty-products": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/beauty-products.webp"
+  },
+  "bento-grid-stats": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/bento-grid-stats.webp"
+  },
+  "bio-active": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/bio-active.webp"
+  },
+  "bio-age-dashboard": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/bio-age-dashboard.webp"
+  },
+  "bio-digital": {
+    "width": 640,
+    "height": 466,
+    "thumb": "assets/thumbs/bio-digital.webp"
+  },
+  "bl": {
+    "width": 640,
+    "height": 478,
+    "thumb": "assets/thumbs/bl.webp"
+  },
+  "blog-showcase": {
+    "width": 640,
+    "height": 478,
+    "thumb": "assets/thumbs/blog-showcase.webp"
+  },
+  "book-hero": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/book-hero.webp"
+  },
+  "bookedup": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/bookedup.webp"
+  },
+  "botanical-shadow-about": {
+    "width": 640,
+    "height": 478,
+    "thumb": "assets/thumbs/botanical-shadow-about.webp"
+  },
+  "build-with-us": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/build-with-us.webp"
+  },
+  "cinematic-brand": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/cinematic-brand.webp"
+  },
+  "cinematic-landing-page": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/cinematic-landing-page.webp"
+  },
+  "cognitra-feature": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/cognitra-feature.webp"
+  },
+  "cognitra-offer": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/cognitra-offer.webp"
+  },
+  "contact-cybernetic": {
+    "width": 640,
+    "height": 458,
+    "thumb": "assets/thumbs/contact-cybernetic.webp"
+  },
+  "conversion": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/conversion.webp"
+  },
+  "cosmic": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/cosmic.webp"
+  },
+  "creative-agency": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/creative-agency.webp"
+  },
+  "creative-portfolio": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/creative-portfolio.webp"
+  },
+  "creative-studio": {
+    "width": 640,
+    "height": 462,
+    "thumb": "assets/thumbs/creative-studio.webp"
+  },
+  "cursor-follow": {
+    "width": 640,
+    "height": 464,
+    "thumb": "assets/thumbs/cursor-follow.webp"
+  },
+  "cyberpunk-reveal": {
+    "width": 640,
+    "height": 476,
+    "thumb": "assets/thumbs/cyberpunk-reveal.webp"
+  },
+  "cybersecurity-hero": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/cybersecurity-hero.webp"
+  },
+  "cybersecurity-hero-v2": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/cybersecurity-hero-v2.webp"
+  },
+  "daisy-sweet": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/daisy-sweet.webp"
+  },
+  "daisy-wild": {
+    "width": 640,
+    "height": 476,
+    "thumb": "assets/thumbs/daisy-wild.webp"
+  },
+  "dashboard": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/dashboard.webp"
+  },
+  "digital-experiences": {
+    "width": 640,
+    "height": 458,
+    "thumb": "assets/thumbs/digital-experiences.webp"
+  },
+  "eco-intelligence": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/eco-intelligence.webp"
+  },
+  "editorial-collection-cta": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/editorial-collection-cta.webp"
+  },
+  "email-landing-page": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/email-landing-page.webp"
+  },
+  "equilibrium": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/equilibrium.webp"
+  },
+  "evergreen-finance": {
+    "width": 364,
+    "height": 640,
+    "thumb": "assets/thumbs/evergreen-finance.webp"
+  },
+  "faq-cta": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/faq-cta.webp"
+  },
+  "features": {
+    "width": 640,
+    "height": 476,
+    "thumb": "assets/thumbs/features.webp"
+  },
+  "feedback-slider": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/feedback-slider.webp"
+  },
+  "financialfocus": {
+    "width": 640,
+    "height": 464,
+    "thumb": "assets/thumbs/financialfocus.webp"
+  },
+  "finflow": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/finflow.webp"
+  },
+  "flowmate-carousal": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/flowmate-carousal.webp"
+  },
+  "fun-404-page": {
+    "width": 1280,
+    "height": 960,
+    "thumb": "assets/thumbs/fun-404-page.webp"
+  },
+  "future-state": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/future-state.webp"
+  },
+  "futuristic-cinematic": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/futuristic-cinematic.webp"
+  },
+  "futuristic-tech": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/futuristic-tech.webp"
+  },
+  "gateway-portal": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/gateway-portal.webp"
+  },
+  "gear-shop": {
+    "width": 1158,
+    "height": 827,
+    "thumb": "assets/thumbs/gear-shop.webp"
+  },
+  "glassmorphic-feature-tabs": {
+    "width": 640,
+    "height": 486,
+    "thumb": "assets/thumbs/glassmorphic-feature-tabs.webp"
+  },
+  "glitch-pulse": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/glitch-pulse.webp"
+  },
+  "global-cta-footer": {
+    "width": 640,
+    "height": 460,
+    "thumb": "assets/thumbs/global-cta-footer.webp"
+  },
+  "golden-portal": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/golden-portal.webp"
+  },
+  "growth-marketing-saas": {
+    "width": 640,
+    "height": 458,
+    "thumb": "assets/thumbs/growth-marketing-saas.webp"
+  },
+  "guardnet-benefits": {
+    "width": 640,
+    "height": 466,
+    "thumb": "assets/thumbs/guardnet-benefits.webp"
+  },
+  "guardnet-demo": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/guardnet-demo.webp"
+  },
+  "halo-benefits": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/halo-benefits.webp"
+  },
+  "halo-use-case": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/halo-use-case.webp"
+  },
+  "health-portal": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/health-portal.webp"
+  },
+  "immersive-ocean": {
+    "width": 640,
+    "height": 478,
+    "thumb": "assets/thumbs/immersive-ocean.webp"
+  },
+  "impact-ventures": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/impact-ventures.webp"
+  },
+  "intelligentx": {
+    "width": 640,
+    "height": 462,
+    "thumb": "assets/thumbs/intelligentx.webp"
+  },
+  "interactive-portfolio": {
+    "width": 640,
+    "height": 476,
+    "thumb": "assets/thumbs/interactive-portfolio.webp"
+  },
+  "interior-features": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/interior-features.webp"
+  },
+  "investment-hero": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/investment-hero.webp"
+  },
+  "jewelry-store": {
+    "width": 1262,
+    "height": 925,
+    "thumb": "assets/thumbs/jewelry-store.webp"
+  },
+  "kova-features": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/kova-features.webp"
+  },
+  "kova-testimonial": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/kova-testimonial.webp"
+  },
+  "launchex-about": {
+    "width": 640,
+    "height": 464,
+    "thumb": "assets/thumbs/launchex-about.webp"
+  },
+  "launchex-submissions": {
+    "width": 640,
+    "height": 464,
+    "thumb": "assets/thumbs/launchex-submissions.webp"
+  },
+  "layered-depth": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/layered-depth.webp"
+  },
+  "learnly": {
+    "width": 640,
+    "height": 480,
+    "thumb": "assets/thumbs/learnly.webp"
+  },
+  "liquid-glass-cta": {
+    "width": 640,
+    "height": 466,
+    "thumb": "assets/thumbs/liquid-glass-cta.webp"
+  },
+  "liquid-glass-features": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/liquid-glass-features.webp"
+  },
+  "lodge-booking-app": {
+    "width": 1024,
+    "height": 768,
+    "thumb": "assets/thumbs/lodge-booking-app.webp"
+  },
+  "luminara": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/luminara.webp"
+  },
+  "luxury-botanical": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/luxury-botanical.webp"
+  },
+  "luxury-focus": {
+    "width": 1280,
+    "height": 940,
+    "thumb": "assets/thumbs/luxury-focus.webp"
+  },
+  "luxury-hero": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/luxury-hero.webp"
+  },
+  "luxury-real-estate": {
+    "width": 640,
+    "height": 466,
+    "thumb": "assets/thumbs/luxury-real-estate.webp"
+  },
+  "media-card-carousel": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/media-card-carousel.webp"
+  },
+  "minimal-workflow-saas": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/minimal-workflow-saas.webp"
+  },
+  "mouse-trail-cta": {
+    "width": 640,
+    "height": 506,
+    "thumb": "assets/thumbs/mouse-trail-cta.webp"
+  },
+  "mythic-naturecore": {
+    "width": 640,
+    "height": 480,
+    "thumb": "assets/thumbs/mythic-naturecore.webp"
+  },
+  "naturecore-saas": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/naturecore-saas.webp"
+  },
+  "neo-museum": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/neo-museum.webp"
+  },
+  "neon-logic": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/neon-logic.webp"
+  },
+  "network-hero": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/network-hero.webp"
+  },
+  "neural-interface": {
+    "width": 640,
+    "height": 478,
+    "thumb": "assets/thumbs/neural-interface.webp"
+  },
+  "nex-max-upgrade": {
+    "width": 640,
+    "height": 486,
+    "thumb": "assets/thumbs/nex-max-upgrade.webp"
+  },
+  "nexacore-control": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/nexacore-control.webp"
+  },
+  "nexacore-process": {
+    "width": 640,
+    "height": 476,
+    "thumb": "assets/thumbs/nexacore-process.webp"
+  },
+  "nexacore-results": {
+    "width": 640,
+    "height": 466,
+    "thumb": "assets/thumbs/nexacore-results.webp"
+  },
+  "nike-hover": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/nike-hover.webp"
+  },
+  "nimbus-demo": {
+    "width": 640,
+    "height": 462,
+    "thumb": "assets/thumbs/nimbus-demo.webp"
+  },
+  "nimbus-grid": {
+    "width": 640,
+    "height": 466,
+    "thumb": "assets/thumbs/nimbus-grid.webp"
+  },
+  "nimbus-ops": {
+    "width": 640,
+    "height": 462,
+    "thumb": "assets/thumbs/nimbus-ops.webp"
+  },
+  "nimbus-pricing": {
+    "width": 640,
+    "height": 460,
+    "thumb": "assets/thumbs/nimbus-pricing.webp"
+  },
+  "nimbus-security": {
+    "width": 640,
+    "height": 464,
+    "thumb": "assets/thumbs/nimbus-security.webp"
+  },
+  "nimbus-sticky-cards": {
+    "width": 640,
+    "height": 464,
+    "thumb": "assets/thumbs/nimbus-sticky-cards.webp"
+  },
+  "no-code-waitlist": {
+    "width": 1280,
+    "height": 932,
+    "thumb": "assets/thumbs/no-code-waitlist.webp"
+  },
+  "novadesk-signup": {
+    "width": 640,
+    "height": 464,
+    "thumb": "assets/thumbs/novadesk-signup.webp"
+  },
+  "obsidian-hero": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/obsidian-hero.webp"
+  },
+  "orbis-cards": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/orbis-cards.webp"
+  },
+  "orbis-cta": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/orbis-cta.webp"
+  },
+  "orbis-hello": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/orbis-hello.webp"
+  },
+  "organic-odyssey": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/organic-odyssey.webp"
+  },
+  "pixel-grid-hover": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/pixel-grid-hover.webp"
+  },
+  "portal": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/portal.webp"
+  },
+  "portfolio-about": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/portfolio-about.webp"
+  },
+  "projects-catalog": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/projects-catalog.webp"
+  },
+  "prosthetics-hero": {
+    "width": 640,
+    "height": 464,
+    "thumb": "assets/thumbs/prosthetics-hero.webp"
+  },
+  "pulse-3d": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/pulse-3d.webp"
+  },
+  "radial-diagram": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/radial-diagram.webp"
+  },
+  "retro-futurist": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/retro-futurist.webp"
+  },
+  "rocket-cta": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/rocket-cta.webp"
+  },
+  "rocket-faq": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/rocket-faq.webp"
+  },
+  "rocket-pricing": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/rocket-pricing.webp"
+  },
+  "saas-pricing-flow": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/saas-pricing-flow.webp"
+  },
+  "scroll-landing": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/scroll-landing.webp"
+  },
+  "scroll-marquee": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/scroll-marquee.webp"
+  },
+  "shop": {
+    "width": 1280,
+    "height": 936,
+    "thumb": "assets/thumbs/shop.webp"
+  },
+  "solace-sign-in": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/solace-sign-in.webp"
+  },
+  "speakup-venture-hero": {
+    "width": 1280,
+    "height": 930,
+    "thumb": "assets/thumbs/speakup-venture-hero.webp"
+  },
+  "stark-minimal-footer": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/stark-minimal-footer.webp"
+  },
+  "stellar-launch": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/stellar-launch.webp"
+  },
+  "synthesis": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/synthesis.webp"
+  },
+  "tech-noir-about": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/tech-noir-about.webp"
+  },
+  "technical-specifications": {
+    "width": 640,
+    "height": 464,
+    "thumb": "assets/thumbs/technical-specifications.webp"
+  },
+  "travel-hero": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/travel-hero.webp"
+  },
+  "unwind-hero": {
+    "width": 640,
+    "height": 466,
+    "thumb": "assets/thumbs/unwind-hero.webp"
+  },
+  "vaultshield": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/vaultshield.webp"
+  },
+  "veloce-cards": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/veloce-cards.webp"
+  },
+  "velorix-iic": {
+    "width": 640,
+    "height": 474,
+    "thumb": "assets/thumbs/velorix-iic.webp"
+  },
+  "vertex-sci": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/vertex-sci.webp"
+  },
+  "visual-hero": {
+    "width": 1280,
+    "height": 924,
+    "thumb": "assets/thumbs/visual-hero.webp"
+  },
+  "waitlist-hero": {
+    "width": 640,
+    "height": 464,
+    "thumb": "assets/thumbs/waitlist-hero.webp"
+  },
+  "wanderful-hero": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/wanderful-hero.webp"
+  },
+  "wellness-balance": {
+    "width": 640,
+    "height": 472,
+    "thumb": "assets/thumbs/wellness-balance.webp"
+  },
+  "wellness-hero": {
+    "width": 640,
+    "height": 468,
+    "thumb": "assets/thumbs/wellness-hero.webp"
+  },
+  "yoga-coach": {
+    "width": 640,
+    "height": 470,
+    "thumb": "assets/thumbs/yoga-coach.webp"
+  },
+  "ai-image-generator-ui": {
+    "width": 2004,
+    "height": 1464,
+    "thumb": "assets/thumbs/ai-image-generator-ui.webp"
+  },
+  "modern-hr-dashboard": {
+    "width": 1956,
+    "height": 1438,
+    "thumb": "assets/thumbs/modern-hr-dashboard.webp"
+  },
+  "saas-value": {
+    "width": 1978,
+    "height": 1466,
+    "thumb": "assets/thumbs/saas-value.webp"
+  },
+  "deck-investor": {
+    "width": 640,
+    "height": 423,
+    "animated": true,
+    "thumb": "assets/thumbs/deck-investor.webp"
+  },
+  "bionova-hero": {
+    "width": 640,
+    "height": 441,
+    "animated": true,
+    "thumb": "assets/thumbs/bionova-hero.webp"
+  },
+  "nova-space-landing": {
+    "width": 389,
+    "height": 800,
+    "animated": true,
+    "thumb": "assets/thumbs/nova-space-landing.webp"
+  },
+  "prioritize-hero": {
+    "width": 1280,
+    "height": 942,
+    "thumb": "assets/thumbs/prioritize-hero.webp"
+  },
+  "keep-ahead-features": {
+    "width": 1280,
+    "height": 951,
+    "thumb": "assets/thumbs/keep-ahead-features.webp"
+  },
+  "benefits-features": {
+    "width": 640,
+    "height": 470,
+    "animated": true,
+    "thumb": "assets/thumbs/benefits-features.webp"
+  },
+  "community-cta": {
+    "width": 640,
+    "height": 466,
+    "animated": true,
+    "thumb": "assets/thumbs/community-cta.webp"
+  },
+  "acreage-farming-hero": {
+    "width": 480,
+    "height": 270
+  },
+  "akor-security": {
+    "width": 480,
+    "height": 232
+  },
+  "apex-saa-s": {
+    "width": 480,
+    "height": 268
+  },
+  "bloom-ai": {
+    "width": 480,
+    "height": 322
+  },
+  "club-x-investors": {
+    "width": 480,
+    "height": 322
+  },
+  "design-pro-academy": {
+    "width": 480,
+    "height": 268
+  },
+  "evr-ventures": {
+    "width": 480,
+    "height": 268
+  },
+  "finlytic-ai-agent": {
+    "width": 480,
+    "height": 358
+  },
+  "grow-ai-talent-platform": {
+    "width": 480,
+    "height": 268
+  },
+  "hr-saa-s-hero": {
+    "width": 480,
+    "height": 268
+  },
+  "mindloop": {
+    "width": 480,
+    "height": 268
+  },
+  "neo-vision": {
+    "width": 480,
+    "height": 358
+  },
+  "neuralyn": {
+    "width": 480,
+    "height": 358
+  },
+  "nexora-automation": {
+    "width": 480,
+    "height": 270
+  },
+  "nexus-it-solutions": {
+    "width": 480,
+    "height": 268
+  },
+  "nickel-payments": {
+    "width": 480,
+    "height": 480
+  },
+  "orbis-nft": {
+    "width": 480,
+    "height": 286
+  },
+  "orbit-web3": {
+    "width": 480,
+    "height": 268
+  },
+  "planet-orbit": {
+    "width": 480,
+    "height": 464
+  },
+  "power-ai": {
+    "width": 480,
+    "height": 320
+  },
+  "railroad.ai": {
+    "width": 480,
+    "height": 268
+  },
+  "sky-elite-private-jets": {
+    "width": 480,
+    "height": 268
+  },
+  "stellar-ai": {
+    "width": 480,
+    "height": 322
+  },
+  "taskly": {
+    "width": 1280,
+    "height": 1280,
+    "thumb": "assets/thumbs/taskly.webp"
+  },
+  "taskora-saa-s-hero": {
+    "width": 480,
+    "height": 336
+  },
+  "terra-geo-map": {
+    "width": 480,
+    "height": 320
+  },
+  "transform-data": {
+    "width": 480,
+    "height": 268
+  },
+  "velorah": {
+    "width": 480,
+    "height": 268
+  },
+  "x-portfolio-hero": {
+    "width": 480,
+    "height": 268
+  },
+  "aethera-studio": {
+    "width": 1280,
+    "height": 712,
+    "thumb": "assets/thumbs/aethera-studio.webp"
+  },
+  "buzzentic-agency": {
+    "width": 1280,
+    "height": 724,
+    "thumb": "assets/thumbs/buzzentic-agency.webp"
+  },
+  "datacore-booking": {
+    "width": 1280,
+    "height": 908,
+    "thumb": "assets/thumbs/datacore-booking.webp"
+  },
+  "framelix-3d-studios": {
+    "width": 1280,
+    "height": 848,
+    "thumb": "assets/thumbs/framelix-3d-studios.webp"
+  },
+  "logoisum-video-agency": {
+    "width": 1280,
+    "height": 712,
+    "thumb": "assets/thumbs/logoisum-video-agency.webp"
+  },
+  "new-era-automotive-hero": {
+    "width": 1280,
+    "height": 854,
+    "thumb": "assets/thumbs/new-era-automotive-hero.webp"
+  },
+  "new-era-bold-hero": {
+    "width": 1280,
+    "height": 910,
+    "thumb": "assets/thumbs/new-era-bold-hero.webp"
+  },
+  "space-voyage": {
+    "width": 1280,
+    "height": 716,
+    "thumb": "assets/thumbs/space-voyage.webp"
+  },
+  "sync-ai": {
+    "width": 1280,
+    "height": 716,
+    "thumb": "assets/thumbs/sync-ai.webp"
+  },
+  "targo-logistics-hero": {
+    "width": 1280,
+    "height": 960,
+    "thumb": "assets/thumbs/targo-logistics-hero.webp"
+  },
+  "viktor-portfolio": {
+    "width": 1280,
+    "height": 1020,
+    "thumb": "assets/thumbs/viktor-portfolio.webp"
+  },
+  "wealth-video-hero": {
+    "width": 1280,
+    "height": 720,
+    "thumb": "assets/thumbs/wealth-video-hero.webp"
+  },
+  "web3-eos-hero": {
+    "width": 1280,
+    "height": 908,
+    "thumb": "assets/thumbs/web3-eos-hero.webp"
+  },
+  "weblex-dark-hero": {
+    "width": 1280,
+    "height": 848,
+    "thumb": "assets/thumbs/weblex-dark-hero.webp"
+  },
+  "community-superdesign-account-setup-flow-goals-interests-card-based": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-account-setup-flow-goals-interests-card-based.webp"
+  },
+  "community-superdesign-acid-yellow-neo-brutalist-mega-footer": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-acid-yellow-neo-brutalist-mega-footer.webp"
+  },
+  "community-superdesign-ai-system-configuration-console": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-ai-system-configuration-console.webp"
+  },
+  "community-superdesign-architectural-type-system-style": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-architectural-type-system-style.webp"
+  },
+  "community-superdesign-atelier-design-spoken-into-being-editorial-serif-burgundy": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-atelier-design-spoken-into-being-editorial-serif-burgundy.webp"
+  },
+  "community-superdesign-synapse": {
+    "width": 1116,
+    "height": 720
+  },
+  "community-superdesign-card-swap": {
+    "width": 880,
+    "height": 720
+  },
+  "community-superdesign-bold-editorial-design-style": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-bold-editorial-design-style.webp"
+  },
+  "community-superdesign-hover-reveal-effect": {
+    "width": 996,
+    "height": 1080
+  },
+  "community-superdesign-bold-editorial-studio-style": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-bold-editorial-studio-style.webp"
+  },
+  "community-superdesign-scroll-journey-line": {
+    "width": 480,
+    "height": 376
+  },
+  "community-superdesign-bold-editorial-style": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-bold-editorial-style.webp"
+  },
+  "community-superdesign-gooey-gradient-background": {
+    "width": 896,
+    "height": 720
+  },
+  "community-superdesign-horizontal-gallery": {
+    "width": 480,
+    "height": 358
+  },
+  "community-superdesign-disruptor-beta-launch": {
+    "width": 1024,
+    "height": 507,
+    "thumb": "assets/thumbs/community-superdesign-disruptor-beta-launch.webp"
+  },
+  "community-superdesign-calendar-ui-warm-editorial-week-planner": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-calendar-ui-warm-editorial-week-planner.webp"
+  },
+  "community-superdesign-ghost-cursor": {
+    "width": 480,
+    "height": 364
+  },
+  "community-superdesign-interactive-folder": {
+    "width": 480,
+    "height": 274
+  },
+  "community-superdesign-champagne-noir-paywall-65a2fd": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-champagne-noir-paywall-65a2fd.webp"
+  },
+  "community-superdesign-parallax-stars-background": {
+    "width": 480,
+    "height": 386
+  },
+  "community-superdesign-typing-animation": {
+    "width": 480,
+    "height": 344
+  },
+  "community-superdesign-chrome-extension-landing-page": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-chrome-extension-landing-page.webp"
+  },
+  "community-superdesign-pill-nav": {
+    "width": 480,
+    "height": 160
+  },
+  "community-superdesign-exploded-view-assembly": {
+    "width": 1456,
+    "height": 1080
+  },
+  "community-superdesign-rolodex-text": {
+    "width": 480,
+    "height": 358
+  },
+  "community-superdesign-lightning-background": {
+    "width": 480,
+    "height": 274
+  },
+  "community-superdesign-hyperspeed-background": {
+    "width": 480,
+    "height": 394
+  },
+  "community-superdesign-light-rays-background": {
+    "width": 480,
+    "height": 394
+  },
+  "community-superdesign-glow-cursor-button": {
+    "width": 480,
+    "height": 260
+  },
+  "community-superdesign-interactive-card-stack": {
+    "width": 480,
+    "height": 368
+  },
+  "community-superdesign-counter": {
+    "width": 480,
+    "height": 302
+  },
+  "community-superdesign-coral-gradient-product-launch-email": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-coral-gradient-product-launch-email.webp"
+  },
+  "community-superdesign-editorial-feature-announcement": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-editorial-feature-announcement.webp"
+  },
+  "community-superdesign-editorial-serif-receipt-email": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-editorial-serif-receipt-email.webp"
+  },
+  "community-superdesign-electric-blue-studio-pricing-188a8f": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-electric-blue-studio-pricing-188a8f.webp"
+  },
+  "community-superdesign-forge-launch-waitlist-dark-warm-ember": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-forge-launch-waitlist-dark-warm-ember.webp"
+  },
+  "community-superdesign-forms-that-feel-effortless-to-fill-fieldcraft": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-forms-that-feel-effortless-to-fill-fieldcraft.webp"
+  },
+  "community-superdesign-electric-lime-single-plan-saas-pricing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-electric-lime-single-plan-saas-pricing.webp"
+  },
+  "community-superdesign-emerald-4-tier-saas-pricing-table": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-emerald-4-tier-saas-pricing-table.webp"
+  },
+  "community-superdesign-formcraft-workspace-settings-cobalt-two-column": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-formcraft-workspace-settings-cobalt-two-column.webp"
+  },
+  "community-superdesign-gesture-first-navigation-system": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-gesture-first-navigation-system.webp"
+  },
+  "community-superdesign-modal-design-success-celebration-pastel-legibility-fixed-9fbd65": {
+    "width": 480,
+    "height": 1032,
+    "thumb": "assets/thumbs/community-superdesign-modal-design-success-celebration-pastel-legibility-fixed-9fbd65.webp"
+  },
+  "community-superdesign-foundry-your-saas-site-designed-before-you-write-a-line": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-foundry-your-saas-site-designed-before-you-write-a-line.webp"
+  },
+  "community-superdesign-graphic-comparison-report": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-graphic-comparison-report.webp"
+  },
+  "community-superdesign-high-contrast-landing-page": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-high-contrast-landing-page.webp"
+  },
+  "community-superdesign-kinetic-orange-style": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-kinetic-orange-style.webp"
+  },
+  "community-superdesign-laboratory-skincare": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-laboratory-skincare.webp"
+  },
+  "community-superdesign-landing-page-local-small-business": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-landing-page-local-small-business.webp"
+  },
+  "community-superdesign-landing-page-real-estate": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-landing-page-real-estate.webp"
+  },
+  "community-superdesign-light-beam-button": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-light-beam-button.webp"
+  },
+  "community-superdesign-nature-inspired-style": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-nature-inspired-style.webp"
+  },
+  "community-superdesign-minimalist-wireframe-login": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-minimalist-wireframe-login.webp"
+  },
+  "community-superdesign-multi-step-form-flow": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-multi-step-form-flow.webp"
+  },
+  "community-superdesign-neumorphism": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-neumorphism.webp"
+  },
+  "community-superdesign-saas-landing-page-for-developer-tool": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-saas-landing-page-for-developer-tool.webp"
+  },
+  "community-superdesign-send-us-the-brief-brutalist-contact-form": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-send-us-the-brief-brutalist-contact-form.webp"
+  },
+  "community-superdesign-shiny-text": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-shiny-text.webp"
+  },
+  "community-superdesign-superdesign-setup-inline-preview": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-superdesign-setup-inline-preview.webp"
+  },
+  "community-superdesign-swiss-grid-agency-layout": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-swiss-grid-agency-layout.webp"
+  },
+  "community-superdesign-tablekit-the-data-table-your-team-actually-wants-to-live-in": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-tablekit-the-data-table-your-team-actually-wants-to-live-in.webp"
+  },
+  "community-superdesign-the-atelier-brief-an-editorial-intake-form-set-like-a-letter": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-the-atelier-brief-an-editorial-intake-form-set-like-a-letter.webp"
+  },
+  "personal-showcase": {
+    "width": 1462,
+    "height": 1080,
+    "thumb": "assets/thumbs/personal-showcase.webp"
+  },
+  "digital-director": {
+    "width": 1472,
+    "height": 1080,
+    "thumb": "assets/thumbs/digital-director.webp"
+  },
+  "intelligent-operations": {
+    "width": 1476,
+    "height": 1080,
+    "thumb": "assets/thumbs/intelligent-operations.webp"
+  },
+  "skybridge-404": {
+    "width": 1456,
+    "height": 1080,
+    "thumb": "assets/thumbs/skybridge-404.webp"
+  },
+  "synth-mode": {
+    "width": 2968,
+    "height": 2160,
+    "thumb": "assets/thumbs/synth-mode.webp"
+  },
+  "agent-grove": {
+    "width": 1484,
+    "height": 1080,
+    "thumb": "assets/thumbs/agent-grove.webp"
+  },
+  "mostar-guide": {
+    "width": 798,
+    "height": 584,
+    "thumb": "assets/thumbs/mostar-guide.webp"
+  },
+  "talent-collective": {
+    "width": 1904,
+    "height": 1080,
+    "thumb": "assets/thumbs/talent-collective.webp"
+  },
+  "intelligence-layer": {
+    "width": 1462,
+    "height": 1080,
+    "thumb": "assets/thumbs/intelligence-layer.webp"
+  },
+  "task-engine": {
+    "width": 2104,
+    "height": 1080,
+    "thumb": "assets/thumbs/task-engine.webp"
+  },
+  "autonomous-ops": {
+    "width": 2028,
+    "height": 1080,
+    "thumb": "assets/thumbs/autonomous-ops.webp"
+  },
+  "orbit-flora": {
+    "width": 1454,
+    "height": 1080,
+    "thumb": "assets/thumbs/orbit-flora.webp"
+  },
+  "data-signal": {
+    "width": 1482,
+    "height": 1080,
+    "thumb": "assets/thumbs/data-signal.webp"
+  },
+  "cyber-layer": {
+    "width": 1460,
+    "height": 1080,
+    "thumb": "assets/thumbs/cyber-layer.webp"
+  },
+  "ai-runtime": {
+    "width": 1472,
+    "height": 1080,
+    "thumb": "assets/thumbs/ai-runtime.webp"
+  },
+  "real-time-alerts": {
+    "width": 1738,
+    "height": 1080,
+    "thumb": "assets/thumbs/real-time-alerts.webp"
+  },
+  "pet-diagnostics": {
+    "width": 2336,
+    "height": 1080,
+    "thumb": "assets/thumbs/pet-diagnostics.webp"
+  },
+  "growth-decisions": {
+    "width": 1468,
+    "height": 1080,
+    "thumb": "assets/thumbs/growth-decisions.webp"
+  },
+  "aurex-finance": {
+    "width": 1920,
+    "height": 1410,
+    "thumb": "assets/thumbs/aurex-finance.webp"
+  },
+  "agent-wave": {
+    "width": 1478,
+    "height": 1080,
+    "thumb": "assets/thumbs/agent-wave.webp"
+  },
+  "palomar-labs": {
+    "width": 1920,
+    "height": 1422,
+    "thumb": "assets/thumbs/palomar-labs.webp"
+  },
+  "scaling-platform": {
+    "width": 1916,
+    "height": 1080,
+    "thumb": "assets/thumbs/scaling-platform.webp"
+  },
+  "quantum-lucid": {
+    "width": 1920,
+    "height": 1412,
+    "thumb": "assets/thumbs/quantum-lucid.webp"
+  },
+  "space-planet": {
+    "width": 1920,
+    "height": 1420,
+    "thumb": "assets/thumbs/space-planet.webp"
+  },
+  "community-superdesign-atelier-early-access-waitlist-minimal-graphite": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-atelier-early-access-waitlist-minimal-graphite.webp"
+  },
+  "community-superdesign-cinematic-grayscale-newsletter-email": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-cinematic-grayscale-newsletter-email.webp"
+  },
+  "community-superdesign-claymorphism-mobile-app-pastel-habit-tracker-home": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-claymorphism-mobile-app-pastel-habit-tracker-home.webp"
+  },
+  "community-superdesign-cream-and-sky-playful-saas-pricing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-cream-and-sky-playful-saas-pricing.webp"
+  },
+  "community-superdesign-create-your-account-promptly-split-image-emerald-sign-up": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-create-your-account-promptly-split-image-emerald-sign-up.webp"
+  },
+  "community-superdesign-deep-red-style-5b01cb": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-deep-red-style-5b01cb.webp"
+  },
+  "community-superdesign-design-at-the-speed-of-thought-editorial-split-sign-up": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-design-at-the-speed-of-thought-editorial-split-sign-up.webp"
+  },
+  "community-superdesign-gen-z-social-app": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-gen-z-social-app.webp"
+  },
+  "community-superdesign-luxury-focused-design-system": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-luxury-focused-design-system.webp"
+  },
+  "community-superdesign-sign-in-to-verdant-classic-split-emerald": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-sign-in-to-verdant-classic-split-emerald.webp"
+  },
+  "community-superdesign-slate-roi-calculator-pricing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-slate-roi-calculator-pricing.webp"
+  },
+  "community-superdesign-superdesign-editorial-waitlist": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-superdesign-editorial-waitlist.webp"
+  },
+  "community-superdesign-system-initialization-trust-and-transparency": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-system-initialization-trust-and-transparency.webp"
+  },
+  "community-superdesign-system-interface-feature-announcement": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-system-interface-feature-announcement.webp"
+  },
+  "community-superdesign-the-stacking-cards-effect": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-the-stacking-cards-effect.webp"
+  },
+  "community-superdesign-validar-forms-that-catch-mistakes-before-they-cost-you": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-validar-forms-that-catch-mistakes-before-they-cost-you.webp"
+  },
+  "community-superdesign-verify-its-you-aperture-otp-2fa-graphite-platinum": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-verify-its-you-aperture-otp-2fa-graphite-platinum.webp"
+  },
+  "community-superdesign-volt-electric-lime-fitness-dashboard-a7544c": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-volt-electric-lime-fitness-dashboard-a7544c.webp"
+  },
+  "community-superdesign-warm-terracotta-ai-chat-interface": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-warm-terracotta-ai-chat-interface.webp"
+  },
+  "community-superdesign-workspace-settings-formcraft-two-column-cobalt": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-workspace-settings-formcraft-two-column-cobalt.webp"
+  },
+  "community-superdesign-atlas-studio-charting-your-account-step-one-of-three": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-atlas-studio-charting-your-account-step-one-of-three.webp"
+  },
+  "community-superdesign-aura-audio-showroom": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-aura-audio-showroom.webp"
+  },
+  "community-superdesign-babybites-sophisticated-palette": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-babybites-sophisticated-palette.webp"
+  },
+  "community-superdesign-card-grid-browse": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-card-grid-browse.webp"
+  },
+  "community-superdesign-cinematic-style": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-cinematic-style.webp"
+  },
+  "community-superdesign-coverflow-carousels-that-turn-heads-dark-coverflow-aurora": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-coverflow-carousels-that-turn-heads-dark-coverflow-aurora.webp"
+  },
+  "community-superdesign-cream-paper-and-coral-mega-footer": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-cream-paper-and-coral-mega-footer.webp"
+  },
+  "community-superdesign-editorial-cream-ink-two-path-saas-pricing-3dee65": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-editorial-cream-ink-two-path-saas-pricing-3dee65.webp"
+  },
+  "community-superdesign-editorial-crimson-dev-tool-pricing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-editorial-crimson-dev-tool-pricing.webp"
+  },
+  "community-superdesign-editorial-image-lightbox": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-editorial-image-lightbox.webp"
+  },
+  "community-superdesign-editorial-music-player-now-playing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-editorial-music-player-now-playing.webp"
+  },
+  "community-superdesign-editorial-saas-onboarding": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-editorial-saas-onboarding.webp"
+  },
+  "community-superdesign-editorial-violet-saas-pricing-matrix": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-editorial-violet-saas-pricing-matrix.webp"
+  },
+  "community-superdesign-electric-dark-usage-based-pricing-calculator-20e556": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-electric-dark-usage-based-pricing-calculator-20e556.webp"
+  },
+  "community-superdesign-fintech-wallet-mobile-home-screen": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-fintech-wallet-mobile-home-screen.webp"
+  },
+  "community-superdesign-force-field-background": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-force-field-background.webp"
+  },
+  "community-superdesign-glassmorphism-dashboard-frosted-sunrise-analytics-ui": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-glassmorphism-dashboard-frosted-sunrise-analytics-ui.webp"
+  },
+  "community-superdesign-gridwright-design-the-web-type-the-prompt-swiss-grid-signal-red": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-gridwright-design-the-web-type-the-prompt-swiss-grid-signal-red.webp"
+  },
+  "community-superdesign-high-energy-onboarding": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-high-energy-onboarding.webp"
+  },
+  "community-superdesign-hyper-saturated-fluid": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-hyper-saturated-fluid.webp"
+  },
+  "community-superdesign-hyper-speed-loading-state": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-hyper-speed-loading-state.webp"
+  },
+  "community-superdesign-ink-and-acid-mono-sitemap-footer": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-ink-and-acid-mono-sitemap-footer.webp"
+  },
+  "community-superdesign-ledgerline-deep-teal-mint-fintech-startup-dashboard-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-ledgerline-deep-teal-mint-fintech-startup-dashboard-hero.webp"
+  },
+  "community-superdesign-loop-say-hello-we-dont-bite-friendly-illustrated-sky": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-loop-say-hello-we-dont-bite-friendly-illustrated-sky.webp"
+  },
+  "community-superdesign-lumina-saas-landing-page": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-lumina-saas-landing-page.webp"
+  },
+  "community-superdesign-midnight-editorial-style-5f0a22": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-midnight-editorial-style-5f0a22.webp"
+  },
+  "community-superdesign-midnight-navy-fintech-pricing-656a6d": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-midnight-navy-fintech-pricing-656a6d.webp"
+  },
+  "community-superdesign-minimalist-beta-capture": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-minimalist-beta-capture.webp"
+  },
+  "community-superdesign-momentum-ship-your-startup-launch-before-the-idea-cools": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-momentum-ship-your-startup-launch-before-the-idea-cools.webp"
+  },
+  "community-superdesign-movie-poster-film-premiere-invite-email": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-movie-poster-film-premiere-invite-email.webp"
+  },
+  "community-superdesign-neon-velocity-countdown": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-neon-velocity-countdown.webp"
+  },
+  "community-superdesign-neural-noir-interface-style": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-neural-noir-interface-style.webp"
+  },
+  "community-superdesign-palette-social-first-friendly-sign-up": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-palette-social-first-friendly-sign-up.webp"
+  },
+  "community-superdesign-plume-sign-in-to-your-design-canvas": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-plume-sign-in-to-your-design-canvas.webp"
+  },
+  "community-superdesign-questions-set-in-serif-an-editorial-faq": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-questions-set-in-serif-an-editorial-faq.webp"
+  },
+  "community-superdesign-red-noir-style": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-red-noir-style.webp"
+  },
+  "community-superdesign-red-on-cream-editorial-announcement-email": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-red-on-cream-editorial-announcement-email.webp"
+  },
+  "community-superdesign-sectioned-index-page": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-sectioned-index-page.webp"
+  },
+  "community-superdesign-skeuomorphism-music-player-tactile-leather-and-brass-now-playing-ui": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-skeuomorphism-music-player-tactile-leather-and-brass-now-playing-ui.webp"
+  },
+  "community-superdesign-teal-on-ink-newsletter-mega-footer": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-teal-on-ink-newsletter-mega-footer.webp"
+  },
+  "community-superdesign-technical-system-onboarding": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-technical-system-onboarding.webp"
+  },
+  "community-superdesign-the-quote-set-in-burgundy": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-the-quote-set-in-burgundy.webp"
+  },
+  "community-superdesign-tubes-interactive-background": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-tubes-interactive-background.webp"
+  },
+  "community-superdesign-welcome-back-lumen-centered-card-true-cobalt": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-superdesign-welcome-back-lumen-centered-card-true-cobalt.webp"
+  },
+  "community-awp-autumn-fox": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-autumn-fox.webp"
+  },
+  "community-awp-atrium-mtl": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-atrium-mtl.webp"
+  },
+  "community-awp-reelmark": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-reelmark.webp"
+  },
+  "community-awp-smoothie-slider": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-smoothie-slider.webp"
+  },
+  "community-awp-runway-lookbook": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-runway-lookbook.webp"
+  },
+  "community-awp-prisma-creative-studio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-prisma-creative-studio.webp"
+  },
+  "community-awp-nature-portfolio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-nature-portfolio.webp"
+  },
+  "community-awp-3d-portfolio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-3d-portfolio.webp"
+  },
+  "community-awp-axon": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-axon.webp"
+  },
+  "community-awp-gold-standard": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-gold-standard.webp"
+  },
+  "community-awp-parallax": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-parallax.webp"
+  },
+  "community-awp-shelf-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-shelf-hero.webp"
+  },
+  "community-awp-harborlux": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-harborlux.webp"
+  },
+  "community-awp-nebula-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-nebula-hero.webp"
+  },
+  "community-awp-freight-scroll-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-freight-scroll-hero.webp"
+  },
+  "community-awp-logistics-freight": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-logistics-freight.webp"
+  },
+  "community-awp-wayfinder": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-wayfinder.webp"
+  },
+  "community-awp-securify-data-security": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-securify-data-security.webp"
+  },
+  "community-awp-techforward": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-techforward.webp"
+  },
+  "community-awp-vex-venture": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/community-awp-vex-venture.webp"
+  },
+  "3d-animation-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/3d-animation-hero.webp"
+  },
+  "adeora-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/adeora-hero.webp"
+  },
+  "agentify-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/agentify-hero.webp"
+  },
+  "akor-security-landing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/akor-security-landing.webp"
+  },
+  "alto-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/alto-hero.webp"
+  },
+  "apex-saas-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/apex-saas-hero.webp"
+  },
+  "arise": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/arise.webp"
+  },
+  "ashley": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/ashley.webp"
+  },
+  "assist-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/assist-hero.webp"
+  },
+  "aura-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/aura-hero.webp"
+  },
+  "automation-machines-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/automation-machines-hero.webp"
+  },
+  "bali": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/bali.webp"
+  },
+  "basilico-restaurant": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/basilico-restaurant.webp"
+  },
+  "bloomora-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/bloomora-hero.webp"
+  },
+  "callisto-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/callisto-hero.webp"
+  },
+  "calm-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/calm-hero.webp"
+  },
+  "car-shine": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/car-shine.webp"
+  },
+  "clearinvoice-saas-hero1": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/clearinvoice-saas-hero1.webp"
+  },
+  "clubx-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/clubx-hero.webp"
+  },
+  "codeyoung": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/codeyoung.webp"
+  },
+  "coinwise-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/coinwise-hero.webp"
+  },
+  "crush": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/crush.webp"
+  },
+  "crypto-wealth-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/crypto-wealth-hero.webp"
+  },
+  "cryptoniq-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/cryptoniq-hero.webp"
+  },
+  "crypto-wealth": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/crypto-wealth.webp"
+  },
+  "deepdive-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/deepdive-hero.webp"
+  },
+  "digistudio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/digistudio.webp"
+  },
+  "digital-epoch": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/digital-epoch.webp"
+  },
+  "digital-reality": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/digital-reality.webp"
+  },
+  "duolingo-styleguide": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/duolingo-styleguide.webp"
+  },
+  "eathan-portfolio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/eathan-portfolio.webp"
+  },
+  "ecommerce-website-landing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/ecommerce-website-landing.webp"
+  },
+  "econexa": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/econexa.webp"
+  },
+  "ecovolta-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/ecovolta-hero.webp"
+  },
+  "ecovolta": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/ecovolta.webp"
+  },
+  "elevate": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/elevate.webp"
+  },
+  "email-marketing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/email-marketing.webp"
+  },
+  "evr-ventures-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/evr-ventures-hero.webp"
+  },
+  "evvydigital": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/evvydigital.webp"
+  },
+  "faq-insights": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/faq-insights.webp"
+  },
+  "faq-dark-accordion": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/faq-dark-accordion.webp"
+  },
+  "features-analytics": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/features-analytics.webp"
+  },
+  "features-flow": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/features-flow.webp"
+  },
+  "features-kinetic": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/features-kinetic.webp"
+  },
+  "features-vision": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/features-vision.webp"
+  },
+  "finlytic-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/finlytic-hero.webp"
+  },
+  "flowmate": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/flowmate.webp"
+  },
+  "focus-ai-landing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/focus-ai-landing.webp"
+  },
+  "focus-ai": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/focus-ai.webp"
+  },
+  "footer-elevated": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/footer-elevated.webp"
+  },
+  "footer-orbit": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/footer-orbit.webp"
+  },
+  "future-carousel": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/future-carousel.webp"
+  },
+  "futuristic-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/futuristic-hero.webp"
+  },
+  "genova-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/genova-hero.webp"
+  },
+  "green-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/green-hero.webp"
+  },
+  "gridline": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/gridline.webp"
+  },
+  "grow-ai-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/grow-ai-hero.webp"
+  },
+  "guardnet-landing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/guardnet-landing.webp"
+  },
+  "guardnet": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/guardnet.webp"
+  },
+  "haul-footer": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/haul-footer.webp"
+  },
+  "haul": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/haul.webp"
+  },
+  "hublot-watches": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hublot-watches.webp"
+  },
+  "impressive-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/impressive-hero.webp"
+  },
+  "infine": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/infine.webp"
+  },
+  "innovation": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/innovation.webp"
+  },
+  "intelligence": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/intelligence.webp"
+  },
+  "interactive-3d-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/interactive-3d-hero.webp"
+  },
+  "interactive-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/interactive-hero.webp"
+  },
+  "kintaro": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/kintaro.webp"
+  },
+  "kresna-footer": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/kresna-footer.webp"
+  },
+  "livarta-interiors": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/livarta-interiors.webp"
+  },
+  "lobstreet": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/lobstreet.webp"
+  },
+  "lumina": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/lumina.webp"
+  },
+  "lumina-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/lumina-hero.webp"
+  },
+  "luxury-chocolate": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/luxury-chocolate.webp"
+  },
+  "luxury-watch": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/luxury-watch.webp"
+  },
+  "magnetic-cursor": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/magnetic-cursor.webp"
+  },
+  "matrix-cyberpunk-animation": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/matrix-cyberpunk-animation.webp"
+  },
+  "mindloop-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/mindloop-hero.webp"
+  },
+  "my-portfolio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/my-portfolio.webp"
+  },
+  "naturally": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/naturally.webp"
+  },
+  "nature-immersive-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/nature-immersive-hero.webp"
+  },
+  "neovision-landing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/neovision-landing.webp"
+  },
+  "nexacore-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/nexacore-hero.webp"
+  },
+  "nexacore": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/nexacore.webp"
+  },
+  "nexar-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/nexar-hero.webp"
+  },
+  "nexar": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/nexar.webp"
+  },
+  "nexora-features": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/nexora-features.webp"
+  },
+  "nextgen": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/nextgen.webp"
+  },
+  "nexus-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/nexus-hero.webp"
+  },
+  "nickel-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/nickel-hero.webp"
+  },
+  "ninjas": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/ninjas.webp"
+  },
+  "northline": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/northline.webp"
+  },
+  "northridge": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/northridge.webp"
+  },
+  "orbit-web3-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/orbit-web3-hero.webp"
+  },
+  "outbox": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/outbox.webp"
+  },
+  "oynta": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/oynta.webp"
+  },
+  "pinehaven": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/pinehaven.webp"
+  },
+  "pixzen": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/pixzen.webp"
+  },
+  "planet-orbit-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/planet-orbit-hero.webp"
+  },
+  "pricing-brutalist": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/pricing-brutalist.webp"
+  },
+  "pricing-cosmic": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/pricing-cosmic.webp"
+  },
+  "pricing-luxury": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/pricing-luxury.webp"
+  },
+  "pricing-predictable": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/pricing-predictable.webp"
+  },
+  "pricing-radiant": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/pricing-radiant.webp"
+  },
+  "pricing-stacked": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/pricing-stacked.webp"
+  },
+  "prism": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/prism.webp"
+  },
+  "pro-ai-deck": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/pro-ai-deck.webp"
+  },
+  "railroad-ai-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/railroad-ai-hero.webp"
+  },
+  "redge": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/redge.webp"
+  },
+  "rivr": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/rivr.webp"
+  },
+  "rivr-defi": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/rivr-defi.webp"
+  },
+  "rootara-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/rootara-hero.webp"
+  },
+  "services-cascade": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/services-cascade.webp"
+  },
+  "services-corporate-edge": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/services-corporate-edge.webp"
+  },
+  "services-elegant": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/services-elegant.webp"
+  },
+  "services-empower": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/services-empower.webp"
+  },
+  "services-horizontal": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/services-horizontal.webp"
+  },
+  "services-impact": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/services-impact.webp"
+  },
+  "services-lumina": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/services-lumina.webp"
+  },
+  "skyway": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/skyway.webp"
+  },
+  "slate-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/slate-hero.webp"
+  },
+  "slate": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/slate.webp"
+  },
+  "spaceup": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/spaceup.webp"
+  },
+  "stellar-ai-v2-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/stellar-ai-v2-hero.webp"
+  },
+  "terra-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/terra-hero.webp"
+  },
+  "testimonials-pulse-slider": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/testimonials-pulse-slider.webp"
+  },
+  "testimonials-showcase": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/testimonials-showcase.webp"
+  },
+  "testimonials-swing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/testimonials-swing.webp"
+  },
+  "unmask-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/unmask-hero.webp"
+  },
+  "valley": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/valley.webp"
+  },
+  "veloce-finance-landing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/veloce-finance-landing.webp"
+  },
+  "veloce-finance": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/veloce-finance.webp"
+  },
+  "velorah-focus": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/velorah-focus.webp"
+  },
+  "vertexai-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vertexai-hero.webp"
+  },
+  "vex-ventures": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vex-ventures.webp"
+  },
+  "vinzo": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vinzo.webp"
+  },
+  "vitara-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vitara-hero.webp"
+  },
+  "vitara": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vitara.webp"
+  },
+  "wander-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/wander-hero.webp"
+  },
+  "what-package-fits-you": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/what-package-fits-you.webp"
+  },
+  "wnderly-travel": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/wnderly-travel.webp"
+  },
+  "worldview-saas": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/worldview-saas.webp"
+  },
+  "zedian": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/zedian.webp"
+  },
+  "zenith-realty": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/zenith-realty.webp"
+  },
+  "lysian-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/lysian-hero.webp"
+  },
+  "sup-anim-03": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/sup-anim-03.webp"
+  },
+  "sup-anim-04": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/sup-anim-04.webp"
+  },
+  "sup-anim-05": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/sup-anim-05.webp"
+  },
+  "21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-background-paths": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-background-paths.webp"
+  },
+  "21st-user-aceternity-glowing-effect": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-aceternity-glowing-effect.webp"
+  },
+  "21st-easemize-cinematic-landing-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-easemize-cinematic-landing-hero.webp"
+  },
+  "21st-user-2rgub0qxcsitg2y7ivepfsksuu6-gallery4": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2rgub0qxcsitg2y7ivepfsksuu6-gallery4.webp"
+  },
+  "21st-larsen66-feature-carousel": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-larsen66-feature-carousel.webp"
+  },
+  "21st-user-2nelblvkloklaurm6w1ptu6yyfh-cpu-architecture": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2nelblvkloklaurm6w1ptu6yyfh-cpu-architecture.webp"
+  },
+  "21st-user-2tuyfzcdcvfrmrvc3tfb9dubayx-features-8": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2tuyfzcdcvfrmrvc3tfb9dubayx-features-8.webp"
+  },
+  "21st-shadcnblockscom-hero-195": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-shadcnblockscom-hero-195.webp"
+  },
+  "21st-easemize-ai-prompt-box": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-easemize-ai-prompt-box.webp"
+  },
+  "21st-user-2tkbbpfwyn8ymjznhwgiup3yzvd-agent-plan": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2tkbbpfwyn8ymjznhwgiup3yzvd-agent-plan.webp"
+  },
+  "21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-v0-ai-chat": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-v0-ai-chat.webp"
+  },
+  "21st-user-2rwolcurnjw3driuq5jhrl5kj8a-shining-text": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2rwolcurnjw3driuq5jhrl5kj8a-shining-text.webp"
+  },
+  "21st-easemize-chatgpt-prompt-input": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-easemize-chatgpt-prompt-input.webp"
+  },
+  "21st-user-magicui-rainbow-button": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-magicui-rainbow-button.webp"
+  },
+  "21st-sean0205-3d-testimonails": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-sean0205-3d-testimonails.webp"
+  },
+  "21st-user-2rv0b4mwh6skrmk7luyqukzea92-testimonial-cards": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2rv0b4mwh6skrmk7luyqukzea92-testimonial-cards.webp"
+  },
+  "21st-user-2sdad21yczlzrkvtzyf4k8ogkbh-animated-cards-stack": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2sdad21yczlzrkvtzyf4k8ogkbh-animated-cards-stack.webp"
+  },
+  "21st-user-2rmpdot0hl8mtsnym8ipqqrytvg-pricing-interaction": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2rmpdot0hl8mtsnym8ipqqrytvg-pricing-interaction.webp"
+  },
+  "21st-easemize-animated-glassy-pricing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-easemize-animated-glassy-pricing.webp"
+  },
+  "21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-creative-pricing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-creative-pricing.webp"
+  },
+  "21st-sshahaider-single-pricing-card": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-sshahaider-single-pricing-card.webp"
+  },
+  "21st-user-tommyjepsen-pricing-section-with-comparison": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-tommyjepsen-pricing-section-with-comparison.webp"
+  },
+  "21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-hand-writing-text": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-hand-writing-text.webp"
+  },
+  "21st-user-2ue7h0xyywk5r5wzsnx1w8bcjq3-animated-text-cycle": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2ue7h0xyywk5r5wzsnx1w8bcjq3-animated-text-cycle.webp"
+  },
+  "hx-morpho": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-morpho.webp"
+  },
+  "hx-aurel-liquid-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-aurel-liquid-hero.webp"
+  },
+  "hx-hand-prosthesis-simulator": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-hand-prosthesis-simulator.webp"
+  },
+  "hx-zyno": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-zyno.webp"
+  },
+  "hx-digital-wave-field-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-digital-wave-field-hero.webp"
+  },
+  "hx-eidolon-monolith-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-eidolon-monolith-hero.webp"
+  },
+  "hx-lunarix-one": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-lunarix-one.webp"
+  },
+  "hx-halo-ring": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-halo-ring.webp"
+  },
+  "hx-all-in-one": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-all-in-one.webp"
+  },
+  "hx-vortex": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-vortex.webp"
+  },
+  "hx-arc0050": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-arc0050.webp"
+  },
+  "hx-good-move": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-good-move.webp"
+  },
+  "hx-voltara": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-voltara.webp"
+  },
+  "hx-hemlt": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-hemlt.webp"
+  },
+  "hx-pulso": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-pulso.webp"
+  },
+  "hx-vibram": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-vibram.webp"
+  },
+  "hx-pink-fluffy": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-pink-fluffy.webp"
+  },
+  "hx-personal": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-personal.webp"
+  },
+  "hx-tolva-roasters": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-tolva-roasters.webp"
+  },
+  "hx-rabbit": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-rabbit.webp"
+  },
+  "hx-kronos": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-kronos.webp"
+  },
+  "hx-luminous-topo": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-luminous-topo.webp"
+  },
+  "hx-veyra": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-veyra.webp"
+  },
+  "hx-realy": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-realy.webp"
+  },
+  "hx-facial-fusion": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-facial-fusion.webp"
+  },
+  "hx-moss-terrain-colorways": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-moss-terrain-colorways.webp"
+  },
+  "hx-coverflow-carousel": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-coverflow-carousel.webp"
+  },
+  "hx-beaded-deer-sunset": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-beaded-deer-sunset.webp"
+  },
+  "hx-stryx-brand-system": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-stryx-brand-system.webp"
+  },
+  "hx-neon-pricing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-neon-pricing.webp"
+  },
+  "hx-aeron-neoshell-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-aeron-neoshell-hero.webp"
+  },
+  "hx-interactive-carousel": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-interactive-carousel.webp"
+  },
+  "hx-golden-pixel-horse": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-golden-pixel-horse.webp"
+  },
+  "hx-verve": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-verve.webp"
+  },
+  "hx-gsap-scroll-motion-lab": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-gsap-scroll-motion-lab.webp"
+  },
+  "hx-time-machine-stack": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-time-machine-stack.webp"
+  },
+  "hx-beaded-palace": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-beaded-palace.webp"
+  },
+  "hx-ntx": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-ntx.webp"
+  },
+  "hx-cookie-consent": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-cookie-consent.webp"
+  },
+  "hx-noctuary": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-noctuary.webp"
+  },
+  "hx-cottage-meadow": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-cottage-meadow.webp"
+  },
+  "hx-cybertruck": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-cybertruck.webp"
+  },
+  "hx-ellison": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-ellison.webp"
+  },
+  "hx-cool-wave-layers": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-cool-wave-layers.webp"
+  },
+  "hx-vitalsync": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-vitalsync.webp"
+  },
+  "hx-cinderline": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-cinderline.webp"
+  },
+  "hx-iris-meadow": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-iris-meadow.webp"
+  },
+  "hx-card": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-card.webp"
+  },
+  "hx-kivra": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-kivra.webp"
+  },
+  "hx-zen-garden": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-zen-garden.webp"
+  },
+  "hx-finance-app": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-finance-app.webp"
+  },
+  "hx-wildflower-meadow": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-wildflower-meadow.webp"
+  },
+  "hx-natural-app": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-natural-app.webp"
+  },
+  "hx-coral-soft-dunes-terrain": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-coral-soft-dunes-terrain.webp"
+  },
+  "hx-mosk": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-mosk.webp"
+  },
+  "hx-purple-coral-waves": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-purple-coral-waves.webp"
+  },
+  "hx-future-2": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-future-2.webp"
+  },
+  "hx-pastoral-meadow": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-pastoral-meadow.webp"
+  },
+  "hx-legion-age": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-legion-age.webp"
+  },
+  "hx-fine-jewelry": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-fine-jewelry.webp"
+  },
+  "hx-medlio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-medlio.webp"
+  },
+  "hx-alpine-lake": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-alpine-lake.webp"
+  },
+  "hx-nissan": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-nissan.webp"
+  },
+  "hx-bakery-packaging": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-bakery-packaging.webp"
+  },
+  "hx-oppo": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-oppo.webp"
+  },
+  "hx-spirits-cellar": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-spirits-cellar.webp"
+  },
+  "hx-digital-money": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-digital-money.webp"
+  },
+  "hx-sky-cloudscape": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-sky-cloudscape.webp"
+  },
+  "hx-ecco": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-ecco.webp"
+  },
+  "hx-sculptural-lighting": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-sculptural-lighting.webp"
+  },
+  "hx-ichiban": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-ichiban.webp"
+  },
+  "hx-mountain-lake": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-mountain-lake.webp"
+  },
+  "hx-waaw": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-waaw.webp"
+  },
+  "hx-charcoal-mesa-cliff-terrain": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-charcoal-mesa-cliff-terrain.webp"
+  },
+  "hx-logitech": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-logitech.webp"
+  },
+  "hx-premium-audio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-premium-audio.webp"
+  },
+  "hx-rayban": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-rayban.webp"
+  },
+  "hx-atelier-sneakers": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-atelier-sneakers.webp"
+  },
+  "hx-ally": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-ally.webp"
+  },
+  "hx-lux-watch-imagery": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-lux-watch-imagery.webp"
+  },
+  "hx-dune": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-dune.webp"
+  },
+  "hx-fragrance-maison": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-fragrance-maison.webp"
+  },
+  "hx-atomic": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-atomic.webp"
+  },
+  "hx-epic-valley": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-epic-valley.webp"
+  },
+  "hx-cyberdog": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-cyberdog.webp"
+  },
+  "hx-coastal-lighthouse": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-coastal-lighthouse.webp"
+  },
+  "zenith-footer": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/zenith-footer.webp"
+  },
+  "hx-nvidia": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-nvidia.webp"
+  },
+  "hx-forest-soft-dunes-terrain": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-forest-soft-dunes-terrain.webp"
+  },
+  "hx-pricing-component": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-pricing-component.webp"
+  },
+  "hx-olive-bowl-terrain": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-olive-bowl-terrain.webp"
+  },
+  "hx-juicy-fres": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-juicy-fres.webp"
+  },
+  "hx-teal-alpine-ridges-terrain": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hx-teal-alpine-ridges-terrain.webp"
+  },
+  "21st-ashish-indora-red-in-black": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-ashish-indora-red-in-black.webp"
+  },
+  "21st-nellycyberpro-maomao": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-nellycyberpro-maomao.webp"
+  },
+  "21st-arifuzzamanmoin-heximage": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-arifuzzamanmoin-heximage.webp"
+  },
+  "21st-dani-0212bfb0-ai-agent-pipeline": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-dani-0212bfb0-ai-agent-pipeline.webp"
+  },
+  "21st-karthiksivacharan-neon-nebula": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-karthiksivacharan-neon-nebula.webp"
+  },
+  "21st-anonbreadwinner-all-about-the-benjamins": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-anonbreadwinner-all-about-the-benjamins.webp"
+  },
+  "21st-nblairwalker-nm": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-nblairwalker-nm.webp"
+  },
+  "21st-nblairwalker-m-ascii": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-nblairwalker-m-ascii.webp"
+  },
+  "21st-nblairwalker-n-ascii": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-nblairwalker-n-ascii.webp"
+  },
+  "21st-ricaelmenezes3-portfolio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-ricaelmenezes3-portfolio.webp"
+  },
+  "21st-user-aceternity-container-scroll-animation": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-aceternity-container-scroll-animation.webp"
+  },
+  "21st-user-2wfnj4jcspr8jwrk7tpzrihddv8-scroll-expansion-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2wfnj4jcspr8jwrk7tpzrihddv8-scroll-expansion-hero.webp"
+  },
+  "21st-user-2nelblvkloklaurm6w1ptu6yyfh-splite": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2nelblvkloklaurm6w1ptu6yyfh-splite.webp"
+  },
+  "21st-easemize-spotlight-card": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-easemize-spotlight-card.webp"
+  },
+  "21st-user-2ra80vx0ikmyqwj5aesmnffbchd-radial-orbital-timeline": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2ra80vx0ikmyqwj5aesmnffbchd-radial-orbital-timeline.webp"
+  },
+  "21st-user-2twte0rcrlovavylfpyfp10xu92-testimonials-columns-1": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2twte0rcrlovavylfpyfp10xu92-testimonials-columns-1.webp"
+  },
+  "21st-user-2nelblvkloklaurm6w1ptu6yyfh-animated-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2nelblvkloklaurm6w1ptu6yyfh-animated-hero.webp"
+  },
+  "21st-user-codehagen-display-cards": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-codehagen-display-cards.webp"
+  },
+  "21st-sshahaider-dotted-surface": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-sshahaider-dotted-surface.webp"
+  },
+  "21st-designali-in-shader-animation": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-designali-in-shader-animation.webp"
+  },
+  "21st-ravikatiyar162-animated-shader-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-ravikatiyar162-animated-shader-hero.webp"
+  },
+  "21st-muhammadnadeemmn9485134-background-paper-shaders": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-muhammadnadeemmn9485134-background-paper-shaders.webp"
+  },
+  "21st-designali-in-web-gl-shader": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-designali-in-web-gl-shader.webp"
+  },
+  "21st-moazamtrade-animate-card-animation": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-moazamtrade-animate-card-animation.webp"
+  },
+  "21st-minhxthanh-animated-shader-background": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-minhxthanh-animated-shader-background.webp"
+  },
+  "21st-designali-in-shader-lines": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-designali-in-shader-lines.webp"
+  },
+  "21st-moazamtrade-the-infinite-grid": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-moazamtrade-the-infinite-grid.webp"
+  },
+  "21st-minhxthanh-shader-background": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-minhxthanh-shader-background.webp"
+  },
+  "21st-prashantsom75-scroll-morph-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-prashantsom75-scroll-morph-hero.webp"
+  },
+  "21st-user-2xjxxqdwwohyrdd6fimyrs9hbmo-cinematic-landing-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2xjxxqdwwohyrdd6fimyrs9hbmo-cinematic-landing-hero.webp"
+  },
+  "21st-user-victorwelander-gooey-text-morphing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-victorwelander-gooey-text-morphing.webp"
+  },
+  "21st-user-aceternity-aurora-background": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-aceternity-aurora-background.webp"
+  },
+  "21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-shape-landing-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-shape-landing-hero.webp"
+  },
+  "21st-sshahaider-zoom-parallax": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-sshahaider-zoom-parallax.webp"
+  },
+  "21st-user-aceternity-bento-grid": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-aceternity-bento-grid.webp"
+  },
+  "21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-bento-grid": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-bento-grid.webp"
+  },
+  "21st-shadcnblockscom-hero-195-1": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-shadcnblockscom-hero-195-1.webp"
+  },
+  "21st-user-2xjxxqdwwohyrdd6fimyrs9hbmo-ai-prompt-box": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2xjxxqdwwohyrdd6fimyrs9hbmo-ai-prompt-box.webp"
+  },
+  "21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-ai-voice-input": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2rq1qhrjyxpmwmhhqhanzwmc64n-ai-voice-input.webp"
+  },
+  "21st-user-2ra80vx0ikmyqwj5aesmnffbchd-animated-ai-chat": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2ra80vx0ikmyqwj5aesmnffbchd-animated-ai-chat.webp"
+  },
+  "21st-user-motion-primitives-text-shimmer": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-motion-primitives-text-shimmer.webp"
+  },
+  "21st-beratberkayg-ai-loader": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-beratberkayg-ai-loader.webp"
+  },
+  "21st-designali-in-liquid-glass-button": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-designali-in-liquid-glass-button.webp"
+  },
+  "21st-suraj-xd-liquid-glass": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-suraj-xd-liquid-glass.webp"
+  },
+  "21st-nubmaster4568-sign-in-flow-1": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-nubmaster4568-sign-in-flow-1.webp"
+  },
+  "21st-user-ayushmxxn-theme-toggle": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-ayushmxxn-theme-toggle.webp"
+  },
+  "21st-user-magicui-interactive-hover-button": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-magicui-interactive-hover-button.webp"
+  },
+  "21st-user-2saqoiqsju5fgfppydu67flpoxe-neon-button": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2saqoiqsju5fgfppydu67flpoxe-neon-button.webp"
+  },
+  "21st-user-2nelblvkloklaurm6w1ptu6yyfh-gradient-button": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2nelblvkloklaurm6w1ptu6yyfh-gradient-button.webp"
+  },
+  "21st-minhxthanh-gradient-menu": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-minhxthanh-gradient-menu.webp"
+  },
+  "21st-maxim-bort-devel-circular-testimonials": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-maxim-bort-devel-circular-testimonials.webp"
+  },
+  "21st-user-2nelblvkloklaurm6w1ptu6yyfh-testimonials-with-marquee": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2nelblvkloklaurm6w1ptu6yyfh-testimonials-with-marquee.webp"
+  },
+  "21st-user-aceternity-animated-testimonials": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-aceternity-animated-testimonials.webp"
+  },
+  "21st-user-2rv0b4mwh6skrmk7luyqukzea92-stagger-testimonials": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2rv0b4mwh6skrmk7luyqukzea92-stagger-testimonials.webp"
+  },
+  "21st-avanishverma4-testimonial-v2": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-avanishverma4-testimonial-v2.webp"
+  },
+  "21st-jatin-yadav05-unique-testimonial": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-jatin-yadav05-unique-testimonial.webp"
+  },
+  "21st-uilayout-contact-pricing-section-4": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-uilayout-contact-pricing-section-4.webp"
+  },
+  "21st-user-codehagen-pricing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-codehagen-pricing.webp"
+  },
+  "21st-user-aymanch-03-pricing-section": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-aymanch-03-pricing-section.webp"
+  },
+  "21st-user-2rv0b4mwh6skrmk7luyqukzea92-dark-gradient-pricing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-2rv0b4mwh6skrmk7luyqukzea92-dark-gradient-pricing.webp"
+  },
+  "21st-sshahaider-pricing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-sshahaider-pricing.webp"
+  },
+  "21st-xubohuah-particle-text-effect": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-xubohuah-particle-text-effect.webp"
+  },
+  "21st-user-danielpetho-typewriter": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-danielpetho-typewriter.webp"
+  },
+  "21st-jatin-yadav05-vapour-text-effect": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-jatin-yadav05-vapour-text-effect.webp"
+  },
+  "21st-user-hari-reveal-images": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-hari-reveal-images.webp"
+  },
+  "21st-user-magicui-text-reveal": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-magicui-text-reveal.webp"
+  },
+  "21st-user-aceternity-link-preview": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-aceternity-link-preview.webp"
+  },
+  "21st-user-motion-primitives-text-effect": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/21st-user-motion-primitives-text-effect.webp"
+  },
+  "strata-ai": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/strata-ai.webp"
+  },
+  "nimbusos-footer": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/nimbusos-footer.webp"
+  },
+  "forecast-center": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/forecast-center.webp"
+  },
+  "ai-trip-planner": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/ai-trip-planner.webp"
+  },
+  "trustflow": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/trustflow.webp"
+  },
+  "cobalt-hour": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/cobalt-hour.webp"
+  },
+  "sparkform": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/sparkform.webp"
+  },
+  "macos-widget": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/macos-widget.webp"
+  },
+  "signal-id": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/signal-id.webp"
+  },
+  "deepthink": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/deepthink.webp"
+  },
+  "planetary-pulse": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/planetary-pulse.webp"
+  },
+  "quantum-core": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/quantum-core.webp"
+  },
+  "rare-gallery": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/rare-gallery.webp"
+  },
+  "vectrus-energy": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vectrus-energy.webp"
+  },
+  "3d-character-studio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/3d-character-studio.webp"
+  },
+  "fastshot": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/fastshot.webp"
+  },
+  "vela-ul": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vela-ul.webp"
+  },
+  "northstar": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/northstar.webp"
+  },
+  "cyber-ronin": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/cyber-ronin.webp"
+  },
+  "junglemind": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/junglemind.webp"
+  },
+  "heritage-grove": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/heritage-grove.webp"
+  },
+  "trueearth": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/trueearth.webp"
+  },
+  "intelligent-performance": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/intelligent-performance.webp"
+  },
+  "playful-idea": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/playful-idea.webp"
+  },
+  "ltx-video": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/ltx-video.webp"
+  },
+  "vinyl": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vinyl.webp"
+  },
+  "cast-and-render": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/cast-and-render.webp"
+  },
+  "veyra-electric": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/veyra-electric.webp"
+  },
+  "cordex": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/cordex.webp"
+  },
+  "vertex": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vertex.webp"
+  },
+  "sellix": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/sellix.webp"
+  },
+  "mind-ai": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/mind-ai.webp"
+  },
+  "monolith-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/monolith-hero.webp"
+  },
+  "nival-cyberspace": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/nival-cyberspace.webp"
+  },
+  "future-machine": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/future-machine.webp"
+  },
+  "neural-pathway": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/neural-pathway.webp"
+  },
+  "consentinel": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/consentinel.webp"
+  },
+  "atlas-nav": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/atlas-nav.webp"
+  },
+  "camper-overnight": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/camper-overnight.webp"
+  },
+  "atelier-unit": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/atelier-unit.webp"
+  },
+  "riverine": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/riverine.webp"
+  },
+  "vexela": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vexela.webp"
+  },
+  "parallex": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/parallex.webp"
+  },
+  "anveril": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/anveril.webp"
+  },
+  "peculiar-atelier": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/peculiar-atelier.webp"
+  },
+  "design-world": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/design-world.webp"
+  },
+  "honey-bee": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/honey-bee.webp"
+  },
+  "sakura-qr": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/sakura-qr.webp"
+  },
+  "ridgeai": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/ridgeai.webp"
+  },
+  "keylight": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/keylight.webp"
+  },
+  "kairn": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/kairn.webp"
+  },
+  "wander-far": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/wander-far.webp"
+  },
+  "eclipsio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/eclipsio.webp"
+  },
+  "meadowbell": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/meadowbell.webp"
+  },
+  "murmur": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/murmur.webp"
+  },
+  "corvana-ai": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/corvana-ai.webp"
+  },
+  "skyprompt": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/skyprompt.webp"
+  },
+  "gridwork-co": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/gridwork-co.webp"
+  },
+  "lumora-skyranger": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/lumora-skyranger.webp"
+  },
+  "cutora": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/cutora.webp"
+  },
+  "lauberhorn-ridge": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/lauberhorn-ridge.webp"
+  },
+  "halden-stories": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/halden-stories.webp"
+  },
+  "zentrade-faq": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/zentrade-faq.webp"
+  },
+  "vantix-footer": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vantix-footer.webp"
+  },
+  "capabilities": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/capabilities.webp"
+  },
+  "rovin-footer": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/rovin-footer.webp"
+  },
+  "synthora-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/synthora-hero.webp"
+  },
+  "shipcraft-footer": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/shipcraft-footer.webp"
+  },
+  "mindora-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/mindora-hero.webp"
+  },
+  "nuvo-landing": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/nuvo-landing.webp"
+  },
+  "mk-consulting-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/mk-consulting-hero.webp"
+  },
+  "veilguard-cta": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/veilguard-cta.webp"
+  },
+  "iris-assistant": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/iris-assistant.webp"
+  },
+  "elo-one-results": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/elo-one-results.webp"
+  },
+  "vertex3d-login": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vertex3d-login.webp"
+  },
+  "zapline-cta": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/zapline-cta.webp"
+  },
+  "vexor-cta": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vexor-cta.webp"
+  },
+  "maren-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/maren-hero.webp"
+  },
+  "halora": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/halora.webp"
+  },
+  "vaultra-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vaultra-hero.webp"
+  },
+  "petalyx": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/petalyx.webp"
+  },
+  "freight-services-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/freight-services-hero.webp"
+  },
+  "norva-staffing-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/norva-staffing-hero.webp"
+  },
+  "maya-lind-profile": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/maya-lind-profile.webp"
+  },
+  "vela-terms-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vela-terms-hero.webp"
+  },
+  "verra-events-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/verra-events-hero.webp"
+  },
+  "velia": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/velia.webp"
+  },
+  "facet-glass-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/facet-glass-hero.webp"
+  },
+  "custom-spaces": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/custom-spaces.webp"
+  },
+  "orvante-agency": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/orvante-agency.webp"
+  },
+  "offline-footer": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/offline-footer.webp"
+  },
+  "feathers-atlas": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/feathers-atlas.webp"
+  },
+  "oda-nobunaga-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/oda-nobunaga-hero.webp"
+  },
+  "nova-agent-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/nova-agent-hero.webp"
+  },
+  "wild-pill-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/wild-pill-hero.webp"
+  },
+  "tana-elephant-sections": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/tana-elephant-sections.webp"
+  },
+  "lifeline-sun-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/lifeline-sun-hero.webp"
+  },
+  "distill-comparison": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/distill-comparison.webp"
+  },
+  "hollowmere-halloween": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/hollowmere-halloween.webp"
+  },
+  "halden-port-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/halden-port-hero.webp"
+  },
+  "kindred-dots-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/kindred-dots-hero.webp"
+  },
+  "folio-books-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/folio-books-hero.webp"
+  },
+  "phoenix-ignis": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/phoenix-ignis.webp"
+  },
+  "saltwake-pirate-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/saltwake-pirate-hero.webp"
+  },
+  "redline-mars-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/redline-mars-hero.webp"
+  },
+  "living-portrait-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/living-portrait-hero.webp"
+  },
+  "vante-ribbon-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vante-ribbon-hero.webp"
+  },
+  "lumen-roof-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/lumen-roof-hero.webp"
+  },
+  "halo-prism": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/halo-prism.webp"
+  },
+  "driftlab-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/driftlab-hero.webp"
+  },
+  "solace-faq": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/solace-faq.webp"
+  },
+  "fernhollow": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/fernhollow.webp"
+  },
+  "found-spider": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/found-spider.webp"
+  },
+  "pink-rider": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/pink-rider.webp"
+  },
+  "virtual-fitting": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/virtual-fitting.webp"
+  },
+  "crystal-koi": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/crystal-koi.webp"
+  },
+  "vhs-archive": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vhs-archive.webp"
+  },
+  "outfit-carousel": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/outfit-carousel.webp"
+  },
+  "moss-island": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/moss-island.webp"
+  },
+  "medusa-jellyfish-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/medusa-jellyfish-hero.webp"
+  },
+  "main-character": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/main-character.webp"
+  },
+  "outfit-drop": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/outfit-drop.webp"
+  },
+  "bag-slots": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/bag-slots.webp"
+  },
+  "future-fashion": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/future-fashion.webp"
+  },
+  "card-stack": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/card-stack.webp"
+  },
+  "work-ribbon": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/work-ribbon.webp"
+  },
+  "trend-carousel": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/trend-carousel.webp"
+  },
+  "spin-product": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/spin-product.webp"
+  },
+  "album-flow": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/album-flow.webp"
+  },
+  "designer-portfolio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/designer-portfolio.webp"
+  },
+  "fox-couture": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/fox-couture.webp"
+  },
+  "glass-portfolio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/glass-portfolio.webp"
+  },
+  "design-collage": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/design-collage.webp"
+  },
+  "storybook": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/storybook.webp"
+  },
+  "clothing-rail": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/clothing-rail.webp"
+  },
+  "curved-reel": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/curved-reel.webp"
+  },
+  "pixel-garden": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/pixel-garden.webp"
+  },
+  "venture-fund": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/venture-fund.webp"
+  },
+  "fashion-lookbook": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/fashion-lookbook.webp"
+  },
+  "balloon-drop": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/balloon-drop.webp"
+  },
+  "building-atlas": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/building-atlas.webp"
+  },
+  "video-editor": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/video-editor.webp"
+  },
+  "video-studio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/video-studio.webp"
+  },
+  "sphere-gallery": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/sphere-gallery.webp"
+  },
+  "laptop-portfolio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/laptop-portfolio.webp"
+  },
+  "look-circle": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/look-circle.webp"
+  },
+  "beauty-studio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/beauty-studio.webp"
+  },
+  "sea-ring": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/sea-ring.webp"
+  },
+  "paper-craft": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/paper-craft.webp"
+  },
+  "style-studio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/style-studio.webp"
+  },
+  "photo-globe": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/photo-globe.webp"
+  },
+  "runway-look": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/runway-look.webp"
+  },
+  "outfit-builder": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/outfit-builder.webp"
+  },
+  "kids-store": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/kids-store.webp"
+  },
+  "spatial-closet": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/spatial-closet.webp"
+  },
+  "poke-builder": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/poke-builder.webp"
+  },
+  "boutique-rail": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/boutique-rail.webp"
+  },
+  "clothes-rail": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/clothes-rail.webp"
+  },
+  "sportswear-store": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/sportswear-store.webp"
+  },
+  "travel-booking": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/travel-booking.webp"
+  },
+  "lookbook": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/lookbook.webp"
+  },
+  "jacket-try-on": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/jacket-try-on.webp"
+  },
+  "dot-portrait": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/dot-portrait.webp"
+  },
+  "glyph-animals": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/glyph-animals.webp"
+  },
+  "dress-rail": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/dress-rail.webp"
+  },
+  "poppy-type": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/poppy-type.webp"
+  },
+  "freight-globe": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/freight-globe.webp"
+  },
+  "protein-bars": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/protein-bars.webp"
+  },
+  "eye-loader": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/eye-loader.webp"
+  },
+  "penthouse-rain": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/penthouse-rain.webp"
+  },
+  "eyewear-launch": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/eyewear-launch.webp"
+  },
+  "smart-home": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/smart-home.webp"
+  },
+  "pottery-spiral": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/pottery-spiral.webp"
+  },
+  "coastal-cards": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/coastal-cards.webp"
+  },
+  "skyline-homes": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/skyline-homes.webp"
+  },
+  "paper-cupboard": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/paper-cupboard.webp"
+  },
+  "ceramics-portfolio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/ceramics-portfolio.webp"
+  },
+  "experiments-gallery": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/experiments-gallery.webp"
+  },
+  "print-gallery": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/print-gallery.webp"
+  },
+  "soda-bottles": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/soda-bottles.webp"
+  },
+  "book-library": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/book-library.webp"
+  },
+  "rain-gear": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/rain-gear.webp"
+  },
+  "container-portfolio": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/container-portfolio.webp"
+  },
+  "print-ring": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/print-ring.webp"
+  },
+  "superbike-showroom": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/superbike-showroom.webp"
+  },
+  "workwear-store": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/workwear-store.webp"
+  },
+  "honey-jar": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/honey-jar.webp"
+  },
+  "gelato-shop": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/gelato-shop.webp"
+  },
+  "forge-gate": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/forge-gate.webp"
+  },
+  "camera-shop": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/camera-shop.webp"
+  },
+  "atlas-lab": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/atlas-lab.webp"
+  },
+  "vocari-hero": {
+    "width": 1280,
+    "height": 800,
+    "thumb": "assets/thumbs/vocari-hero.webp"
+  }
+}
